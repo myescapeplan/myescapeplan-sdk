@@ -30,6 +30,7 @@ class SlimStandardizedFlightOffer(BaseModel):
     """
     SlimStandardizedFlightOffer
     """ # noqa: E501
+    applied_return_offer_id: Optional[StrictStr] = None
     can_unlock_return: Optional[StrictBool] = False
     currency: Optional[StrictStr] = None
     emissions_grams_co2e: Optional[StrictInt] = None
@@ -49,7 +50,7 @@ class SlimStandardizedFlightOffer(BaseModel):
     provider_urls: Optional[List[ProviderUrl]] = None
     total_duration_minutes: Optional[StrictInt] = None
     trip_type: StrictStr
-    __properties: ClassVar[List[str]] = ["can_unlock_return", "currency", "emissions_grams_co2e", "emissions_level", "legs", "marketing_carriers", "max_segment_duration_minutes", "offer_id", "operating_carriers", "outbound_selection_id", "price_breakdown", "price_insights", "price_provenance", "price_total", "primary_price_insight", "provider", "provider_urls", "total_duration_minutes", "trip_type"]
+    __properties: ClassVar[List[str]] = ["applied_return_offer_id", "can_unlock_return", "currency", "emissions_grams_co2e", "emissions_level", "legs", "marketing_carriers", "max_segment_duration_minutes", "offer_id", "operating_carriers", "outbound_selection_id", "price_breakdown", "price_insights", "price_provenance", "price_total", "primary_price_insight", "provider", "provider_urls", "total_duration_minutes", "trip_type"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -114,6 +115,11 @@ class SlimStandardizedFlightOffer(BaseModel):
                 if _item_provider_urls:
                     _items.append(_item_provider_urls.to_dict())
             _dict['provider_urls'] = _items
+        # set to None if applied_return_offer_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.applied_return_offer_id is None and "applied_return_offer_id" in self.model_fields_set:
+            _dict['applied_return_offer_id'] = None
+
         # set to None if currency (nullable) is None
         # and model_fields_set contains the field
         if self.currency is None and "currency" in self.model_fields_set:
@@ -171,6 +177,7 @@ class SlimStandardizedFlightOffer(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "applied_return_offer_id": obj.get("applied_return_offer_id"),
             "can_unlock_return": obj.get("can_unlock_return") if obj.get("can_unlock_return") is not None else False,
             "currency": obj.get("currency"),
             "emissions_grams_co2e": obj.get("emissions_grams_co2e"),

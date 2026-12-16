@@ -1,0 +1,39 @@
+{
+  "origin": {
+    "iata_code": "BCN"
+  },
+  "dates": {
+    "start_date": "2027-05-15",
+    "end_date": "2027-05-19",
+    "include_nearby_dates": true
+  },
+  "party": {
+    "authority": {
+      "adults": {
+        "kind": "exact",
+        "values": [
+          2
+        ]
+      },
+      "children": {
+        "kind": "exact",
+        "values": [
+          1
+        ]
+      },
+      "child_ages": [
+        7
+      ],
+      "complete": true
+    }
+  },
+  "flight": {
+    "cabin_class": [
+      "economy"
+    ],
+    "max_stops": 0,
+    "directions": {
+      "max_stops": "prefer"
+    }
+  }
+}

@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `amenities` | Array&lt;string&gt;
 `direction` | string
+`minHotelStarClass` | number
 `propertyType` | string
 
 ## Example
@@ -20,6 +21,7 @@ import type { StructuredStay } from '@myescapeplan/sdk'
 const example = {
   "amenities": null,
   "direction": null,
+  "minHotelStarClass": null,
   "propertyType": null,
 } satisfies StructuredStay
 

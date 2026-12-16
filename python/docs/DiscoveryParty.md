@@ -1,12 +1,14 @@
 # DiscoveryParty
 
+Supply scalar counts or authority, never both. Do not fill in missing counts when supplying authority.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**adults** | **int** |  | [optional] [default to 1]
-**children** | **int** |  | [optional] [default to 0]
+**adults** | **int** | Omit with authority. Otherwise an omitted count means 1. | [optional] 
+**authority** | [**StructuredTravellerInput**](StructuredTravellerInput.md) |  | [optional] 
+**children** | **int** | Omit with authority. Otherwise an omitted count means 0. | [optional] 
 
 ## Example
 

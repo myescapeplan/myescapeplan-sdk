@@ -235,24 +235,6 @@ export interface BusinessTripResultDetail {
      * @type {string}
      * @memberof BusinessTripResultDetail
      */
-    runId?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof BusinessTripResultDetail
-     */
-    searchId?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof BusinessTripResultDetail
-     */
-    specHash?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof BusinessTripResultDetail
-     */
     status: string;
     /**
      * 
@@ -331,9 +313,6 @@ export function BusinessTripResultDetailFromJSONTyped(json: any, ignoreDiscrimin
         'reason': json['reason'] === undefined ? undefined : json['reason'] === null ? null : json['reason'],
         'rentals': json['rentals'] === undefined ? undefined : json['rentals'] === null ? null : ((json['rentals'] as Array<any>).map(StayDetailFromJSON)),
         'requestedCategories': json['requested_categories'] === undefined ? undefined : json['requested_categories'] === null ? null : json['requested_categories'],
-        'runId': json['run_id'] === undefined ? undefined : json['run_id'] === null ? null : json['run_id'],
-        'searchId': json['search_id'] === undefined ? undefined : json['search_id'] === null ? null : json['search_id'],
-        'specHash': json['spec_hash'] === undefined ? undefined : json['spec_hash'] === null ? null : json['spec_hash'],
         'status': json['status'],
         'totalEventsCount': json['total_events_count'] === undefined ? undefined : json['total_events_count'] === null ? null : json['total_events_count'],
         'totalFlightsCount': json['total_flights_count'] === undefined ? undefined : json['total_flights_count'] === null ? null : json['total_flights_count'],
@@ -376,9 +355,6 @@ export function BusinessTripResultDetailToJSONTyped(value?: BusinessTripResultDe
         'reason': value['reason'],
         'rentals': value['rentals'] == null ? undefined : ((value['rentals'] as Array<any>).map(StayDetailToJSON)),
         'requested_categories': value['requestedCategories'],
-        'run_id': value['runId'],
-        'search_id': value['searchId'],
-        'spec_hash': value['specHash'],
         'status': value['status'],
         'total_events_count': value['totalEventsCount'],
         'total_flights_count': value['totalFlightsCount'],

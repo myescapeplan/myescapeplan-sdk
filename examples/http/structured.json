@@ -1,0 +1,37 @@
+{
+  "origin": {
+    "iata_code": "LGW"
+  },
+  "dates": {
+    "start": {
+      "earliest": "2027-05-01",
+      "latest": "2027-05-20"
+    },
+    "duration_nights": 4,
+    "outer_window": {
+      "start_date": "2027-05-01",
+      "end_date": "2027-05-24"
+    }
+  },
+  "party": {
+    "adults": 2,
+    "children": 0
+  },
+  "budget": {
+    "amount": 450,
+    "currency": "GBP",
+    "scope": "per_person"
+  },
+  "preferences": {
+    "interests": [
+      "food",
+      "history"
+    ]
+  },
+  "categories": [
+    "flights",
+    "hotels"
+  ],
+  "locale": "en",
+  "limit": 5
+}

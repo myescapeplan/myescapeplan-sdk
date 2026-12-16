@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **check_out_date** | **str** |  | [optional] 
 **currency** | **str** |  | [optional] 
 **nightly_price** | **float** |  | [optional] 
+**occupancy_pricing** | **str** |  | [optional] 
 **price_insights** | [**List[PriceInsight]**](PriceInsight.md) |  | [optional] 
 **price_total** | **float** |  | [optional] 
 **primary_price_insight** | [**PriceInsight**](PriceInsight.md) |  | [optional] 

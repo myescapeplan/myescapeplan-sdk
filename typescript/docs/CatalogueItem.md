@@ -14,6 +14,8 @@ Name | Type
 `kind` | string
 `ref` | [CatalogueRef](CatalogueRef.md)
 `subtype` | string
+`supplierGroupId` | string
+`supplierId` | string
 `tags` | Array&lt;string&gt;
 `title` | string
 
@@ -31,6 +33,8 @@ const example = {
   "kind": null,
   "ref": null,
   "subtype": null,
+  "supplierGroupId": null,
+  "supplierId": null,
   "tags": null,
   "title": null,
 } satisfies CatalogueItem

@@ -7,6 +7,11 @@ The workflow is triggered only when an owner publishes a GitHub Release. Its
 validation job builds, tests, and checks both exact package artifacts before
 either publication job can run.
 
+Before any publication (including bootstrap) run the local, runtime and
+public schema checks in [CONTRIBUTING.md](CONTRIBUTING.md). Do not publish
+until the public server and download agree. Approval for a code review is
+not approval to publish packages.
+
 ## GitHub
 
 1. Make `myescapeplan/myescapeplan-sdk` public only after the owner approves
@@ -17,7 +22,7 @@ either publication job can run.
 4. Keep direct pushes to `main` disabled and consider requiring conversation
    resolution.
 5. Complete the first-publish setup below before creating the approved
-   `v0.1.0` tag and GitHub Release.
+   `v1.0.0` tag and GitHub Release.
 
 ## npm
 
@@ -29,13 +34,13 @@ one-time bootstrap publication before configuring the publisher:
 1. Confirm the public package name `@myescapeplan/sdk` is available and owned
    by the MyEscapePlan npm scope.
 2. In a throwaway worktree or clone, build the SDK and temporarily set its
-   version to a prerelease such as `0.1.0-rc.0`:
+   version to a prerelease such as `1.0.0-rc.0`:
 
    ```bash
    cd typescript
    npm ci
    npm run build
-   npm version 0.1.0-rc.0 --no-git-tag-version
+   npm version 1.0.0-rc.0 --no-git-tag-version
    npm publish --access public --tag next
    ```
 
@@ -56,8 +61,8 @@ one-time bootstrap publication before configuring the publisher:
    credentials; npm generates provenance for a compatible public trusted
    publication.
 6. After the npm publisher is configured, complete the PyPI setup below and
-   then create the approved `v0.1.0` tag and GitHub Release. The workflow will
-   publish the real `0.1.0` package version.
+   then create the approved `v1.0.0` tag and GitHub Release. The workflow will
+   publish the real `1.0.0` package version.
 
 ### Subsequent npm releases
 
@@ -79,7 +84,7 @@ one-time bootstrap publication before configuring the publisher:
 2. In the PyPI account's **Publishing** settings, add a **pending** GitHub
    Actions Trusted Publisher for owner `myescapeplan`, repository
    `myescapeplan-sdk`, workflow `release.yml`, and environment `release`.
-3. The first successful `v0.1.0` publication creates the PyPI project and
+3. The first successful `v1.0.0` publication creates the PyPI project and
    converts the pending publisher into a normal publisher.
 4. Do not add a PyPI API token to repository secrets. The release workflow uses
    the PyPA Trusted Publishing action with GitHub OIDC.

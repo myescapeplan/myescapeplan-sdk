@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**applied_return_offer_id** | **str** |  | [optional] 
 **can_unlock_return** | **bool** |  | [optional] [default to False]
 **currency** | **str** |  | [optional] 
 **emissions_grams_co2e** | **int** |  | [optional] 

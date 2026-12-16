@@ -1,6 +1,6 @@
 {
   "name": "@myescapeplan/sdk",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Travel discovery API SDK for turning natural-language travel intent into ranked destinations and dates worth shopping.",
   "keywords": [
     "travel-api",

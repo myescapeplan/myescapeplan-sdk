@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `dateOptionId` | string
 `dateType` | string
+`decisionEvidence` | [TravellerDecisionEvidence](TravellerDecisionEvidence.md)
 `endDate` | Date
 `events` | [BusinessTrackSummary](BusinessTrackSummary.md)
 `flights` | [BusinessTrackSummary](BusinessTrackSummary.md)
@@ -20,6 +21,7 @@ Name | Type
 `startDate` | Date
 `status` | string
 `unpricedReason` | string
+`verifiedBudgetEvidence` | [VerifiedBudgetObservation](VerifiedBudgetObservation.md)
 
 ## Example
 
@@ -30,6 +32,7 @@ import type { BusinessDateOption } from '@myescapeplan/sdk'
 const example = {
   "dateOptionId": null,
   "dateType": null,
+  "decisionEvidence": null,
   "endDate": null,
   "events": null,
   "flights": null,
@@ -42,6 +45,7 @@ const example = {
   "startDate": null,
   "status": null,
   "unpricedReason": null,
+  "verifiedBudgetEvidence": null,
 } satisfies BusinessDateOption
 
 console.log(example)

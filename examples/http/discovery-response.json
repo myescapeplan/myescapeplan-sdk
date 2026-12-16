@@ -1,0 +1,32 @@
+{
+  "request_id": "example-request",
+  "status": "ok",
+  "discovery_id": "example-discovery",
+  "interpreted_request": {
+    "title": "Four nights in May",
+    "adults": 2,
+    "children": 0
+  },
+  "expires_at": "2027-01-08T14:00:00Z",
+  "opportunities": [
+    {
+      "opportunity_id": "example-opportunity",
+      "destination": {
+        "id": "ac5f4e62-d464-4cf3-8327-703f9729e629",
+        "name": "Lisbon",
+        "display_name": "Lisbon, Portugal"
+      },
+      "rank": 1,
+      "date_options": [
+        {
+          "date_option_id": "example-date",
+          "start_date": "2027-05-05",
+          "end_date": "2027-05-09",
+          "nights": 4,
+          "date_type": "flexible_window"
+        }
+      ],
+      "verification_status": "not_verified"
+    }
+  ]
+}

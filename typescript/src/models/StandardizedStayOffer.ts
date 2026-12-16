@@ -53,6 +53,12 @@ export interface StandardizedStayOffer {
     nightlyPrice?: number | null;
     /**
      * 
+     * @type {StandardizedStayOfferOccupancyPricingEnum}
+     * @memberof StandardizedStayOffer
+     */
+    occupancyPricing?: StandardizedStayOfferOccupancyPricingEnum | null;
+    /**
+     * 
      * @type {Array<PriceInsight>}
      * @memberof StandardizedStayOffer
      */
@@ -77,6 +83,18 @@ export interface StandardizedStayOffer {
     taxesFeesIncluded?: boolean | null;
 }
 
+
+/**
+ * @export
+ */
+export const StandardizedStayOfferOccupancyPricingEnum = {
+    Confirmed: 'confirmed',
+    EstimatedChildAges: 'estimated_child_ages',
+    RequiresConfirmation: 'requires_confirmation'
+} as const;
+export type StandardizedStayOfferOccupancyPricingEnum = typeof StandardizedStayOfferOccupancyPricingEnum[keyof typeof StandardizedStayOfferOccupancyPricingEnum];
+
+
 /**
  * Check if a given object implements the StandardizedStayOffer interface.
  */
@@ -98,6 +116,7 @@ export function StandardizedStayOfferFromJSONTyped(json: any, ignoreDiscriminato
         'checkOutDate': json['check_out_date'] === undefined ? undefined : json['check_out_date'] === null ? null : json['check_out_date'],
         'currency': json['currency'] === undefined ? undefined : json['currency'] === null ? null : json['currency'],
         'nightlyPrice': json['nightly_price'] === undefined ? undefined : json['nightly_price'] === null ? null : json['nightly_price'],
+        'occupancyPricing': json['occupancy_pricing'] === undefined ? undefined : json['occupancy_pricing'] === null ? null : json['occupancy_pricing'],
         'priceInsights': json['price_insights'] == null ? undefined : ((json['price_insights'] as Array<any>).map(PriceInsightFromJSON)),
         'priceTotal': json['price_total'] === undefined ? undefined : json['price_total'] === null ? null : json['price_total'],
         'primaryPriceInsight': json['primary_price_insight'] === undefined ? undefined : json['primary_price_insight'] === null ? null : PriceInsightFromJSON(json['primary_price_insight']),
@@ -120,6 +139,7 @@ export function StandardizedStayOfferToJSONTyped(value?: StandardizedStayOffer |
         'check_out_date': value['checkOutDate'],
         'currency': value['currency'],
         'nightly_price': value['nightlyPrice'],
+        'occupancy_pricing': value['occupancyPricing'],
         'price_insights': value['priceInsights'] == null ? undefined : ((value['priceInsights'] as Array<any>).map(PriceInsightToJSON)),
         'price_total': value['priceTotal'],
         'primary_price_insight': PriceInsightToJSON(value['primaryPriceInsight']),

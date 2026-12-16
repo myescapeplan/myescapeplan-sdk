@@ -7,6 +7,8 @@ Stable origin input independent of consumer planning artifacts.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **airport_iata_codes** | **List[str]** |  | [optional] 
+**authority** | **str** |  | [optional] 
+**conflict_resolution** | **str** |  | [optional] 
 **country_code** | **str** |  | [optional] 
 **iata_code** | **str** |  | [optional] 
 **lat** | **float** |  | [optional] 

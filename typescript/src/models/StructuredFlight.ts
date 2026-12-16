@@ -21,10 +21,10 @@ import { mapValues } from '../runtime';
 export interface StructuredFlight {
     /**
      * 
-     * @type {StructuredFlightCabinClassEnum}
+     * @type {Array<StructuredFlightCabinClassEnum>}
      * @memberof StructuredFlight
      */
-    cabinClass?: StructuredFlightCabinClassEnum | null;
+    cabinClass?: Array<StructuredFlightCabinClassEnum> | null;
     /**
      * 
      * @type {StructuredFlightDirectionEnum}
@@ -38,17 +38,23 @@ export interface StructuredFlight {
      */
     directions?: { [key: string]: StructuredFlightDirectionsEnum; };
     /**
-     * 
+     * 3-letter airline ICAO designators or full airline names.
      * @type {Array<string>}
      * @memberof StructuredFlight
      */
     excludeAirlines?: Array<string>;
     /**
-     * 
+     * 3-letter airline ICAO designators or full airline names.
      * @type {Array<string>}
      * @memberof StructuredFlight
      */
     includeAirlines?: Array<string>;
+    /**
+     * 
+     * @type {number}
+     * @memberof StructuredFlight
+     */
+    maxLegDurationMinutes?: number | null;
     /**
      * 
      * @type {StructuredFlightMaxStopsEnum}
@@ -118,6 +124,7 @@ export function StructuredFlightFromJSONTyped(json: any, ignoreDiscriminator: bo
         'directions': json['directions'] == null ? undefined : json['directions'],
         'excludeAirlines': json['exclude_airlines'] == null ? undefined : json['exclude_airlines'],
         'includeAirlines': json['include_airlines'] == null ? undefined : json['include_airlines'],
+        'maxLegDurationMinutes': json['max_leg_duration_minutes'] === undefined ? undefined : json['max_leg_duration_minutes'] === null ? null : json['max_leg_duration_minutes'],
         'maxStops': json['max_stops'] === undefined ? undefined : json['max_stops'] === null ? null : json['max_stops'],
     };
 }
@@ -138,6 +145,7 @@ export function StructuredFlightToJSONTyped(value?: StructuredFlight | null, ign
         'directions': value['directions'],
         'exclude_airlines': value['excludeAirlines'],
         'include_airlines': value['includeAirlines'],
+        'max_leg_duration_minutes': value['maxLegDurationMinutes'],
         'max_stops': value['maxStops'],
     };
 }

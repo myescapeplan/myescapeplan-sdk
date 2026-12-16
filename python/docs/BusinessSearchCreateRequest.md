@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **currency** | **str** |  | [optional] 
 **date_option_id** | **str** |  | [optional] 
 **dates** | [**DiscoveryDates**](DiscoveryDates.md) |  | [optional] 
-**destination_airport_iata_codes** | **List[str]** |  | [optional] 
+**destination_airport_iata_codes** | **List[str]** | Null means unrestricted; an empty allowlist permits no airport. | [optional] 
 **destination_ids** | **List[UUID]** |  | [optional] 
 **discovery_id** | **str** |  | [optional] 
 **flight** | [**StructuredFlight**](StructuredFlight.md) |  | [optional] 

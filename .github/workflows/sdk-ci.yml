@@ -53,7 +53,7 @@ jobs:
         working-directory: python
         run: |
           python -m pip install --upgrade pip
-          python -m pip install build twine openapi-spec-validator
+          python -m pip install build twine openapi-spec-validator jsonschema
           python -m build
           python -m twine check dist/*
           python -m compileall -q myescapeplan
@@ -68,78 +68,7 @@ jobs:
       - name: Verify OpenAPI snapshot and generated surface
         run: |
           openapi-spec-validator openapi/openapi.json
-          openapi-spec-validator openapi/sdk-v0.1.json
-          python - <<'PY'
-          import copy
-          import json
-          from pathlib import Path
-
-          canonical = json.loads(Path("openapi/openapi.json").read_text())
-          sdk_spec = json.loads(Path("openapi/sdk-v0.1.json").read_text())
-          assert canonical["openapi"].startswith("3.1.")
-          assert canonical["servers"] == [{"url": "https://api.myescapeplan.app"}]
-
-          expected_sdk_spec = copy.deepcopy(canonical)
-          expected_sdk_spec["paths"].pop(
-              "/api/v1/business/searches/{search_id}/events",
-              None,
-          )
-          assert sdk_spec == expected_sdk_spec
-
-          for manifest_name in (
-              "typescript/.mep-generated-files.json",
-              "python/.mep-generated-files.json",
-          ):
-              manifest = json.loads(Path(manifest_name).read_text())
-              assert manifest["sourceContract"] == "openapi/sdk-v0.1.json"
-              assert manifest["canonicalContract"] == "openapi/openapi.json"
-              assert all(Path(manifest_name).parent.joinpath(path).exists() for path in manifest["files"])
-
-          assert Path("typescript/LICENSE").read_text().startswith("MIT License")
-          assert Path("python/LICENSE").read_text().startswith("MIT License")
-          assert json.loads(Path("typescript/package.json").read_text())["version"] == "0.1.0"
-
-          expected = {
-              "createDiscovery",
-              "lookupDestinations",
-              "matchCatalogue",
-              "createSearch",
-              "listSearches",
-              "getUsage",
-              "getSearch",
-              "getSearchResults",
-              "getSearchResult",
-              "getSearchResultDetails",
-              "cancelSearch",
-          }
-          actual = {
-              operation["operationId"]
-              for path_item in sdk_spec["paths"].values()
-              for method, operation in path_item.items()
-              if method.lower() in {"get", "post", "put", "patch", "delete"}
-              and operation["operationId"] != "streamSearchEvents"
-          }
-          assert actual == expected
-          assert "streamSearchEvents" in {
-              operation["operationId"]
-              for path_item in canonical["paths"].values()
-              for method, operation in path_item.items()
-              if method.lower() in {"get", "post", "put", "patch", "delete"}
-          }
-
-          typescript = Path("typescript/src/apis/BusinessTravelAPIApi.ts").read_text()
-          python = Path(
-              "python/myescapeplan/api/business_travel_api_api.py"
-          ).read_text()
-          assert "streamSearchEvents" not in typescript
-          assert "stream_search_events" not in python
-          for operation_id in expected:
-              assert f"async {operation_id}" in typescript
-          for operation_id in expected:
-              snake_case = []
-              for index, character in enumerate(operation_id):
-                  if character.isupper() and index:
-                      snake_case.append("_")
-                  snake_case.append(character.lower())
-              assert f"async def {''.join(snake_case)}" in python
-          PY
+          openapi-spec-validator openapi/sdk-v1.0.json
+          python scripts/check_contract.py
+          node scripts/check_typescript.cjs
+          "$RUNNER_TEMP/mep-sdk-python-venv/bin/python" scripts/check_python.py

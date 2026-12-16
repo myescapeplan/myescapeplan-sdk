@@ -30,8 +30,9 @@ class StructuredStay(BaseModel):
     """ # noqa: E501
     amenities: Optional[Annotated[List[StrictStr], Field(max_length=17)]] = None
     direction: Optional[StrictStr] = 'prefer'
+    min_hotel_star_class: Optional[Annotated[int, Field(le=5, strict=True, ge=1)]] = None
     property_type: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["amenities", "direction", "property_type"]
+    __properties: ClassVar[List[str]] = ["amenities", "direction", "min_hotel_star_class", "property_type"]
 
     @field_validator('amenities')
     def amenities_validate_enum(cls, value):
@@ -60,8 +61,8 @@ class StructuredStay(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['resort', 'villa', 'apartment']):
-            raise ValueError("must be one of enum values ('resort', 'villa', 'apartment')")
+        if value not in set(['hotel', 'resort', 'villa', 'apartment']):
+            raise ValueError("must be one of enum values ('hotel', 'resort', 'villa', 'apartment')")
         return value
 
     model_config = ConfigDict(
@@ -103,6 +104,11 @@ class StructuredStay(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if min_hotel_star_class (nullable) is None
+        # and model_fields_set contains the field
+        if self.min_hotel_star_class is None and "min_hotel_star_class" in self.model_fields_set:
+            _dict['min_hotel_star_class'] = None
+
         # set to None if property_type (nullable) is None
         # and model_fields_set contains the field
         if self.property_type is None and "property_type" in self.model_fields_set:
@@ -122,6 +128,7 @@ class StructuredStay(BaseModel):
         _obj = cls.model_validate({
             "amenities": obj.get("amenities"),
             "direction": obj.get("direction") if obj.get("direction") is not None else 'prefer',
+            "min_hotel_star_class": obj.get("min_hotel_star_class"),
             "property_type": obj.get("property_type")
         })
         return _obj

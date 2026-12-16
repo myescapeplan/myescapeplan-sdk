@@ -27,6 +27,18 @@ export interface DiscoveryOrigin {
     airportIataCodes?: Array<string>;
     /**
      * 
+     * @type {DiscoveryOriginAuthorityEnum}
+     * @memberof DiscoveryOrigin
+     */
+    authority?: DiscoveryOriginAuthorityEnum | null;
+    /**
+     * 
+     * @type {DiscoveryOriginConflictResolutionEnum}
+     * @memberof DiscoveryOrigin
+     */
+    conflictResolution?: DiscoveryOriginConflictResolutionEnum | null;
+    /**
+     * 
      * @type {string}
      * @memberof DiscoveryOrigin
      */
@@ -69,6 +81,25 @@ export interface DiscoveryOrigin {
     type?: string | null;
 }
 
+
+/**
+ * @export
+ */
+export const DiscoveryOriginAuthorityEnum = {
+    Default: 'default',
+    Selected: 'selected'
+} as const;
+export type DiscoveryOriginAuthorityEnum = typeof DiscoveryOriginAuthorityEnum[keyof typeof DiscoveryOriginAuthorityEnum];
+
+/**
+ * @export
+ */
+export const DiscoveryOriginConflictResolutionEnum = {
+    Selected: 'selected'
+} as const;
+export type DiscoveryOriginConflictResolutionEnum = typeof DiscoveryOriginConflictResolutionEnum[keyof typeof DiscoveryOriginConflictResolutionEnum];
+
+
 /**
  * Check if a given object implements the DiscoveryOrigin interface.
  */
@@ -87,6 +118,8 @@ export function DiscoveryOriginFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'airportIataCodes': json['airport_iata_codes'] == null ? undefined : json['airport_iata_codes'],
+        'authority': json['authority'] === undefined ? undefined : json['authority'] === null ? null : json['authority'],
+        'conflictResolution': json['conflict_resolution'] === undefined ? undefined : json['conflict_resolution'] === null ? null : json['conflict_resolution'],
         'countryCode': json['country_code'] === undefined ? undefined : json['country_code'] === null ? null : json['country_code'],
         'iataCode': json['iata_code'] === undefined ? undefined : json['iata_code'] === null ? null : json['iata_code'],
         'lat': json['lat'] === undefined ? undefined : json['lat'] === null ? null : json['lat'],
@@ -109,6 +142,8 @@ export function DiscoveryOriginToJSONTyped(value?: DiscoveryOrigin | null, ignor
     return {
         
         'airport_iata_codes': value['airportIataCodes'],
+        'authority': value['authority'],
+        'conflict_resolution': value['conflictResolution'],
         'country_code': value['countryCode'],
         'iata_code': value['iataCode'],
         'lat': value['lat'],

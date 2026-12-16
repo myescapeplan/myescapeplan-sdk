@@ -14,10 +14,20 @@
 
 import * as runtime from '../runtime';
 import {
+    type BusinessDiscoveryResponse,
+    BusinessDiscoveryResponseFromJSON,
+    BusinessDiscoveryResponseToJSON,
+} from '../models/BusinessDiscoveryResponse';
+import {
     type BusinessErrorEnvelope,
     BusinessErrorEnvelopeFromJSON,
     BusinessErrorEnvelopeToJSON,
 } from '../models/BusinessErrorEnvelope';
+import {
+    type BusinessHotelChoicesRequest,
+    BusinessHotelChoicesRequestFromJSON,
+    BusinessHotelChoicesRequestToJSON,
+} from '../models/BusinessHotelChoicesRequest';
 import {
     type BusinessJobResource,
     BusinessJobResourceFromJSON,
@@ -79,10 +89,10 @@ import {
     DiscoveryRequestToJSON,
 } from '../models/DiscoveryRequest';
 import {
-    type DiscoveryResponse,
-    DiscoveryResponseFromJSON,
-    DiscoveryResponseToJSON,
-} from '../models/DiscoveryResponse';
+    type WidgetPublishedChoicesResponse,
+    WidgetPublishedChoicesResponseFromJSON,
+    WidgetPublishedChoicesResponseToJSON,
+} from '../models/WidgetPublishedChoicesResponse';
 
 export interface CancelSearchRequest {
     searchId: string;
@@ -116,6 +126,11 @@ export interface GetSearchResultDetailsRequest {
 
 export interface GetSearchResultsRequest {
     searchId: string;
+}
+
+export interface ListDiscoveryHotelChoicesRequest {
+    discoveryId: string;
+    businessHotelChoicesRequest: BusinessHotelChoicesRequest;
 }
 
 export interface ListSearchesRequest {
@@ -185,12 +200,12 @@ export interface BusinessTravelAPIApiInterface {
      * @throws {RequiredError}
      * @memberof BusinessTravelAPIApiInterface
      */
-    createDiscoveryRaw(requestParameters: CreateDiscoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiscoveryResponse>>;
+    createDiscoveryRaw(requestParameters: CreateDiscoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BusinessDiscoveryResponse>>;
 
     /**
      * Discover destination/date opportunities without live shopping
      */
-    createDiscovery(requestParameters: CreateDiscoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiscoveryResponse>;
+    createDiscovery(requestParameters: CreateDiscoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessDiscoveryResponse>;
 
     /**
      * Creates request options for createSearch without sending the request
@@ -278,7 +293,7 @@ export interface BusinessTravelAPIApiInterface {
     getSearchResultDetailsRequestOpts(requestParameters: GetSearchResultDetailsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Return the consumer-grade detail payload for a Business result.
+     * Return only the public fields for one verified Business result.
      * @summary Get rich details for one verified result
      * @param {string} searchId 
      * @param {string} resultId 
@@ -290,7 +305,7 @@ export interface BusinessTravelAPIApiInterface {
     getSearchResultDetailsRaw(requestParameters: GetSearchResultDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BusinessResultDetail>>;
 
     /**
-     * Return the consumer-grade detail payload for a Business result.
+     * Return only the public fields for one verified Business result.
      * Get rich details for one verified result
      */
     getSearchResultDetails(requestParameters: GetSearchResultDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessResultDetail>;
@@ -338,6 +353,31 @@ export interface BusinessTravelAPIApiInterface {
      * Get current Business API usage and allowances
      */
     getUsage(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessUsageResponse>;
+
+    /**
+     * Creates request options for listDiscoveryHotelChoices without sending the request
+     * @param {string} discoveryId 
+     * @param {BusinessHotelChoicesRequest} businessHotelChoicesRequest 
+     * @throws {RequiredError}
+     * @memberof BusinessTravelAPIApiInterface
+     */
+    listDiscoveryHotelChoicesRequestOpts(requestParameters: ListDiscoveryHotelChoicesRequest): Promise<runtime.RequestOpts>;
+
+    /**
+     * 
+     * @summary Business Discovery Hotel Choices
+     * @param {string} discoveryId 
+     * @param {BusinessHotelChoicesRequest} businessHotelChoicesRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof BusinessTravelAPIApiInterface
+     */
+    listDiscoveryHotelChoicesRaw(requestParameters: ListDiscoveryHotelChoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetPublishedChoicesResponse>>;
+
+    /**
+     * Business Discovery Hotel Choices
+     */
+    listDiscoveryHotelChoices(requestParameters: ListDiscoveryHotelChoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetPublishedChoicesResponse>;
 
     /**
      * Creates request options for listSearches without sending the request
@@ -409,7 +449,7 @@ export interface BusinessTravelAPIApiInterface {
     matchCatalogueRequestOpts(requestParameters: MatchCatalogueRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Project customer-owned products onto Discovery or known destinations.  This is a request-scoped BYO-candidate bridge: it does not persist customer inventory, call providers, claim availability, or consume a verified-search allowance.
+     * Project customer-owned products onto Discovery or known destinations.  This is a policy-bound request-scoped BYO-candidate bridge. Only explicitly enabled and bound API clients may match; it does not persist customer inventory, call providers, claim availability, or consume a verified-search allowance.
      * @summary Match customer catalogue products to Discovery or known destinations
      * @param {CatalogueMatchRequest} catalogueMatchRequest 
      * @param {*} [options] Override http request option.
@@ -419,7 +459,7 @@ export interface BusinessTravelAPIApiInterface {
     matchCatalogueRaw(requestParameters: MatchCatalogueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogueMatchResponse>>;
 
     /**
-     * Project customer-owned products onto Discovery or known destinations.  This is a request-scoped BYO-candidate bridge: it does not persist customer inventory, call providers, claim availability, or consume a verified-search allowance.
+     * Project customer-owned products onto Discovery or known destinations.  This is a policy-bound request-scoped BYO-candidate bridge. Only explicitly enabled and bound API clients may match; it does not persist customer inventory, call providers, claim availability, or consume a verified-search allowance.
      * Match customer catalogue products to Discovery or known destinations
      */
     matchCatalogue(requestParameters: MatchCatalogueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogueMatchResponse>;
@@ -527,17 +567,17 @@ export class BusinessTravelAPIApi extends runtime.BaseAPI implements BusinessTra
     /**
      * Discover destination/date opportunities without live shopping
      */
-    async createDiscoveryRaw(requestParameters: CreateDiscoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiscoveryResponse>> {
+    async createDiscoveryRaw(requestParameters: CreateDiscoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BusinessDiscoveryResponse>> {
         const requestOptions = await this.createDiscoveryRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => DiscoveryResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => BusinessDiscoveryResponseFromJSON(jsonValue));
     }
 
     /**
      * Discover destination/date opportunities without live shopping
      */
-    async createDiscovery(requestParameters: CreateDiscoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiscoveryResponse> {
+    async createDiscovery(requestParameters: CreateDiscoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessDiscoveryResponse> {
         const response = await this.createDiscoveryRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -758,7 +798,7 @@ export class BusinessTravelAPIApi extends runtime.BaseAPI implements BusinessTra
     }
 
     /**
-     * Return the consumer-grade detail payload for a Business result.
+     * Return only the public fields for one verified Business result.
      * Get rich details for one verified result
      */
     async getSearchResultDetailsRaw(requestParameters: GetSearchResultDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BusinessResultDetail>> {
@@ -769,7 +809,7 @@ export class BusinessTravelAPIApi extends runtime.BaseAPI implements BusinessTra
     }
 
     /**
-     * Return the consumer-grade detail payload for a Business result.
+     * Return only the public fields for one verified Business result.
      * Get rich details for one verified result
      */
     async getSearchResultDetails(requestParameters: GetSearchResultDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessResultDetail> {
@@ -864,6 +904,65 @@ export class BusinessTravelAPIApi extends runtime.BaseAPI implements BusinessTra
      */
     async getUsage(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessUsageResponse> {
         const response = await this.getUsageRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listDiscoveryHotelChoices without sending the request
+     */
+    async listDiscoveryHotelChoicesRequestOpts(requestParameters: ListDiscoveryHotelChoicesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['discoveryId'] == null) {
+            throw new runtime.RequiredError(
+                'discoveryId',
+                'Required parameter "discoveryId" was null or undefined when calling listDiscoveryHotelChoices().'
+            );
+        }
+
+        if (requestParameters['businessHotelChoicesRequest'] == null) {
+            throw new runtime.RequiredError(
+                'businessHotelChoicesRequest',
+                'Required parameter "businessHotelChoicesRequest" was null or undefined when calling listDiscoveryHotelChoices().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-KEY"] = await this.configuration.apiKey("X-API-KEY"); // BusinessApiKey authentication
+        }
+
+
+        let urlPath = `/api/v1/business/discovery/{discovery_id}/hotel-choices`;
+        urlPath = urlPath.replace('{discovery_id}', encodeURIComponent(String(requestParameters['discoveryId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BusinessHotelChoicesRequestToJSON(requestParameters['businessHotelChoicesRequest']),
+        };
+    }
+
+    /**
+     * Business Discovery Hotel Choices
+     */
+    async listDiscoveryHotelChoicesRaw(requestParameters: ListDiscoveryHotelChoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetPublishedChoicesResponse>> {
+        const requestOptions = await this.listDiscoveryHotelChoicesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => WidgetPublishedChoicesResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Business Discovery Hotel Choices
+     */
+    async listDiscoveryHotelChoices(requestParameters: ListDiscoveryHotelChoicesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetPublishedChoicesResponse> {
+        const response = await this.listDiscoveryHotelChoicesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1028,7 +1127,7 @@ export class BusinessTravelAPIApi extends runtime.BaseAPI implements BusinessTra
     }
 
     /**
-     * Project customer-owned products onto Discovery or known destinations.  This is a request-scoped BYO-candidate bridge: it does not persist customer inventory, call providers, claim availability, or consume a verified-search allowance.
+     * Project customer-owned products onto Discovery or known destinations.  This is a policy-bound request-scoped BYO-candidate bridge. Only explicitly enabled and bound API clients may match; it does not persist customer inventory, call providers, claim availability, or consume a verified-search allowance.
      * Match customer catalogue products to Discovery or known destinations
      */
     async matchCatalogueRaw(requestParameters: MatchCatalogueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogueMatchResponse>> {
@@ -1039,7 +1138,7 @@ export class BusinessTravelAPIApi extends runtime.BaseAPI implements BusinessTra
     }
 
     /**
-     * Project customer-owned products onto Discovery or known destinations.  This is a request-scoped BYO-candidate bridge: it does not persist customer inventory, call providers, claim availability, or consume a verified-search allowance.
+     * Project customer-owned products onto Discovery or known destinations.  This is a policy-bound request-scoped BYO-candidate bridge. Only explicitly enabled and bound API clients may match; it does not persist customer inventory, call providers, claim availability, or consume a verified-search allowance.
      * Match customer catalogue products to Discovery or known destinations
      */
     async matchCatalogue(requestParameters: MatchCatalogueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogueMatchResponse> {

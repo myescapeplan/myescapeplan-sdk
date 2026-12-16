@@ -7,14 +7,17 @@ Canonical destination identity from the active Discovery planner snapshot.
 
 Name | Type
 ------------ | -------------
+`airportIataCodes` | Array&lt;string&gt;
 `countryCode` | string
 `displayName` | string
+`iataCode` | string
 `id` | string
 `imageUrl` | string
 `kind` | string
 `lat` | number
 `lon` | number
 `name` | string
+`parentPlaceId` | string
 
 ## Example
 
@@ -23,14 +26,17 @@ import type { DiscoveryDestinationReference } from '@myescapeplan/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
+  "airportIataCodes": null,
   "countryCode": null,
   "displayName": null,
+  "iataCode": null,
   "id": null,
   "imageUrl": null,
   "kind": null,
   "lat": null,
   "lon": null,
   "name": null,
+  "parentPlaceId": null,
 } satisfies DiscoveryDestinationReference
 
 console.log(example)

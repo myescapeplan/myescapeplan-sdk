@@ -148,6 +148,57 @@
         "title": "AmenityType",
         "type": "string"
       },
+      "BudgetBasis": {
+        "additionalProperties": false,
+        "description": "Authored monetary basis; interpretation is owned by the producer.",
+        "properties": {
+          "component": {
+            "enum": [
+              "trip",
+              "accommodation"
+            ],
+            "title": "Component",
+            "type": "string"
+          },
+          "room_count": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Room Count"
+          },
+          "scope": {
+            "enum": [
+              "total",
+              "per_person",
+              "nightly"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "party",
+              "person",
+              "room"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "unit",
+          "component"
+        ],
+        "title": "BudgetBasis",
+        "type": "object"
+      },
       "BusinessApiError": {
         "properties": {
           "code": {
@@ -202,6 +253,150 @@
         "title": "BusinessConcurrencyUsage",
         "type": "object"
       },
+      "BusinessConstraintEvaluation": {
+        "additionalProperties": false,
+        "properties": {
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "must",
+                  "prefer",
+                  "prefer_must",
+                  "must_not",
+                  "prefer_avoid"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "experiential": {
+            "default": false,
+            "title": "Experiential",
+            "type": "boolean"
+          },
+          "nonstop_required": {
+            "default": false,
+            "title": "Nonstop Required",
+            "type": "boolean"
+          },
+          "observed_nights": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Nights"
+          },
+          "operator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator"
+          },
+          "relax_policy": {
+            "default": "UNKNOWN",
+            "enum": [
+              "AUTO",
+              "NEVER",
+              "SUGGEST_ONLY",
+              "UNKNOWN"
+            ],
+            "title": "Relax Policy",
+            "type": "string"
+          },
+          "relaxation_applied": {
+            "default": false,
+            "title": "Relaxation Applied",
+            "type": "boolean"
+          },
+          "requested_label": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Label"
+          },
+          "requested_nights": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Nights"
+          },
+          "source": {
+            "enum": [
+              "canonical_constraint",
+              "canonical_identity",
+              "canonical_date",
+              "destination_profile",
+              "activity_season",
+              "climatology",
+              "distance",
+              "calendar",
+              "supplier_search",
+              "selected_offer",
+              "none"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "stage": {
+            "default": "discovery",
+            "enum": [
+              "discovery",
+              "supplier_verification",
+              "offer_selection"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "matched",
+              "unmet",
+              "unknown",
+              "not_applicable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "status",
+          "source"
+        ],
+        "title": "BusinessConstraintEvaluation",
+        "type": "object"
+      },
       "BusinessDateOption": {
         "properties": {
           "date_option_id": {
@@ -212,6 +407,16 @@
             "default": "unknown",
             "title": "Date Type",
             "type": "string"
+          },
+          "decision_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TravellerDecisionEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "end_date": {
             "format": "date",
@@ -320,6 +525,16 @@
               }
             ],
             "title": "Unpriced Reason"
+          },
+          "verified_budget_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerifiedBudgetObservation"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -334,17 +549,6 @@
       "BusinessDetailDateOption": {
         "description": "Date-option detail with date-scoped component inventory.",
         "properties": {
-          "candidate_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Candidate Id"
-          },
           "date_option_kind": {
             "anyOf": [
               {
@@ -458,6 +662,891 @@
         "title": "BusinessDetailDateOption",
         "type": "object"
       },
+      "BusinessDiscoveryAirportRestrictions": {
+        "additionalProperties": false,
+        "properties": {
+          "arrival_allowlist": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrival Allowlist"
+          },
+          "departure_allowlist": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Departure Allowlist"
+          },
+          "effective_destination_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Effective Destination Airport Iata Codes",
+            "type": "array"
+          },
+          "effective_origin_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Effective Origin Airport Iata Codes",
+            "type": "array"
+          },
+          "excluded_departure_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Excluded Departure Airport Iata Codes",
+            "type": "array"
+          },
+          "per_destination": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoveryAirportDestinationRestriction"
+            },
+            "title": "Per Destination",
+            "type": "array"
+          },
+          "preferred_origin_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Preferred Origin Airport Iata Codes",
+            "type": "array"
+          },
+          "requested_destination_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Requested Destination Airport Iata Codes",
+            "type": "array"
+          },
+          "requested_origin_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Requested Origin Airport Iata Codes",
+            "type": "array"
+          },
+          "restriction_scope": {
+            "default": "unknown",
+            "enum": [
+              "none",
+              "global",
+              "per_destination",
+              "mixed",
+              "unknown"
+            ],
+            "title": "Restriction Scope",
+            "type": "string"
+          },
+          "unresolved_selected_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unresolved Selected Airport Iata Codes",
+            "type": "array"
+          }
+        },
+        "title": "BusinessDiscoveryAirportRestrictions",
+        "type": "object"
+      },
+      "BusinessDiscoveryConstraintReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "application_status": {
+            "default": "unknown",
+            "enum": [
+              "configured",
+              "relaxed",
+              "unsupported",
+              "unknown"
+            ],
+            "title": "Application Status",
+            "type": "string"
+          },
+          "constraint_type": {
+            "title": "Constraint Type",
+            "type": "string"
+          },
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "must",
+                  "prefer",
+                  "prefer_must"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "enforcement_classification": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ENFORCEABLE",
+                  "DEFERRED",
+                  "UNRESOLVED",
+                  "CONFIRMED_UNSUPPORTED"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enforcement Classification"
+          },
+          "operator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator"
+          },
+          "relax_policy": {
+            "title": "Relax Policy",
+            "type": "string"
+          },
+          "strict_until_relaxed": {
+            "default": false,
+            "title": "Strict Until Relaxed",
+            "type": "boolean"
+          },
+          "value": {
+            "$ref": "#/components/schemas/JsonValue"
+          },
+          "verification_status": {
+            "const": "not_verified",
+            "default": "not_verified",
+            "title": "Verification Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "value",
+          "constraint_type",
+          "relax_policy"
+        ],
+        "title": "BusinessDiscoveryConstraintReceipt",
+        "type": "object"
+      },
+      "BusinessDiscoveryDateOption": {
+        "additionalProperties": false,
+        "properties": {
+          "date_option_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Option Id"
+          },
+          "date_type": {
+            "default": "unknown",
+            "enum": [
+              "primary",
+              "flexible_window",
+              "nearby_alternative",
+              "unknown"
+            ],
+            "title": "Date Type",
+            "type": "string"
+          },
+          "decision_evidence": {
+            "$ref": "#/components/schemas/BusinessTravellerDecisionEvidence"
+          },
+          "effective_categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "flights",
+                    "hotels",
+                    "vacation_rentals"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Categories"
+          },
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "nights": {
+            "minimum": 1.0,
+            "title": "Nights",
+            "type": "integer"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date",
+          "nights"
+        ],
+        "title": "BusinessDiscoveryDateOption",
+        "type": "object"
+      },
+      "BusinessDiscoveryInterpretation": {
+        "additionalProperties": false,
+        "properties": {
+          "adults": {
+            "default": 1,
+            "description": "Legacy execution/display count; not authored traveller authority.",
+            "title": "Adults",
+            "type": "integer"
+          },
+          "airport_restrictions": {
+            "$ref": "#/components/schemas/BusinessDiscoveryAirportRestrictions"
+          },
+          "authority_status": {
+            "default": "partial",
+            "enum": [
+              "complete",
+              "partial"
+            ],
+            "title": "Authority Status",
+            "type": "string"
+          },
+          "budget_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Amount"
+          },
+          "budget_authority": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryBudgetReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "budget_component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "trip",
+                  "accommodation"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Component"
+          },
+          "budget_currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Currency"
+          },
+          "budget_min_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Min Amount"
+          },
+          "budget_scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Scope"
+          },
+          "budget_tier": {
+            "anyOf": [
+              {
+                "enum": [
+                  "budget",
+                  "standard",
+                  "premium"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Tier"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "children": {
+            "default": 0,
+            "description": "Legacy execution/display count; not authored traveller authority.",
+            "title": "Children",
+            "type": "integer"
+          },
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessDiscoveryConstraintReceipt"
+            },
+            "title": "Constraints",
+            "type": "array"
+          },
+          "date_authority": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryDateAuthority"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Mode"
+          },
+          "date_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Text"
+          },
+          "destination_scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryDestinationScopeReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration_nights": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Nights"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "event_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryEventEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exclusions": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessDiscoveryNegativeConstraintReceipt"
+            },
+            "title": "Exclusions",
+            "type": "array"
+          },
+          "interpretation_health": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InterpretationHealth"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "query_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query Language"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "traveller_authority": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryTravellerReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "BusinessDiscoveryInterpretation",
+        "type": "object"
+      },
+      "BusinessDiscoveryNegativeConstraintReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "application_status": {
+            "default": "unknown",
+            "enum": [
+              "configured",
+              "relaxed",
+              "unsupported",
+              "unknown"
+            ],
+            "title": "Application Status",
+            "type": "string"
+          },
+          "constraint_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Constraint Type"
+          },
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "must_not",
+              "prefer_avoid"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "enforcement_classification": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ENFORCEABLE",
+                  "DEFERRED",
+                  "UNRESOLVED",
+                  "CONFIRMED_UNSUPPORTED"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enforcement Classification"
+          },
+          "operator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator"
+          },
+          "relax_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relax Policy"
+          },
+          "strength": {
+            "enum": [
+              "hard",
+              "soft"
+            ],
+            "title": "Strength",
+            "type": "string"
+          },
+          "strict_until_relaxed": {
+            "default": false,
+            "title": "Strict Until Relaxed",
+            "type": "boolean"
+          },
+          "value": {
+            "$ref": "#/components/schemas/JsonValue"
+          },
+          "verification_status": {
+            "const": "not_verified",
+            "default": "not_verified",
+            "title": "Verification Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "value",
+          "direction",
+          "strength"
+        ],
+        "title": "BusinessDiscoveryNegativeConstraintReceipt",
+        "type": "object"
+      },
+      "BusinessDiscoveryOpportunity": {
+        "additionalProperties": false,
+        "properties": {
+          "date_options": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessDiscoveryDateOption"
+            },
+            "title": "Date Options",
+            "type": "array"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/DiscoveryDestination"
+          },
+          "destination_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Destination Airport Iata Codes",
+            "type": "array"
+          },
+          "effective_categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "flights",
+                    "hotels",
+                    "vacation_rentals"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Categories"
+          },
+          "fit": {
+            "$ref": "#/components/schemas/DiscoveryFit"
+          },
+          "operational_destination_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Operational Destination Airport Iata Codes",
+            "type": "array"
+          },
+          "opportunity_id": {
+            "title": "Opportunity Id",
+            "type": "string"
+          },
+          "origin_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Origin Airport Iata Codes",
+            "type": "array"
+          },
+          "provider_effective_destination_airport_iata_codes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Effective Destination Airport Iata Codes"
+          },
+          "provider_restriction_consistency_status": {
+            "default": "unknown",
+            "enum": [
+              "consistent",
+              "broadened",
+              "narrowed",
+              "conflicting",
+              "unknown"
+            ],
+            "title": "Provider Restriction Consistency Status",
+            "type": "string"
+          },
+          "rank": {
+            "minimum": 1.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "required_destination_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Required Destination Airport Iata Codes",
+            "type": "array"
+          },
+          "search_inputs_available": {
+            "$ref": "#/components/schemas/DiscoverySearchInputsAvailable"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "verification_status": {
+            "const": "not_verified",
+            "default": "not_verified",
+            "title": "Verification Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "opportunity_id",
+          "destination",
+          "rank"
+        ],
+        "title": "BusinessDiscoveryOpportunity",
+        "type": "object"
+      },
+      "BusinessDiscoveryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "discovery_id": {
+            "title": "Discovery Id",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
+          "interpreted_request": {
+            "$ref": "#/components/schemas/BusinessDiscoveryInterpretation"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/DiscoveryMeta"
+          },
+          "opportunities": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessDiscoveryOpportunity"
+            },
+            "title": "Opportunities",
+            "type": "array"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "resolved_origin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResolvedOriginReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "no_results"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "status",
+          "discovery_id",
+          "expires_at",
+          "interpreted_request"
+        ],
+        "title": "BusinessDiscoveryResponse",
+        "type": "object"
+      },
       "BusinessErrorEnvelope": {
         "properties": {
           "error": {
@@ -468,6 +1557,29 @@
           "error"
         ],
         "title": "BusinessErrorEnvelope",
+        "type": "object"
+      },
+      "BusinessHotelChoicesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "date_option_id": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Date Option Id",
+            "type": "string"
+          },
+          "opportunity_id": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Opportunity Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "opportunity_id",
+          "date_option_id"
+        ],
+        "title": "BusinessHotelChoicesRequest",
         "type": "object"
       },
       "BusinessJobLinks": {
@@ -866,12 +1978,20 @@
             ]
           },
           "destination_airport_iata_codes": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 32,
-            "title": "Destination Airport Iata Codes",
-            "type": "array"
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 32,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null means unrestricted; an empty allowlist permits no airport.",
+            "title": "Destination Airport Iata Codes"
           },
           "destination_ids": {
             "items": {
@@ -1355,6 +2475,42 @@
         "title": "BusinessTrackSummary",
         "type": "object"
       },
+      "BusinessTravellerDecisionEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "authority_complete": {
+            "default": false,
+            "title": "Authority Complete",
+            "type": "boolean"
+          },
+          "authority_present": {
+            "default": false,
+            "title": "Authority Present",
+            "type": "boolean"
+          },
+          "evaluations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/BusinessConstraintEvaluation"
+            },
+            "title": "Evaluations",
+            "type": "array"
+          },
+          "fit": {
+            "default": "unknown",
+            "enum": [
+              "strong",
+              "possible",
+              "stretch",
+              "unknown"
+            ],
+            "title": "Fit",
+            "type": "string"
+          }
+        },
+        "title": "BusinessTravellerDecisionEvidence",
+        "type": "object"
+      },
       "BusinessTripResultDetail": {
         "description": "Rich detail projection shared by the consumer and Advisor products.",
         "properties": {
@@ -1602,39 +2758,6 @@
             ],
             "title": "Requested Categories"
           },
-          "run_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Run Id"
-          },
-          "search_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Search Id"
-          },
-          "spec_hash": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Spec Hash"
-          },
           "status": {
             "title": "Status",
             "type": "string"
@@ -1864,6 +2987,53 @@
         "title": "BusinessVerifiedSearchUsage",
         "type": "object"
       },
+      "CalendarControl": {
+        "additionalProperties": false,
+        "properties": {
+          "clear": {
+            "default": false,
+            "title": "Clear",
+            "type": "boolean"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "relative_period": "#/components/schemas/PublicRelativePeriod",
+                    "weekend_period": "#/components/schemas/PublicWeekendPeriod"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PublicRelativePeriod"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PublicWeekendPeriod"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "shape": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeekendShape"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "CalendarControl",
+        "type": "object"
+      },
       "CatalogueDestinationMatches": {
         "additionalProperties": false,
         "properties": {
@@ -1963,6 +3133,30 @@
             ],
             "title": "Subtype"
           },
+          "supplier_group_id": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Group Id"
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
           "tags": {
             "items": {
               "type": "string"
@@ -1996,12 +3190,28 @@
             "title": "Match Basis",
             "type": "string"
           },
+          "priority_tier": {
+            "maximum": 2.0,
+            "minimum": -1.0,
+            "title": "Priority Tier",
+            "type": "integer"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Reason Codes",
+            "type": "array"
+          },
           "ref": {
             "$ref": "#/components/schemas/CatalogueRef"
           }
         },
         "required": [
-          "ref"
+          "ref",
+          "priority_tier",
+          "reason_codes"
         ],
         "title": "CatalogueItemMatch",
         "type": "object"
@@ -2069,6 +3279,9 @@
             ],
             "title": "Discovery Id"
           },
+          "studio_policy": {
+            "$ref": "#/components/schemas/CataloguePolicyEvidence"
+          },
           "unmatched_refs": {
             "items": {
               "$ref": "#/components/schemas/CatalogueRef"
@@ -2078,7 +3291,54 @@
             "type": "array"
           }
         },
+        "required": [
+          "studio_policy"
+        ],
         "title": "CatalogueMatchResponse",
+        "type": "object"
+      },
+      "CataloguePolicyEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "bookable": {
+            "const": false,
+            "default": false,
+            "title": "Bookable",
+            "type": "boolean"
+          },
+          "fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "live_supplier_verified": {
+            "const": false,
+            "default": false,
+            "title": "Live Supplier Verified",
+            "type": "boolean"
+          },
+          "policy_id": {
+            "title": "Policy Id",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "scope": {
+            "const": "request_scoped",
+            "default": "request_scoped",
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_id",
+          "revision",
+          "fingerprint"
+        ],
+        "title": "CataloguePolicyEvidence",
         "type": "object"
       },
       "CatalogueRef": {
@@ -2117,9 +3377,266 @@
         "title": "CatalogueRef",
         "type": "object"
       },
+      "ConstraintEvaluation": {
+        "additionalProperties": false,
+        "properties": {
+          "authoritative_invalidation": {
+            "default": false,
+            "title": "Authoritative Invalidation",
+            "type": "boolean"
+          },
+          "budget": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryBudgetReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "constraint_id": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Constraint Id",
+            "type": "string"
+          },
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "must",
+                  "prefer",
+                  "prefer_must",
+                  "must_not",
+                  "prefer_avoid"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "exact_party_total": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact Party Total"
+          },
+          "experiential": {
+            "default": false,
+            "title": "Experiential",
+            "type": "boolean"
+          },
+          "nonstop_required": {
+            "default": false,
+            "title": "Nonstop Required",
+            "type": "boolean"
+          },
+          "observed_nights": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Nights"
+          },
+          "operator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator"
+          },
+          "relax_policy": {
+            "default": "UNKNOWN",
+            "enum": [
+              "AUTO",
+              "NEVER",
+              "SUGGEST_ONLY",
+              "UNKNOWN"
+            ],
+            "title": "Relax Policy",
+            "type": "string"
+          },
+          "relaxation_applied": {
+            "default": false,
+            "title": "Relaxation Applied",
+            "type": "boolean"
+          },
+          "requested_label": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Label"
+          },
+          "requested_nights": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Nights"
+          },
+          "revision": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "canonical_constraint",
+              "canonical_identity",
+              "canonical_date",
+              "destination_profile",
+              "activity_season",
+              "climatology",
+              "distance",
+              "calendar",
+              "supplier_search",
+              "selected_offer",
+              "none"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "stage": {
+            "default": "discovery",
+            "enum": [
+              "discovery",
+              "supplier_verification",
+              "offer_selection"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "matched",
+              "unmet",
+              "unknown",
+              "not_applicable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "constraint_id",
+          "code",
+          "dimension",
+          "status",
+          "source"
+        ],
+        "title": "ConstraintEvaluation",
+        "type": "object"
+      },
+      "DateBound": {
+        "additionalProperties": false,
+        "description": "Independent authority for one trip endpoint.\n\nFull exact trips belong in ``exact_date_ranges``. ``exact`` remains useful\nfor one-sided authored constraints such as \"leave on 10 September\" or\n\"return on 20 September\".",
+        "properties": {
+          "earliest": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earliest"
+          },
+          "exact": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest"
+          },
+          "preferred": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred"
+          }
+        },
+        "title": "DateBound",
+        "type": "object"
+      },
       "DateOptionComponentSummary": {
         "description": "Lightweight component inventory for one exact date option.\n\nComponent metadata is deliberately scoped to the DateOption instead of the\ndestination card. This prevents a selected sibling date from displaying a\nflight/stay count or \"from\" price that belongs to another date variant.\n\nKeep property/destination metadata such as amenities, images, descriptions,\nreviews, and static events OUT of this model. Those are deduped at their\nnatural property/destination scope and selected by candidate/date identity.",
         "properties": {
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
           "min_price": {
             "anyOf": [
               {
@@ -2140,6 +3657,21 @@
               }
             ],
             "title": "Option Count"
+          },
+          "pricing_source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "VERIFIED",
+                  "ESTIMATED"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricing Source"
           }
         },
         "title": "DateOptionComponentSummary",
@@ -2175,6 +3707,52 @@
           "end_date"
         ],
         "title": "DateRange",
+        "type": "object"
+      },
+      "DateWindow": {
+        "additionalProperties": false,
+        "description": "One authored flexible calendar window.\n\nA legal candidate trip must fit wholly inside one positive DateWindow.\nOptional preferred endpoints are ranking hints only and never widen legality.",
+        "properties": {
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "preferred_end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred End Date"
+          },
+          "preferred_start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred Start Date"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ],
+        "title": "DateWindow",
         "type": "object"
       },
       "DestinationAccessSummary": {
@@ -2280,6 +3858,28 @@
         "title": "DestinationReasonPayload",
         "type": "object"
       },
+      "DiscoveryAirportDestinationRestriction": {
+        "additionalProperties": false,
+        "properties": {
+          "airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Airport Iata Codes",
+            "type": "array"
+          },
+          "destination_id": {
+            "format": "uuid",
+            "title": "Destination Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination_id"
+        ],
+        "title": "DiscoveryAirportDestinationRestriction",
+        "type": "object"
+      },
       "DiscoveryBudget": {
         "additionalProperties": false,
         "properties": {
@@ -2294,6 +3894,16 @@
               }
             ],
             "title": "Amount"
+          },
+          "basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BudgetBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "currency": {
             "maxLength": 3,
@@ -2314,7 +3924,7 @@
             "title": "Min Amount"
           },
           "scope": {
-            "default": "per_person",
+            "description": "Omit when basis is supplied; basis then sets the scope. Otherwise an omitted scope means per_person.",
             "enum": [
               "total",
               "per_person",
@@ -2329,6 +3939,251 @@
           "currency"
         ],
         "title": "DiscoveryBudget",
+        "type": "object"
+      },
+      "DiscoveryBudgetReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "component": {
+            "enum": [
+              "trip",
+              "accommodation"
+            ],
+            "title": "Component",
+            "type": "string"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "min_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Amount"
+          },
+          "qualifier": {
+            "anyOf": [
+              {
+                "enum": [
+                  "max",
+                  "min",
+                  "around",
+                  "range"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualifier"
+          },
+          "room_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Room Count"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "enum": [
+                  "total",
+                  "per_person",
+                  "nightly"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "enum": [
+                  "party",
+                  "person",
+                  "room"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "title": "DiscoveryBudgetReceipt",
+        "type": "object"
+      },
+      "DiscoveryCountReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "exact",
+              "range",
+              "minimum",
+              "maximum",
+              "alternatives",
+              "approximate"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "query",
+              "structured",
+              "derived"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "values",
+          "source"
+        ],
+        "title": "DiscoveryCountReceipt",
+        "type": "object"
+      },
+      "DiscoveryDateAuthority": {
+        "additionalProperties": false,
+        "description": "Read-only projection of TripDateConstraint, not selectable trip dates.",
+        "properties": {
+          "calendar_shape": {
+            "anyOf": [
+              {
+                "enum": [
+                  "weekend",
+                  "long_weekend"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calendar Shape"
+          },
+          "date_windows": {
+            "items": {
+              "$ref": "#/components/schemas/DateWindow"
+            },
+            "title": "Date Windows",
+            "type": "array"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DurationConstraint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DateBound"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "exact_date_ranges": {
+            "items": {
+              "$ref": "#/components/schemas/ExactDateRange"
+            },
+            "title": "Exact Date Ranges",
+            "type": "array"
+          },
+          "excluded_windows": {
+            "items": {
+              "$ref": "#/components/schemas/DateWindow"
+            },
+            "title": "Excluded Windows",
+            "type": "array"
+          },
+          "holiday_avoidance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HolidayAvoidance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DateBound"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weekly_pattern": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeeklyDatePattern"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "DiscoveryDateAuthority",
         "type": "object"
       },
       "DiscoveryDateBound": {
@@ -2362,58 +4217,19 @@
         "title": "DiscoveryDateBound",
         "type": "object"
       },
-      "DiscoveryDateOption": {
+      "DiscoveryDates": {
         "additionalProperties": false,
         "properties": {
-          "date_option_id": {
+          "calendar_control": {
             "anyOf": [
               {
-                "type": "string"
+                "$ref": "#/components/schemas/CalendarControl"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Date Option Id"
+            ]
           },
-          "date_type": {
-            "default": "unknown",
-            "enum": [
-              "primary",
-              "flexible_window",
-              "nearby_alternative",
-              "unknown"
-            ],
-            "title": "Date Type",
-            "type": "string"
-          },
-          "end_date": {
-            "format": "date",
-            "title": "End Date",
-            "type": "string"
-          },
-          "nights": {
-            "minimum": 1.0,
-            "title": "Nights",
-            "type": "integer"
-          },
-          "start_date": {
-            "format": "date",
-            "title": "Start Date",
-            "type": "string"
-          }
-        },
-        "required": [
-          "start_date",
-          "end_date",
-          "nights"
-        ],
-        "title": "DiscoveryDateOption",
-        "type": "object"
-      },
-      "DiscoveryDates": {
-        "additionalProperties": false,
-        "properties": {
           "date_text": {
             "anyOf": [
               {
@@ -2461,6 +4277,12 @@
             ],
             "title": "End Date"
           },
+          "include_nearby_dates": {
+            "default": false,
+            "description": "Requires exact start_date and end_date. Also return the planner's bounded nearby_alternative dates, with the exact pair first. When false, verified search prices only the exact pair.",
+            "title": "Include Nearby Dates",
+            "type": "boolean"
+          },
           "outer_window": {
             "anyOf": [
               {
@@ -2470,6 +4292,17 @@
                 "type": "null"
               }
             ]
+          },
+          "school_break": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SchoolBreakSelection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Use a published school break only after confirming the traveller's school follows that calendar. Requires duration_nights and no other date selection. Departure and checkout must both fall inside the published break."
           },
           "start": {
             "anyOf": [
@@ -2552,6 +4385,32 @@
             ],
             "title": "Kind"
           },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -2613,6 +4472,14 @@
         "additionalProperties": false,
         "description": "Canonical destination identity from the active Discovery planner snapshot.",
         "properties": {
+          "airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Airport Iata Codes",
+            "type": "array"
+          },
           "country_code": {
             "anyOf": [
               {
@@ -2627,6 +4494,20 @@
           "display_name": {
             "title": "Display Name",
             "type": "string"
+          },
+          "iata_code": {
+            "anyOf": [
+              {
+                "maxLength": 3,
+                "minLength": 3,
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Iata Code"
           },
           "id": {
             "format": "uuid",
@@ -2685,6 +4566,18 @@
           "name": {
             "title": "Name",
             "type": "string"
+          },
+          "parent_place_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Place Id"
           }
         },
         "required": [
@@ -2693,6 +4586,143 @@
           "display_name"
         ],
         "title": "DiscoveryDestinationReference",
+        "type": "object"
+      },
+      "DiscoveryDestinationScopeReceipt": {
+        "additionalProperties": false,
+        "description": "Canonical trip geography, not the suggestions returned by the planner.",
+        "properties": {
+          "destination_terms": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Destination Terms",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "open",
+              "constrained"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "required_destinations": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoveryRequiredDestination"
+            },
+            "title": "Required Destinations",
+            "type": "array"
+          },
+          "unresolved_destination_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unresolved Destination Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "DiscoveryDestinationScopeReceipt",
+        "type": "object"
+      },
+      "DiscoveryEventChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "destination_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Destination Name"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "opportunity_id": {
+            "title": "Opportunity Id",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "opportunity_id",
+          "title",
+          "source"
+        ],
+        "title": "DiscoveryEventChoice",
+        "type": "object"
+      },
+      "DiscoveryEventEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/DiscoveryEventChoice"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "no_match",
+              "catalogue_unavailable",
+              "catalogue_empty",
+              "disabled",
+              "scope_unresolved",
+              "invalid_event_query",
+              "multiple_required_events"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "unresolved_required_events": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unresolved Required Events",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "DiscoveryEventEvidence",
         "type": "object"
       },
       "DiscoveryFit": {
@@ -2723,160 +4753,6 @@
           }
         },
         "title": "DiscoveryFit",
-        "type": "object"
-      },
-      "DiscoveryInterpretation": {
-        "additionalProperties": false,
-        "properties": {
-          "adults": {
-            "default": 1,
-            "title": "Adults",
-            "type": "integer"
-          },
-          "budget_amount": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Budget Amount"
-          },
-          "budget_currency": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Budget Currency"
-          },
-          "budget_min_amount": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Budget Min Amount"
-          },
-          "budget_scope": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Budget Scope"
-          },
-          "categories": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Categories",
-            "type": "array"
-          },
-          "children": {
-            "default": 0,
-            "title": "Children",
-            "type": "integer"
-          },
-          "date_mode": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Date Mode"
-          },
-          "date_text": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Date Text"
-          },
-          "duration_nights": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Duration Nights"
-          },
-          "end_date": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "End Date"
-          },
-          "origin": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Origin"
-          },
-          "start_date": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Start Date"
-          },
-          "title": {
-            "title": "Title",
-            "type": "string"
-          },
-          "warnings": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Warnings",
-            "type": "array"
-          }
-        },
-        "required": [
-          "title"
-        ],
-        "title": "DiscoveryInterpretation",
         "type": "object"
       },
       "DiscoveryMeta": {
@@ -2919,79 +4795,6 @@
         "title": "DiscoveryMeta",
         "type": "object"
       },
-      "DiscoveryOpportunity": {
-        "additionalProperties": false,
-        "properties": {
-          "date_options": {
-            "items": {
-              "$ref": "#/components/schemas/DiscoveryDateOption"
-            },
-            "title": "Date Options",
-            "type": "array"
-          },
-          "destination": {
-            "$ref": "#/components/schemas/DiscoveryDestination"
-          },
-          "destination_airport_iata_codes": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 32,
-            "title": "Destination Airport Iata Codes",
-            "type": "array"
-          },
-          "fit": {
-            "$ref": "#/components/schemas/DiscoveryFit"
-          },
-          "opportunity_id": {
-            "title": "Opportunity Id",
-            "type": "string"
-          },
-          "origin_airport_iata_codes": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 32,
-            "title": "Origin Airport Iata Codes",
-            "type": "array"
-          },
-          "rank": {
-            "minimum": 1.0,
-            "title": "Rank",
-            "type": "integer"
-          },
-          "reasons": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Reasons",
-            "type": "array"
-          },
-          "search_inputs_available": {
-            "$ref": "#/components/schemas/DiscoverySearchInputsAvailable"
-          },
-          "tags": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Tags",
-            "type": "array"
-          },
-          "verification_status": {
-            "const": "not_verified",
-            "default": "not_verified",
-            "title": "Verification Status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "opportunity_id",
-          "destination",
-          "rank"
-        ],
-        "title": "DiscoveryOpportunity",
-        "type": "object"
-      },
       "DiscoveryOrigin": {
         "additionalProperties": false,
         "description": "Stable origin input independent of consumer planning artifacts.",
@@ -3003,6 +4806,33 @@
             "maxItems": 32,
             "title": "Airport Iata Codes",
             "type": "array"
+          },
+          "authority": {
+            "anyOf": [
+              {
+                "enum": [
+                  "default",
+                  "selected"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authority"
+          },
+          "conflict_resolution": {
+            "anyOf": [
+              {
+                "const": "selected",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conflict Resolution"
           },
           "country_code": {
             "anyOf": [
@@ -3118,16 +4948,27 @@
       },
       "DiscoveryParty": {
         "additionalProperties": false,
+        "description": "Supply scalar counts or authority, never both. Do not fill in missing counts when supplying authority.",
         "properties": {
           "adults": {
-            "default": 1,
+            "description": "Omit with authority. Otherwise an omitted count means 1.",
             "maximum": 10.0,
             "minimum": 1.0,
             "title": "Adults",
             "type": "integer"
           },
+          "authority": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StructuredTravellerInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "children": {
-            "default": 0,
+            "description": "Omit with authority. Otherwise an omitted count means 0.",
             "maximum": 10.0,
             "minimum": 0.0,
             "title": "Children",
@@ -3273,12 +5114,20 @@
             ]
           },
           "destination_airport_iata_codes": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 32,
-            "title": "Destination Airport Iata Codes",
-            "type": "array"
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 32,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null means unrestricted; an empty allowlist permits no airport.",
+            "title": "Destination Airport Iata Codes"
           },
           "destination_ids": {
             "items": {
@@ -3383,19 +5232,15 @@
         "title": "DiscoveryRequest",
         "type": "object"
       },
-      "DiscoveryResponse": {
+      "DiscoveryRequiredDestination": {
         "additionalProperties": false,
         "properties": {
-          "discovery_id": {
-            "title": "Discovery Id",
+          "canonical_id": {
+            "format": "uuid",
+            "title": "Canonical Id",
             "type": "string"
           },
-          "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
-          },
-          "idempotency_key": {
+          "display_label": {
             "anyOf": [
               {
                 "type": "string"
@@ -3404,53 +5249,13 @@
                 "type": "null"
               }
             ],
-            "title": "Idempotency Key"
-          },
-          "interpreted_request": {
-            "$ref": "#/components/schemas/DiscoveryInterpretation"
-          },
-          "meta": {
-            "$ref": "#/components/schemas/DiscoveryMeta"
-          },
-          "opportunities": {
-            "items": {
-              "$ref": "#/components/schemas/DiscoveryOpportunity"
-            },
-            "title": "Opportunities",
-            "type": "array"
-          },
-          "reason": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reason"
-          },
-          "request_id": {
-            "title": "Request Id",
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "ok",
-              "no_results"
-            ],
-            "title": "Status",
-            "type": "string"
+            "title": "Display Label"
           }
         },
         "required": [
-          "request_id",
-          "status",
-          "discovery_id",
-          "interpreted_request",
-          "expires_at"
+          "canonical_id"
         ],
-        "title": "DiscoveryResponse",
+        "title": "DiscoveryRequiredDestination",
         "type": "object"
       },
       "DiscoverySearchInputsAvailable": {
@@ -3474,6 +5279,112 @@
           }
         },
         "title": "DiscoverySearchInputsAvailable",
+        "type": "object"
+      },
+      "DiscoveryTravellerReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "adult_ages": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Adult Ages",
+            "type": "array"
+          },
+          "adults": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryCountReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "child_ages": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Child Ages",
+            "type": "array"
+          },
+          "children": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryCountReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "exact_adults": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact Adults"
+          },
+          "exact_children": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact Children"
+          },
+          "exact_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact Total"
+          },
+          "requires_confirmation": {
+            "default": false,
+            "title": "Requires Confirmation",
+            "type": "boolean"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiscoveryCountReceipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unresolved_fields": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Unresolved Fields",
+            "type": "array"
+          }
+        },
+        "required": [
+          "complete"
+        ],
+        "title": "DiscoveryTravellerReceipt",
         "type": "object"
       },
       "DiscoveryUsage": {
@@ -3510,6 +5421,66 @@
         "title": "DiscoveryUsage",
         "type": "object"
       },
+      "DurationConstraint": {
+        "additionalProperties": false,
+        "description": "Canonical stay-length authority plus authorship provenance.\n\nThis object says what is legal/preferred. It deliberately does not choose\nwhich durations the planner should enumerate.",
+        "properties": {
+          "allowed_days": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Allowed Days",
+            "type": "array"
+          },
+          "authored": {
+            "default": false,
+            "title": "Authored",
+            "type": "boolean"
+          },
+          "max_days": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Days"
+          },
+          "min_days": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Days"
+          },
+          "preferred_days": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred Days"
+          }
+        },
+        "title": "DurationConstraint",
+        "type": "object"
+      },
       "EventDetail": {
         "properties": {
           "event": {
@@ -3522,6 +5493,28 @@
         "title": "EventDetail",
         "type": "object"
       },
+      "ExactDateRange": {
+        "additionalProperties": false,
+        "description": "One authored exact trip alternative.",
+        "properties": {
+          "end_date": {
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_date",
+          "end_date"
+        ],
+        "title": "ExactDateRange",
+        "type": "object"
+      },
       "FlightDetail": {
         "properties": {
           "flight": {
@@ -3532,6 +5525,40 @@
           "flight"
         ],
         "title": "FlightDetail",
+        "type": "object"
+      },
+      "HolidayAvoidance": {
+        "additionalProperties": false,
+        "description": "Backend-owned public-holiday preference; country-level only.",
+        "properties": {
+          "countries": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Countries",
+            "type": "array"
+          },
+          "destination": {
+            "default": false,
+            "title": "Destination",
+            "type": "boolean"
+          },
+          "origin": {
+            "default": false,
+            "title": "Origin",
+            "type": "boolean"
+          },
+          "unresolved_countries": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Unresolved Countries",
+            "type": "array"
+          }
+        },
+        "title": "HolidayAvoidance",
         "type": "object"
       },
       "ImageAttribution": {
@@ -3597,6 +5624,17 @@
       },
       "ImageObject": {
         "properties": {
+          "alt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alt"
+          },
           "attribution": {
             "anyOf": [
               {
@@ -3750,6 +5788,33 @@
         "title": "ImageObject",
         "type": "object"
       },
+      "InterpretationHealth": {
+        "additionalProperties": false,
+        "properties": {
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Issues",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "model",
+              "fallback"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "InterpretationHealth",
+        "type": "object"
+      },
+      "JsonValue": {},
       "Money": {
         "description": "Internal Money representation.\namount_minor: integer value of the currency (e.g., cents)\ncurrency: ISO 4217 currency code (e.g., \"USD\", \"EUR\")\nraw_text: original raw text string if available\ncurrency_source: source of currency inference (provider, symbol_inferred, unknown)\ncurrency_confidence: confidence level of inference",
         "properties": {
@@ -4044,8 +6109,273 @@
         "title": "ProviderUrl",
         "type": "object"
       },
+      "PublicProductAction": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "external_booking",
+              "external_availability",
+              "product_details",
+              "advisor_enquiry",
+              "quote_request",
+              "availability_request"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "route_id": {
+            "title": "Route Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "route_id",
+          "kind",
+          "label"
+        ],
+        "title": "PublicProductAction",
+        "type": "object"
+      },
+      "PublicRelativePeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "default": "calendar",
+            "enum": [
+              "calendar",
+              "today",
+              "next_boundary"
+            ],
+            "title": "Anchor",
+            "type": "string"
+          },
+          "count": {
+            "default": 1,
+            "maximum": 366.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "kind": {
+            "const": "relative_period",
+            "title": "Kind",
+            "type": "string"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 36.0,
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "unit": {
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "unit"
+        ],
+        "title": "PublicRelativePeriod",
+        "type": "object"
+      },
+      "PublicWeekendPeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "weekend_period",
+            "title": "Kind",
+            "type": "string"
+          },
+          "offset_weeks": {
+            "maximum": 52.0,
+            "minimum": 0.0,
+            "title": "Offset Weeks",
+            "type": "integer"
+          },
+          "shape": {
+            "$ref": "#/components/schemas/WeekendShape",
+            "default": "WEEKEND"
+          }
+        },
+        "required": [
+          "kind",
+          "offset_weeks"
+        ],
+        "title": "PublicWeekendPeriod",
+        "type": "object"
+      },
+      "ResolvedOriginReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "display_name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Display Name",
+            "type": "string"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 90.0,
+                "minimum": -90.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": -180.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon"
+          },
+          "operational_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Operational Airport Iata Codes",
+            "type": "array"
+          },
+          "place_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Place Id"
+          },
+          "place_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Place Type"
+          },
+          "preferred_airport_iata_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "title": "Preferred Airport Iata Codes",
+            "type": "array"
+          },
+          "source": {
+            "default": "unspecified",
+            "enum": [
+              "query",
+              "default",
+              "selected",
+              "unspecified"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "resolved",
+              "unresolved",
+              "ambiguous",
+              "needs_confirmation"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "display_name",
+          "status"
+        ],
+        "title": "ResolvedOriginReceipt",
+        "type": "object"
+      },
+      "SchoolBreakSelection": {
+        "additionalProperties": false,
+        "description": "Use only when the traveller's school follows this published calendar.",
+        "properties": {
+          "calendar_revision": {
+            "const": "ni-de-2026-27-v1",
+            "title": "Calendar Revision",
+            "type": "string"
+          },
+          "jurisdiction": {
+            "const": "GB-NIR",
+            "title": "Jurisdiction",
+            "type": "string"
+          },
+          "term": {
+            "enum": [
+              "christmas",
+              "february_mid_term",
+              "easter"
+            ],
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "jurisdiction",
+          "calendar_revision",
+          "term"
+        ],
+        "title": "SchoolBreakSelection",
+        "type": "object"
+      },
       "SlimStandardizedFlightOffer": {
         "properties": {
+          "applied_return_offer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Return Offer Id"
+          },
           "can_unlock_return": {
             "default": false,
             "title": "Can Unlock Return",
@@ -4707,18 +7037,6 @@
             "title": "Date Unverified",
             "type": "boolean"
           },
-          "debug_info": {
-            "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Debug Info"
-          },
           "description": {
             "anyOf": [
               {
@@ -4791,6 +7109,16 @@
               }
             ],
             "title": "Id"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageObject"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "image_url": {
             "anyOf": [
@@ -5383,6 +7711,22 @@
             ],
             "title": "Nightly Price"
           },
+          "occupancy_pricing": {
+            "anyOf": [
+              {
+                "enum": [
+                  "confirmed",
+                  "estimated_child_ages",
+                  "requires_confirmation"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occupancy Pricing"
+          },
           "price_insights": {
             "items": {
               "$ref": "#/components/schemas/PriceInsight"
@@ -5621,19 +7965,55 @@
         "title": "StayTransportOption",
         "type": "object"
       },
+      "StructuredCountInput": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "exact",
+              "range",
+              "minimum",
+              "maximum",
+              "alternatives",
+              "approximate"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "values"
+        ],
+        "title": "StructuredCountInput",
+        "type": "object"
+      },
       "StructuredFlight": {
         "additionalProperties": false,
         "properties": {
           "cabin_class": {
             "anyOf": [
               {
-                "enum": [
-                  "economy",
-                  "premium_economy",
-                  "business",
-                  "first"
-                ],
-                "type": "string"
+                "items": {
+                  "enum": [
+                    "economy",
+                    "premium_economy",
+                    "business",
+                    "first"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "type": "array"
               },
               {
                 "type": "null"
@@ -5662,6 +8042,7 @@
               "enum": [
                 "cabin_class",
                 "max_stops",
+                "max_leg_duration_minutes",
                 "include_airlines",
                 "exclude_airlines"
               ]
@@ -5670,6 +8051,7 @@
             "type": "object"
           },
           "exclude_airlines": {
+            "description": "3-letter airline ICAO designators or full airline names.",
             "items": {
               "type": "string"
             },
@@ -5678,12 +8060,26 @@
             "type": "array"
           },
           "include_airlines": {
+            "description": "3-letter airline ICAO designators or full airline names.",
             "items": {
               "type": "string"
             },
             "maxItems": 20,
             "title": "Include Airlines",
             "type": "array"
+          },
+          "max_leg_duration_minutes": {
+            "anyOf": [
+              {
+                "maximum": 2880.0,
+                "minimum": 30.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Leg Duration Minutes"
           },
           "max_stops": {
             "anyOf": [
@@ -5741,10 +8137,24 @@
             "title": "Direction",
             "type": "string"
           },
+          "min_hotel_star_class": {
+            "anyOf": [
+              {
+                "maximum": 5.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Hotel Star Class"
+          },
           "property_type": {
             "anyOf": [
               {
                 "enum": [
+                  "hotel",
                   "resort",
                   "villa",
                   "apartment"
@@ -5759,6 +8169,109 @@
           }
         },
         "title": "StructuredStay",
+        "type": "object"
+      },
+      "StructuredTravellerInput": {
+        "additionalProperties": false,
+        "description": "Explicit transport-authored party; never accept model evidence from a client.",
+        "properties": {
+          "adult_ages": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "title": "Adult Ages",
+            "type": "array"
+          },
+          "adults": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StructuredCountInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "child_ages": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "title": "Child Ages",
+            "type": "array"
+          },
+          "children": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StructuredCountInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "complete": {
+            "default": false,
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StructuredCountInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "StructuredTravellerInput",
+        "type": "object"
+      },
+      "TravellerDecisionEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "authority_complete": {
+            "default": false,
+            "title": "Authority Complete",
+            "type": "boolean"
+          },
+          "authority_present": {
+            "default": false,
+            "title": "Authority Present",
+            "type": "boolean"
+          },
+          "evaluations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ConstraintEvaluation"
+            },
+            "title": "Evaluations",
+            "type": "array"
+          },
+          "fit": {
+            "default": "unknown",
+            "enum": [
+              "strong",
+              "possible",
+              "stretch",
+              "unknown"
+            ],
+            "title": "Fit",
+            "type": "string"
+          },
+          "version": {
+            "const": 2,
+            "default": 2,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "title": "TravellerDecisionEvidence",
         "type": "object"
       },
       "TripAnchor": {
@@ -5910,6 +8423,73 @@
         "title": "TripPrice",
         "type": "object"
       },
+      "VerifiedBudgetObservation": {
+        "additionalProperties": false,
+        "description": "Date-specific verified budget verdict; no supplier amount or economics.",
+        "properties": {
+          "component": {
+            "enum": [
+              "trip",
+              "accommodation"
+            ],
+            "title": "Component",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "effective_ceiling": {
+            "exclusiveMinimum": 0.0,
+            "title": "Effective Ceiling",
+            "type": "number"
+          },
+          "maximum": {
+            "exclusiveMinimum": 0.0,
+            "title": "Maximum",
+            "type": "number"
+          },
+          "nights": {
+            "minimum": 1.0,
+            "title": "Nights",
+            "type": "integer"
+          },
+          "party_total": {
+            "minimum": 1.0,
+            "title": "Party Total",
+            "type": "integer"
+          },
+          "scope": {
+            "enum": [
+              "total",
+              "per_person",
+              "nightly"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "matched",
+              "unmet"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "currency",
+          "maximum",
+          "effective_ceiling",
+          "component",
+          "scope",
+          "party_total",
+          "nights"
+        ],
+        "title": "VerifiedBudgetObservation",
+        "type": "object"
+      },
       "WeatherHint": {
         "properties": {
           "confidence": {
@@ -6019,6 +8599,232 @@
         ],
         "title": "WeatherObservation",
         "type": "object"
+      },
+      "WeekendShape": {
+        "description": "Semantic weekend trip shapes that carry their own calendar envelope.",
+        "enum": [
+          "WEEKEND",
+          "LONG_WEEKEND"
+        ],
+        "title": "WeekendShape",
+        "type": "string"
+      },
+      "WeeklyDatePattern": {
+        "additionalProperties": false,
+        "properties": {
+          "duration_days": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 31.0,
+            "title": "Duration Days",
+            "type": "integer"
+          },
+          "end_weekday": {
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "End Weekday",
+            "type": "integer"
+          },
+          "recurrence": {
+            "default": "weekly",
+            "title": "Recurrence",
+            "type": "string"
+          },
+          "semantic_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semantic Label"
+          },
+          "start_weekday": {
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Start Weekday",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start_weekday",
+          "end_weekday",
+          "duration_days"
+        ],
+        "title": "WeeklyDatePattern",
+        "type": "object"
+      },
+      "WidgetIndicativeRateGuidance": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "availability_verified": {
+            "const": false,
+            "default": false,
+            "title": "Availability Verified",
+            "type": "boolean"
+          },
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "booking_enabled": {
+            "const": false,
+            "default": false,
+            "title": "Booking Enabled",
+            "type": "boolean"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "disclosure": {
+            "const": "Indicative partner-managed estimate; confirm price and availability with supplier",
+            "title": "Disclosure",
+            "type": "string"
+          },
+          "fees": {
+            "title": "Fees",
+            "type": "string"
+          },
+          "live_verified": {
+            "const": false,
+            "default": false,
+            "title": "Live Verified",
+            "type": "boolean"
+          },
+          "meal": {
+            "title": "Meal",
+            "type": "string"
+          },
+          "price_kind": {
+            "title": "Price Kind",
+            "type": "string"
+          },
+          "taxes": {
+            "title": "Taxes",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "basis",
+          "price_kind",
+          "taxes",
+          "fees",
+          "meal",
+          "disclosure"
+        ],
+        "title": "WidgetIndicativeRateGuidance",
+        "type": "object"
+      },
+      "WidgetPublishedChoicesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "display": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WidgetPublishedHotelDisplay"
+            },
+            "title": "Display",
+            "type": "object"
+          },
+          "indicative_guidance": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WidgetIndicativeRateGuidance"
+            },
+            "title": "Indicative Guidance",
+            "type": "object"
+          },
+          "live_verified": {
+            "const": false,
+            "default": false,
+            "title": "Live Verified",
+            "type": "boolean"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/WidgetPublishedProductChoice"
+            },
+            "maxItems": 100,
+            "title": "Products",
+            "type": "array"
+          }
+        },
+        "title": "WidgetPublishedChoicesResponse",
+        "type": "object"
+      },
+      "WidgetPublishedHotelDisplay": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PublicProductAction"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actions"
+          },
+          "property_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Type"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "WidgetPublishedHotelDisplay",
+        "type": "object"
+      },
+      "WidgetPublishedProductChoice": {
+        "additionalProperties": false,
+        "description": "A visitor can pick identity only; its authority comes from owned artifacts.",
+        "properties": {
+          "adapter": {
+            "const": "hotel",
+            "default": "hotel",
+            "title": "Adapter",
+            "type": "string"
+          },
+          "external_id": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "External Id",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "external_id",
+          "revision"
+        ],
+        "title": "WidgetPublishedProductChoice",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -6044,7 +8850,7 @@
   "paths": {
     "/api/v1/business/catalogue/matches": {
       "post": {
-        "description": "Project customer-owned products onto Discovery or known destinations.\n\nThis is a request-scoped BYO-candidate bridge: it does not persist customer\ninventory, call providers, claim availability, or consume a verified-search\nallowance.",
+        "description": "Project customer-owned products onto Discovery or known destinations.\n\nThis is a policy-bound request-scoped BYO-candidate bridge. Only\nexplicitly enabled and bound API clients may match; it does not persist\ncustomer inventory, call providers, claim availability, or consume a\nverified-search allowance.",
         "operationId": "matchCatalogue",
         "requestBody": {
           "content": {
@@ -6231,7 +9037,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DiscoveryResponse"
+                  "$ref": "#/components/schemas/BusinessDiscoveryResponse"
                 }
               }
             },
@@ -6550,6 +9356,173 @@
           }
         ],
         "summary": "Resolve destinations from the active Discovery planner snapshot",
+        "tags": [
+          "Business Travel API"
+        ]
+      }
+    },
+    "/api/v1/business/discovery/{discovery_id}/hotel-choices": {
+      "post": {
+        "operationId": "listDiscoveryHotelChoices",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "discovery_id",
+            "required": true,
+            "schema": {
+              "title": "Discovery Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessHotelChoicesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetPublishedChoicesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request is invalid."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "Business API authentication is required."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The API key is invalid or missing the required scope."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The requested Business API resource was not found."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request conflicts with existing Business API state."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The requested Business API resource has expired."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The request payload is invalid."
+          },
+          "425": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The requested representation is not ready yet."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "Business quota or rate limit reached."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unexpected Business API failure."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The Business API is temporarily unavailable."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessErrorEnvelope"
+                }
+              }
+            },
+            "description": "The Business API request timed out."
+          }
+        },
+        "security": [
+          {
+            "BusinessApiKey": []
+          }
+        ],
+        "summary": "Business Discovery Hotel Choices",
         "tags": [
           "Business Travel API"
         ]
@@ -7791,7 +10764,7 @@
     },
     "/api/v1/business/searches/{search_id}/results/{result_id}/details": {
       "get": {
-        "description": "Return the consumer-grade detail payload for a Business result.",
+        "description": "Return only the public fields for one verified Business result.",
         "operationId": "getSearchResultDetails",
         "parameters": [
           {

@@ -1,12 +1,14 @@
 
 # DiscoveryParty
 
+Supply scalar counts or authority, never both. Do not fill in missing counts when supplying authority.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
 `adults` | number
+`authority` | [StructuredTravellerInput](StructuredTravellerInput.md)
 `children` | number
 
 ## Example
@@ -17,6 +19,7 @@ import type { DiscoveryParty } from '@myescapeplan/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "adults": null,
+  "authority": null,
   "children": null,
 } satisfies DiscoveryParty
 

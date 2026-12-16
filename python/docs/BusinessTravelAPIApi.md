@@ -4,9 +4,10 @@ The generated MyEscapePlan Travel Discovery API client.
 
 Canonical developer documentation: https://business.myescapeplan.app/developers
 
-## Supported v0.1 operations
+## Supported v1.0 operations
 
 - create_discovery - discover destination/date opportunities.
+- list_discovery_hotel_choices - read eligible published hotel choices, not live quotes.
 - lookup_destinations - resolve destinations from the active planner snapshot.
 - match_catalogue - match customer-owned products to Discovery or known destinations.
 - create_search - create a detached verified-search job.
@@ -22,5 +23,5 @@ All methods use the canonical /api/v1/business/... paths with the default API
 origin https://api.myescapeplan.app.
 
 The canonical route remains in `openapi/openapi.json`, but progressive NDJSON
-event streaming is intentionally excluded from the generated v0.1 SDK. Use
+event streaming is intentionally excluded from the generated v1.0 SDK. Use
 the standard polling/search-result flow or a raw streaming HTTP client.

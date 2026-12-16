@@ -6,14 +6,17 @@ Canonical destination identity from the active Discovery planner snapshot.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**airport_iata_codes** | **List[str]** |  | [optional] 
 **country_code** | **str** |  | [optional] 
 **display_name** | **str** |  | 
+**iata_code** | **str** |  | [optional] 
 **id** | **UUID** |  | 
 **image_url** | **str** |  | [optional] 
 **kind** | **str** |  | [optional] 
 **lat** | **float** |  | [optional] 
 **lon** | **float** |  | [optional] 
 **name** | **str** |  | 
+**parent_place_id** | **UUID** |  | [optional] 
 
 ## Example
 

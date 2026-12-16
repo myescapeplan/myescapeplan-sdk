@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `amount` | number
+`basis` | [BudgetBasis](BudgetBasis.md)
 `currency` | string
 `minAmount` | number
 `scope` | string
@@ -19,6 +20,7 @@ import type { DiscoveryBudget } from '@myescapeplan/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "amount": null,
+  "basis": null,
   "currency": null,
   "minAmount": null,
   "scope": null,

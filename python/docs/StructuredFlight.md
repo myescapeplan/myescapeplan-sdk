@@ -5,11 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cabin_class** | **str** |  | [optional] 
+**cabin_class** | **List[str]** |  | [optional] 
 **direction** | **str** |  | [optional] [default to 'prefer']
 **directions** | **Dict[str, str]** |  | [optional] 
-**exclude_airlines** | **List[str]** |  | [optional] 
-**include_airlines** | **List[str]** |  | [optional] 
+**exclude_airlines** | **List[str]** | 3-letter airline ICAO designators or full airline names. | [optional] 
+**include_airlines** | **List[str]** | 3-letter airline ICAO designators or full airline names. | [optional] 
+**max_leg_duration_minutes** | **int** |  | [optional] 
 **max_stops** | **int** |  | [optional] 
 
 ## Example

@@ -7,7 +7,6 @@ Date-option detail with date-scoped component inventory.
 
 Name | Type
 ------------ | -------------
-`candidateId` | string
 `dateOptionKind` | [DateOptionKind](DateOptionKind.md)
 `dates` | [DateRange](DateRange.md)
 `eventSummary` | [DateOptionComponentSummary](DateOptionComponentSummary.md)
@@ -27,7 +26,6 @@ import type { BusinessDetailDateOption } from '@myescapeplan/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "candidateId": null,
   "dateOptionKind": null,
   "dates": null,
   "eventSummary": null,

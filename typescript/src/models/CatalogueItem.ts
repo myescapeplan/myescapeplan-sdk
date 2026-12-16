@@ -77,6 +77,18 @@ export interface CatalogueItem {
     subtype?: string | null;
     /**
      * 
+     * @type {string}
+     * @memberof CatalogueItem
+     */
+    supplierGroupId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CatalogueItem
+     */
+    supplierId?: string | null;
+    /**
+     * 
      * @type {Array<string>}
      * @memberof CatalogueItem
      */
@@ -138,6 +150,8 @@ export function CatalogueItemFromJSONTyped(json: any, ignoreDiscriminator: boole
         'kind': json['kind'],
         'ref': CatalogueRefFromJSON(json['ref']),
         'subtype': json['subtype'] === undefined ? undefined : json['subtype'] === null ? null : json['subtype'],
+        'supplierGroupId': json['supplier_group_id'] === undefined ? undefined : json['supplier_group_id'] === null ? null : json['supplier_group_id'],
+        'supplierId': json['supplier_id'] === undefined ? undefined : json['supplier_id'] === null ? null : json['supplier_id'],
         'tags': json['tags'] == null ? undefined : json['tags'],
         'title': json['title'],
     };
@@ -161,6 +175,8 @@ export function CatalogueItemToJSONTyped(value?: CatalogueItem | null, ignoreDis
         'kind': value['kind'],
         'ref': CatalogueRefToJSON(value['ref']),
         'subtype': value['subtype'],
+        'supplier_group_id': value['supplierGroupId'],
+        'supplier_id': value['supplierId'],
         'tags': value['tags'],
         'title': value['title'],
     };

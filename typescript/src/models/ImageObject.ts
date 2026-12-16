@@ -29,6 +29,12 @@ import {
 export interface ImageObject {
     /**
      * 
+     * @type {string}
+     * @memberof ImageObject
+     */
+    alt?: string | null;
+    /**
+     * 
      * @type {ImageAttribution}
      * @memberof ImageObject
      */
@@ -131,6 +137,7 @@ export function ImageObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
+        'alt': json['alt'] === undefined ? undefined : json['alt'] === null ? null : json['alt'],
         'attribution': json['attribution'] === undefined ? undefined : json['attribution'] === null ? null : ImageAttributionFromJSON(json['attribution']),
         'blurHash': json['blur_hash'] === undefined ? undefined : json['blur_hash'] === null ? null : json['blur_hash'],
         'credits': json['credits'] === undefined ? undefined : json['credits'] === null ? null : json['credits'],
@@ -159,6 +166,7 @@ export function ImageObjectToJSONTyped(value?: ImageObject | null, ignoreDiscrim
 
     return {
         
+        'alt': value['alt'],
         'attribution': ImageAttributionToJSON(value['attribution']),
         'blur_hash': value['blurHash'],
         'credits': value['credits'],

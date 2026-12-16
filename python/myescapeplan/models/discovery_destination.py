@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from uuid import UUID
 from myescapeplan.models.image_object import ImageObject
 from typing import Optional, Set
@@ -35,10 +36,12 @@ class DiscoveryDestination(BaseModel):
     id: UUID
     image: Optional[ImageObject] = None
     kind: Optional[StrictStr] = None
+    lat: Optional[Union[Annotated[float, Field(le=90.0, strict=True, ge=-90.0)], Annotated[int, Field(le=90, strict=True, ge=-90)]]] = None
+    lon: Optional[Union[Annotated[float, Field(le=180.0, strict=True, ge=-180.0)], Annotated[int, Field(le=180, strict=True, ge=-180)]]] = None
     name: StrictStr
     region: Optional[StrictStr] = None
     subtitle: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["country_code", "country_name", "display_name", "id", "image", "kind", "name", "region", "subtitle"]
+    __properties: ClassVar[List[str]] = ["country_code", "country_name", "display_name", "id", "image", "kind", "lat", "lon", "name", "region", "subtitle"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -102,6 +105,16 @@ class DiscoveryDestination(BaseModel):
         if self.kind is None and "kind" in self.model_fields_set:
             _dict['kind'] = None
 
+        # set to None if lat (nullable) is None
+        # and model_fields_set contains the field
+        if self.lat is None and "lat" in self.model_fields_set:
+            _dict['lat'] = None
+
+        # set to None if lon (nullable) is None
+        # and model_fields_set contains the field
+        if self.lon is None and "lon" in self.model_fields_set:
+            _dict['lon'] = None
+
         # set to None if region (nullable) is None
         # and model_fields_set contains the field
         if self.region is None and "region" in self.model_fields_set:
@@ -130,6 +143,8 @@ class DiscoveryDestination(BaseModel):
             "id": obj.get("id"),
             "image": ImageObject.from_dict(obj["image"]) if obj.get("image") is not None else None,
             "kind": obj.get("kind"),
+            "lat": obj.get("lat"),
+            "lon": obj.get("lon"),
             "name": obj.get("name"),
             "region": obj.get("region"),
             "subtitle": obj.get("subtitle")

@@ -17,7 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from myescapeplan.models.trip_price import TripPrice
 from typing import Optional, Set
@@ -28,9 +29,21 @@ class DateOptionComponentSummary(BaseModel):
     """
     Lightweight component inventory for one exact date option.  Component metadata is deliberately scoped to the DateOption instead of the destination card. This prevents a selected sibling date from displaying a flight/stay count or \"from\" price that belongs to another date variant.  Keep property/destination metadata such as amenities, images, descriptions, reviews, and static events OUT of this model. Those are deduped at their natural property/destination scope and selected by candidate/date identity.
     """ # noqa: E501
+    expires_at: Optional[datetime] = None
     min_price: Optional[TripPrice] = None
     option_count: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["min_price", "option_count"]
+    pricing_source: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["expires_at", "min_price", "option_count", "pricing_source"]
+
+    @field_validator('pricing_source')
+    def pricing_source_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['VERIFIED', 'ESTIMATED']):
+            raise ValueError("must be one of enum values ('VERIFIED', 'ESTIMATED')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +87,11 @@ class DateOptionComponentSummary(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of min_price
         if self.min_price:
             _dict['min_price'] = self.min_price.to_dict()
+        # set to None if expires_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.expires_at is None and "expires_at" in self.model_fields_set:
+            _dict['expires_at'] = None
+
         # set to None if min_price (nullable) is None
         # and model_fields_set contains the field
         if self.min_price is None and "min_price" in self.model_fields_set:
@@ -83,6 +101,11 @@ class DateOptionComponentSummary(BaseModel):
         # and model_fields_set contains the field
         if self.option_count is None and "option_count" in self.model_fields_set:
             _dict['option_count'] = None
+
+        # set to None if pricing_source (nullable) is None
+        # and model_fields_set contains the field
+        if self.pricing_source is None and "pricing_source" in self.model_fields_set:
+            _dict['pricing_source'] = None
 
         return _dict
 
@@ -96,8 +119,10 @@ class DateOptionComponentSummary(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "expires_at": obj.get("expires_at"),
             "min_price": TripPrice.from_dict(obj["min_price"]) if obj.get("min_price") is not None else None,
-            "option_count": obj.get("option_count")
+            "option_count": obj.get("option_count"),
+            "pricing_source": obj.get("pricing_source")
         })
         return _obj
 

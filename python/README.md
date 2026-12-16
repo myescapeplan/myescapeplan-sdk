@@ -71,7 +71,7 @@ for the handoff flow, usage endpoint, response models and current capability
 boundaries.
 
 The canonical OpenAPI contract contains progressive NDJSON streaming, which is
-intentionally omitted from SDK v0.1. Use the polling/search-result flow or a raw
+intentionally omitted from SDK v1.0. Use the polling/search-result flow or a raw
 streaming client for that route.
 
 ## Verify the package

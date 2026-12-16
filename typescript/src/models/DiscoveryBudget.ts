@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BudgetBasis } from './BudgetBasis';
+import {
+    BudgetBasisFromJSON,
+    BudgetBasisFromJSONTyped,
+    BudgetBasisToJSON,
+    BudgetBasisToJSONTyped,
+} from './BudgetBasis';
+
 /**
  * 
  * @export
@@ -27,6 +35,12 @@ export interface DiscoveryBudget {
     amount?: number | null;
     /**
      * 
+     * @type {BudgetBasis}
+     * @memberof DiscoveryBudget
+     */
+    basis?: BudgetBasis | null;
+    /**
+     * 
      * @type {string}
      * @memberof DiscoveryBudget
      */
@@ -38,7 +52,7 @@ export interface DiscoveryBudget {
      */
     minAmount?: number | null;
     /**
-     * 
+     * Omit when basis is supplied; basis then sets the scope. Otherwise an omitted scope means per_person.
      * @type {DiscoveryBudgetScopeEnum}
      * @memberof DiscoveryBudget
      */
@@ -77,6 +91,7 @@ export function DiscoveryBudgetFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
+        'basis': json['basis'] === undefined ? undefined : json['basis'] === null ? null : BudgetBasisFromJSON(json['basis']),
         'currency': json['currency'],
         'minAmount': json['min_amount'] === undefined ? undefined : json['min_amount'] === null ? null : json['min_amount'],
         'scope': json['scope'] == null ? undefined : json['scope'],
@@ -95,6 +110,7 @@ export function DiscoveryBudgetToJSONTyped(value?: DiscoveryBudget | null, ignor
     return {
         
         'amount': value['amount'],
+        'basis': BudgetBasisToJSON(value['basis']),
         'currency': value['currency'],
         'min_amount': value['minAmount'],
         'scope': value['scope'],

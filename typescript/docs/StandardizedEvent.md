@@ -10,7 +10,6 @@ Name | Type
 `address` | string
 `category` | string
 `dateUnverified` | boolean
-`debugInfo` | { [key: string]: any; }
 `description` | string
 `durationMinutes` | number
 `end` | Date
@@ -18,6 +17,7 @@ Name | Type
 `fxAsOf` | Date
 `geoUnverified` | boolean
 `id` | string
+`image` | [ImageObject](ImageObject.md)
 `imageUrl` | string
 `imageUrls` | Array&lt;string&gt;
 `isApprox` | boolean
@@ -51,7 +51,6 @@ const example = {
   "address": null,
   "category": null,
   "dateUnverified": null,
-  "debugInfo": null,
   "description": null,
   "durationMinutes": null,
   "end": null,
@@ -59,6 +58,7 @@ const example = {
   "fxAsOf": null,
   "geoUnverified": null,
   "id": null,
+  "image": null,
   "imageUrl": null,
   "imageUrls": null,
   "isApprox": null,

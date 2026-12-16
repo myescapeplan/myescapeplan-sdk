@@ -45,6 +45,11 @@ jobs:
         with:
           python-version: "3.10"
 
+      - name: Check published Business schema before packaging
+        run: |
+          python -m pip install jsonschema
+          python scripts/check_contract.py --live
+
       - name: Verify release versions match the tag
         shell: bash
         run: |

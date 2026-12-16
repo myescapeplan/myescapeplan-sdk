@@ -6,11 +6,14 @@
 
 Name | Type
 ------------ | -------------
+`calendarControl` | [CalendarControl](CalendarControl.md)
 `dateText` | string
 `durationNights` | number
 `end` | [DiscoveryDateBound](DiscoveryDateBound.md)
 `endDate` | Date
+`includeNearbyDates` | boolean
 `outerWindow` | [DiscoveryOuterWindow](DiscoveryOuterWindow.md)
+`schoolBreak` | [SchoolBreakSelection](SchoolBreakSelection.md)
 `start` | [DiscoveryDateBound](DiscoveryDateBound.md)
 `startDate` | Date
 
@@ -21,11 +24,14 @@ import type { DiscoveryDates } from '@myescapeplan/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
+  "calendarControl": null,
   "dateText": null,
   "durationNights": null,
   "end": null,
   "endDate": null,
+  "includeNearbyDates": null,
   "outerWindow": null,
+  "schoolBreak": null,
   "start": null,
   "startDate": null,
 } satisfies DiscoveryDates

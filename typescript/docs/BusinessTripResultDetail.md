@@ -28,9 +28,6 @@ Name | Type
 `reason` | string
 `rentals` | [Array&lt;StayDetail&gt;](StayDetail.md)
 `requestedCategories` | Array&lt;string&gt;
-`runId` | string
-`searchId` | string
-`specHash` | string
 `status` | string
 `totalEventsCount` | number
 `totalFlightsCount` | number
@@ -67,9 +64,6 @@ const example = {
   "reason": null,
   "rentals": null,
   "requestedCategories": null,
-  "runId": null,
-  "searchId": null,
-  "specHash": null,
   "status": null,
   "totalEventsCount": null,
   "totalFlightsCount": null,

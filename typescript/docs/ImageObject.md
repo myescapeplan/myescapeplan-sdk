@@ -6,6 +6,7 @@
 
 Name | Type
 ------------ | -------------
+`alt` | string
 `attribution` | [ImageAttribution](ImageAttribution.md)
 `blurHash` | string
 `credits` | string
@@ -28,6 +29,7 @@ import type { ImageObject } from '@myescapeplan/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
+  "alt": null,
   "attribution": null,
   "blurHash": null,
   "credits": null,

@@ -43,6 +43,12 @@ import {
 export interface SlimStandardizedFlightOffer {
     /**
      * 
+     * @type {string}
+     * @memberof SlimStandardizedFlightOffer
+     */
+    appliedReturnOfferId?: string | null;
+    /**
+     * 
      * @type {boolean}
      * @memberof SlimStandardizedFlightOffer
      */
@@ -179,6 +185,7 @@ export function SlimStandardizedFlightOfferFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
+        'appliedReturnOfferId': json['applied_return_offer_id'] === undefined ? undefined : json['applied_return_offer_id'] === null ? null : json['applied_return_offer_id'],
         'canUnlockReturn': json['can_unlock_return'] == null ? undefined : json['can_unlock_return'],
         'currency': json['currency'] === undefined ? undefined : json['currency'] === null ? null : json['currency'],
         'emissionsGramsCo2e': json['emissions_grams_co2e'] === undefined ? undefined : json['emissions_grams_co2e'] === null ? null : json['emissions_grams_co2e'],
@@ -212,6 +219,7 @@ export function SlimStandardizedFlightOfferToJSONTyped(value?: SlimStandardizedF
 
     return {
         
+        'applied_return_offer_id': value['appliedReturnOfferId'],
         'can_unlock_return': value['canUnlockReturn'],
         'currency': value['currency'],
         'emissions_grams_co2e': value['emissionsGramsCo2e'],

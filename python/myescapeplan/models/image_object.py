@@ -28,6 +28,7 @@ class ImageObject(BaseModel):
     """
     ImageObject
     """ # noqa: E501
+    alt: Optional[StrictStr] = None
     attribution: Optional[ImageAttribution] = None
     blur_hash: Optional[StrictStr] = None
     credits: Optional[StrictStr] = None
@@ -42,7 +43,7 @@ class ImageObject(BaseModel):
     url: StrictStr
     usage_kind: Optional[StrictStr] = None
     width: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["attribution", "blur_hash", "credits", "download_location", "height", "is_fallback", "license", "original_url", "provider", "provider_asset_id", "source_url", "url", "usage_kind", "width"]
+    __properties: ClassVar[List[str]] = ["alt", "attribution", "blur_hash", "credits", "download_location", "height", "is_fallback", "license", "original_url", "provider", "provider_asset_id", "source_url", "url", "usage_kind", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +87,11 @@ class ImageObject(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of attribution
         if self.attribution:
             _dict['attribution'] = self.attribution.to_dict()
+        # set to None if alt (nullable) is None
+        # and model_fields_set contains the field
+        if self.alt is None and "alt" in self.model_fields_set:
+            _dict['alt'] = None
+
         # set to None if attribution (nullable) is None
         # and model_fields_set contains the field
         if self.attribution is None and "attribution" in self.model_fields_set:
@@ -163,6 +169,7 @@ class ImageObject(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "alt": obj.get("alt"),
             "attribution": ImageAttribution.from_dict(obj["attribution"]) if obj.get("attribution") is not None else None,
             "blur_hash": obj.get("blur_hash"),
             "credits": obj.get("credits"),

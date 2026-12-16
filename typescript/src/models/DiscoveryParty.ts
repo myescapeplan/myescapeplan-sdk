@@ -13,20 +13,34 @@
  */
 
 import { mapValues } from '../runtime';
+import type { StructuredTravellerInput } from './StructuredTravellerInput';
+import {
+    StructuredTravellerInputFromJSON,
+    StructuredTravellerInputFromJSONTyped,
+    StructuredTravellerInputToJSON,
+    StructuredTravellerInputToJSONTyped,
+} from './StructuredTravellerInput';
+
 /**
- * 
+ * Supply scalar counts or authority, never both. Do not fill in missing counts when supplying authority.
  * @export
  * @interface DiscoveryParty
  */
 export interface DiscoveryParty {
     /**
-     * 
+     * Omit with authority. Otherwise an omitted count means 1.
      * @type {number}
      * @memberof DiscoveryParty
      */
     adults?: number;
     /**
      * 
+     * @type {StructuredTravellerInput}
+     * @memberof DiscoveryParty
+     */
+    authority?: StructuredTravellerInput | null;
+    /**
+     * Omit with authority. Otherwise an omitted count means 0.
      * @type {number}
      * @memberof DiscoveryParty
      */
@@ -51,6 +65,7 @@ export function DiscoveryPartyFromJSONTyped(json: any, ignoreDiscriminator: bool
     return {
         
         'adults': json['adults'] == null ? undefined : json['adults'],
+        'authority': json['authority'] === undefined ? undefined : json['authority'] === null ? null : StructuredTravellerInputFromJSON(json['authority']),
         'children': json['children'] == null ? undefined : json['children'],
     };
 }
@@ -67,6 +82,7 @@ export function DiscoveryPartyToJSONTyped(value?: DiscoveryParty | null, ignoreD
     return {
         
         'adults': value['adults'],
+        'authority': StructuredTravellerInputToJSON(value['authority']),
         'children': value['children'],
     };
 }

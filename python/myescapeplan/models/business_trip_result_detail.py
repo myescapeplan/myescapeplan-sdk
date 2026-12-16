@@ -60,9 +60,6 @@ class BusinessTripResultDetail(BaseModel):
     reason: Optional[StrictStr] = None
     rentals: Optional[List[StayDetail]] = None
     requested_categories: Optional[List[StrictStr]] = None
-    run_id: Optional[StrictStr] = None
-    search_id: Optional[StrictStr] = None
-    spec_hash: Optional[StrictStr] = None
     status: StrictStr
     total_events_count: Optional[StrictInt] = None
     total_flights_count: Optional[StrictInt] = None
@@ -70,7 +67,7 @@ class BusinessTripResultDetail(BaseModel):
     total_price: Optional[TripPrice] = None
     total_vacation_rentals_count: Optional[StrictInt] = None
     trip_dates: Optional[DateRange] = None
-    __properties: ClassVar[List[str]] = ["affiliate_links", "airport_refs", "date_options", "description", "destination_access", "destination_reason", "display_name", "error_message", "events", "flights", "has_more_events", "has_more_flights", "has_more_hotels", "has_more_vacation_rentals", "hotels", "images", "price_insights", "primary_price_insight", "reason", "rentals", "requested_categories", "run_id", "search_id", "spec_hash", "status", "total_events_count", "total_flights_count", "total_hotels_count", "total_price", "total_vacation_rentals_count", "trip_dates"]
+    __properties: ClassVar[List[str]] = ["affiliate_links", "airport_refs", "date_options", "description", "destination_access", "destination_reason", "display_name", "error_message", "events", "flights", "has_more_events", "has_more_flights", "has_more_hotels", "has_more_vacation_rentals", "hotels", "images", "price_insights", "primary_price_insight", "reason", "rentals", "requested_categories", "status", "total_events_count", "total_flights_count", "total_hotels_count", "total_price", "total_vacation_rentals_count", "trip_dates"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -284,21 +281,6 @@ class BusinessTripResultDetail(BaseModel):
         if self.requested_categories is None and "requested_categories" in self.model_fields_set:
             _dict['requested_categories'] = None
 
-        # set to None if run_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.run_id is None and "run_id" in self.model_fields_set:
-            _dict['run_id'] = None
-
-        # set to None if search_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.search_id is None and "search_id" in self.model_fields_set:
-            _dict['search_id'] = None
-
-        # set to None if spec_hash (nullable) is None
-        # and model_fields_set contains the field
-        if self.spec_hash is None and "spec_hash" in self.model_fields_set:
-            _dict['spec_hash'] = None
-
         # set to None if total_events_count (nullable) is None
         # and model_fields_set contains the field
         if self.total_events_count is None and "total_events_count" in self.model_fields_set:
@@ -367,9 +349,6 @@ class BusinessTripResultDetail(BaseModel):
             "reason": obj.get("reason"),
             "rentals": [StayDetail.from_dict(_item) for _item in obj["rentals"]] if obj.get("rentals") is not None else None,
             "requested_categories": obj.get("requested_categories"),
-            "run_id": obj.get("run_id"),
-            "search_id": obj.get("search_id"),
-            "spec_hash": obj.get("spec_hash"),
             "status": obj.get("status"),
             "total_events_count": obj.get("total_events_count"),
             "total_flights_count": obj.get("total_flights_count"),

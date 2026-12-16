@@ -12,6 +12,8 @@ Name | Type
 `id` | string
 `image` | [ImageObject](ImageObject.md)
 `kind` | string
+`lat` | number
+`lon` | number
 `name` | string
 `region` | string
 `subtitle` | string
@@ -29,6 +31,8 @@ const example = {
   "id": null,
   "image": null,
   "kind": null,
+  "lat": null,
+  "lon": null,
   "name": null,
   "region": null,
   "subtitle": null,

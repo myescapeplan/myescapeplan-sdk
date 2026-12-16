@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from uuid import UUID
@@ -29,15 +29,28 @@ class DiscoveryDestinationReference(BaseModel):
     """
     Canonical destination identity from the active Discovery planner snapshot.
     """ # noqa: E501
+    airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = None
     country_code: Optional[StrictStr] = None
     display_name: StrictStr
+    iata_code: Optional[Annotated[str, Field(min_length=3, strict=True, max_length=3)]] = None
     id: UUID
     image_url: Optional[Annotated[str, Field(strict=True, max_length=2000)]] = None
     kind: Optional[StrictStr] = None
     lat: Optional[Union[Annotated[float, Field(le=90.0, strict=True, ge=-90.0)], Annotated[int, Field(le=90, strict=True, ge=-90)]]] = None
     lon: Optional[Union[Annotated[float, Field(le=180.0, strict=True, ge=-180.0)], Annotated[int, Field(le=180, strict=True, ge=-180)]]] = None
     name: StrictStr
-    __properties: ClassVar[List[str]] = ["country_code", "display_name", "id", "image_url", "kind", "lat", "lon", "name"]
+    parent_place_id: Optional[UUID] = None
+    __properties: ClassVar[List[str]] = ["airport_iata_codes", "country_code", "display_name", "iata_code", "id", "image_url", "kind", "lat", "lon", "name", "parent_place_id"]
+
+    @field_validator('iata_code', mode="before")
+    def iata_code_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if isinstance(value, str) and not re.match(r"^[A-Z]{3}$", value):
+            raise ValueError(r"must validate the regular expression /^[A-Z]{3}$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +96,11 @@ class DiscoveryDestinationReference(BaseModel):
         if self.country_code is None and "country_code" in self.model_fields_set:
             _dict['country_code'] = None
 
+        # set to None if iata_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.iata_code is None and "iata_code" in self.model_fields_set:
+            _dict['iata_code'] = None
+
         # set to None if image_url (nullable) is None
         # and model_fields_set contains the field
         if self.image_url is None and "image_url" in self.model_fields_set:
@@ -103,6 +121,11 @@ class DiscoveryDestinationReference(BaseModel):
         if self.lon is None and "lon" in self.model_fields_set:
             _dict['lon'] = None
 
+        # set to None if parent_place_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.parent_place_id is None and "parent_place_id" in self.model_fields_set:
+            _dict['parent_place_id'] = None
+
         return _dict
 
     @classmethod
@@ -115,14 +138,17 @@ class DiscoveryDestinationReference(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "airport_iata_codes": obj.get("airport_iata_codes"),
             "country_code": obj.get("country_code"),
             "display_name": obj.get("display_name"),
+            "iata_code": obj.get("iata_code"),
             "id": obj.get("id"),
             "image_url": obj.get("image_url"),
             "kind": obj.get("kind"),
             "lat": obj.get("lat"),
             "lon": obj.get("lon"),
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "parent_place_id": obj.get("parent_place_id")
         })
         return _obj
 

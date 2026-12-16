@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from myescapeplan.models.catalogue_ref import CatalogueRef
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,8 +30,10 @@ class CatalogueItemMatch(BaseModel):
     CatalogueItemMatch
     """ # noqa: E501
     match_basis: Optional[StrictStr] = 'destination'
+    priority_tier: Annotated[int, Field(le=2, strict=True, ge=-1)]
+    reason_codes: Annotated[List[StrictStr], Field(max_length=100)]
     ref: CatalogueRef
-    __properties: ClassVar[List[str]] = ["match_basis", "ref"]
+    __properties: ClassVar[List[str]] = ["match_basis", "priority_tier", "reason_codes", "ref"]
 
     @field_validator('match_basis')
     def match_basis_validate_enum(cls, value):
@@ -97,6 +100,8 @@ class CatalogueItemMatch(BaseModel):
 
         _obj = cls.model_validate({
             "match_basis": obj.get("match_basis") if obj.get("match_basis") is not None else 'destination',
+            "priority_tier": obj.get("priority_tier"),
+            "reason_codes": obj.get("reason_codes"),
             "ref": CatalogueRef.from_dict(obj["ref"]) if obj.get("ref") is not None else None
         })
         return _obj

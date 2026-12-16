@@ -57,12 +57,6 @@ import {
 export interface BusinessDetailDateOption {
     /**
      * 
-     * @type {string}
-     * @memberof BusinessDetailDateOption
-     */
-    candidateId?: string | null;
-    /**
-     * 
      * @type {DateOptionKind}
      * @memberof BusinessDetailDateOption
      */
@@ -149,7 +143,6 @@ export function BusinessDetailDateOptionFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'candidateId': json['candidate_id'] === undefined ? undefined : json['candidate_id'] === null ? null : json['candidate_id'],
         'dateOptionKind': json['date_option_kind'] === undefined ? undefined : json['date_option_kind'] === null ? null : DateOptionKindFromJSON(json['date_option_kind']),
         'dates': DateRangeFromJSON(json['dates']),
         'eventSummary': json['event_summary'] === undefined ? undefined : json['event_summary'] === null ? null : DateOptionComponentSummaryFromJSON(json['event_summary']),
@@ -175,7 +168,6 @@ export function BusinessDetailDateOptionToJSONTyped(value?: BusinessDetailDateOp
 
     return {
         
-        'candidate_id': value['candidateId'],
         'date_option_kind': DateOptionKindToJSON(value['dateOptionKind']),
         'dates': DateRangeToJSON(value['dates']),
         'event_summary': DateOptionComponentSummaryToJSON(value['eventSummary']),

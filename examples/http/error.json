@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "BUSINESS_SEARCH_RUN_NOT_READY",
+    "message": "The search run is not ready for event replay.",
+    "retryable": true
+  }
+}
