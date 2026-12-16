@@ -33,7 +33,7 @@ class DiscoveryBudget(BaseModel):
     basis: Optional[BudgetBasis] = None
     currency: Annotated[str, Field(min_length=3, strict=True, max_length=3)]
     min_amount: Optional[Annotated[int, Field(strict=True, ge=0)]] = None
-    scope: Optional[StrictStr] = 'per_person'
+    scope: Optional[StrictStr] = Field(default=None, description="Omit when basis is supplied; basis then sets the scope. Otherwise an omitted scope means per_person.")
     __properties: ClassVar[List[str]] = ["amount", "basis", "currency", "min_amount", "scope"]
 
     @field_validator('scope')
@@ -119,7 +119,7 @@ class DiscoveryBudget(BaseModel):
             "basis": BudgetBasis.from_dict(obj["basis"]) if obj.get("basis") is not None else None,
             "currency": obj.get("currency"),
             "min_amount": obj.get("min_amount"),
-            "scope": obj.get("scope") if obj.get("scope") is not None else 'per_person'
+            "scope": obj.get("scope")
         })
         return _obj
 

@@ -29,9 +29,9 @@ class DiscoveryParty(BaseModel):
     """
     Supply scalar counts or authority, never both. Do not fill in missing counts when supplying authority.
     """ # noqa: E501
-    adults: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = None
+    adults: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = Field(default=None, description="Omit with authority. Otherwise an omitted count means 1.")
     authority: Optional[StructuredTravellerInput] = None
-    children: Optional[Annotated[int, Field(le=10, strict=True, ge=0)]] = None
+    children: Optional[Annotated[int, Field(le=10, strict=True, ge=0)]] = Field(default=None, description="Omit with authority. Otherwise an omitted count means 0.")
     __properties: ClassVar[List[str]] = ["adults", "authority", "children"]
 
     model_config = ConfigDict(

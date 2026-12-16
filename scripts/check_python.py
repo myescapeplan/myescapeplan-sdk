@@ -15,10 +15,15 @@ def fixture(name):
     return json.loads((ROOT / f"{name}.json").read_text(encoding="utf-8"))
 
 
-for name in ("structured", "school", "anchor", "exact"):
+for name in ("structured", "school", "anchor", "exact", "total-budget"):
     original = fixture(name)
     request = DiscoveryRequest.from_dict(original)
     wire = json.loads(request.to_json())
+    # Omitted presence-sensitive fields must stay omitted on the wire: a
+    # filled-in scope conflicts with the total basis and Voyager rejects it.
+    if name == "total-budget":
+        assert "scope" not in wire["budget"], wire["budget"]
+        assert set(wire["party"]) - {"authority"} == {"adults"}, wire["party"]
     # No unsolicited traveller counts or airport restrictions.
     if name == "exact":
         assert set(wire["party"]) == {"authority"}, wire["party"]

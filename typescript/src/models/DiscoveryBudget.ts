@@ -52,7 +52,7 @@ export interface DiscoveryBudget {
      */
     minAmount?: number | null;
     /**
-     * 
+     * Omit when basis is supplied; basis then sets the scope. Otherwise an omitted scope means per_person.
      * @type {DiscoveryBudgetScopeEnum}
      * @memberof DiscoveryBudget
      */

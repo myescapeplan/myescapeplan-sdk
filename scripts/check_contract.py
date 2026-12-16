@@ -19,6 +19,7 @@ EXAMPLES = {
     "structured": "DiscoveryRequest",
     "exact": "DiscoveryRequest",
     "school": "DiscoveryRequest",
+    "total-budget": "DiscoveryRequest",
     "discovery-response": "BusinessDiscoveryResponse",
     "handoff": "BusinessSearchCreateRequest",
     "error": "BusinessErrorEnvelope",

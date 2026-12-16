@@ -11,6 +11,7 @@ these differences before adopting the baseline.
 | A scalar cabin class | Array of up to four cabin classes | Send `["economy"]`, not `"economy"`. |
 | Empty destination airport list sometimes used as a default | Empty means **no** permitted airport | Omit the field or send null when unrestricted. |
 | Scalar party defaults looked like authored facts | Scalar counts or structured authority | Do not mix the two. Regenerate clients to avoid unintended 1/0 counts. |
+| Budget `scope` published a `per_person` default, which the Python client sent beside a total `basis` | No request default; `basis` sets the scope, otherwise an omitted scope means `per_person` | Regenerate clients. Omit `scope` when sending `basis`. |
 | Generic Discovery response, interpretation, opportunity and date-option model names | Business-prefixed models | Update generated imports; operation names and JSON response nesting remain stable. |
 | Catalogue responses without policy evidence | Required `studio_policy` on response, `priority_tier` and `reason_codes` on matches | Refresh strict decoders and mock data. Old fixtures may fail. |
 | Restricted stay types, flight and date fields | Hotel property type, minimum hotel class, leg-duration bound, date controls, richer evidence and origin/party/budget constraints | Handle additional enum values, optional data and nulls. Closed response clients must be regenerated. |

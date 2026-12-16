@@ -18,6 +18,23 @@ models = {"error": BusinessErrorEnvelope, "handoff": BusinessSearchCreateRequest
 for path in sorted(examples.glob("*.json")):
     models.get(path.stem, DiscoveryRequest).model_validate_json(path.read_bytes())
 
+# Python SDK to Voyager: validate the JSON the generated client actually sends,
+# not the fixture. Generated defaults must not turn an omission into a conflict.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
+from myescapeplan.models.discovery_request import DiscoveryRequest as SdkDiscoveryRequest  # noqa: E402
+
+for name in ("structured", "school", "anchor", "exact", "total-budget"):
+    fixture = json.loads((examples / f"{name}.json").read_text(encoding="utf-8"))
+    sdk_request = SdkDiscoveryRequest.from_dict(fixture)
+    assert sdk_request is not None, name
+    DiscoveryRequest.model_validate_json(sdk_request.to_json())
+total = DiscoveryRequest.model_validate_json(
+    SdkDiscoveryRequest.from_dict(
+        json.loads((examples / "total-budget.json").read_text(encoding="utf-8"))
+    ).to_json()
+)
+assert total.budget is not None and total.budget.scope == "total", total.budget
+
 structured = DiscoveryRequest.model_validate_json((examples / "structured.json").read_bytes())
 assert structured.query == "anywhere"
 assert structured.preferences.interests == ["food", "history"]

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **basis** | [**BudgetBasis**](BudgetBasis.md) |  | [optional] 
 **currency** | **str** |  | 
 **min_amount** | **int** |  | [optional] 
-**scope** | **str** |  | [optional] [default to 'per_person']
+**scope** | **str** | Omit when basis is supplied; basis then sets the scope. Otherwise an omitted scope means per_person. | [optional] 
 
 ## Example
 

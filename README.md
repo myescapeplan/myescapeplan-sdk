@@ -95,8 +95,9 @@ return fewer (including none); its default configured candidate ceiling is 20.
   means unrestricted; an empty list permits **no** airport. Supply an origin
   when you need flight options.
 - **Budget:** `amount` is a ceiling; `min_amount` is a floor. Supply at least
-  one bound, an ISO currency and the intended scope. Do not contradict the
-  scope with a more specific `basis`.
+  one bound, an ISO currency and either `scope` or a more specific `basis`.
+  With `basis`, omit `scope` ([a GBP 900 total](examples/http/total-budget.json));
+  never contradict it. Without either, the scope is `per_person`.
 - **Language:** Set `locale` for presentation. `language` is the compatibility
   alias. Do not depend on every destination label, reason or provider string
   being translated.

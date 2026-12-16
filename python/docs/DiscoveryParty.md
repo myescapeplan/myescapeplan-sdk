@@ -6,9 +6,9 @@ Supply scalar counts or authority, never both. Do not fill in missing counts whe
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**adults** | **int** |  | [optional] 
+**adults** | **int** | Omit with authority. Otherwise an omitted count means 1. | [optional] 
 **authority** | [**StructuredTravellerInput**](StructuredTravellerInput.md) |  | [optional] 
-**children** | **int** |  | [optional] 
+**children** | **int** | Omit with authority. Otherwise an omitted count means 0. | [optional] 
 
 ## Example
 

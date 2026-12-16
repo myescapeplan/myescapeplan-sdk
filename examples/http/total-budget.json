@@ -1,0 +1,33 @@
+{
+  "origin": {
+    "iata_code": "LGW"
+  },
+  "dates": {
+    "start": {
+      "earliest": "2027-06-01",
+      "latest": "2027-06-20"
+    },
+    "duration_nights": 4,
+    "outer_window": {
+      "start_date": "2027-06-01",
+      "end_date": "2027-06-30"
+    }
+  },
+  "party": {
+    "adults": 2
+  },
+  "budget": {
+    "amount": 900,
+    "currency": "GBP",
+    "basis": {
+      "scope": "total",
+      "unit": "party",
+      "component": "trip"
+    }
+  },
+  "categories": [
+    "flights",
+    "hotels"
+  ],
+  "limit": 5
+}

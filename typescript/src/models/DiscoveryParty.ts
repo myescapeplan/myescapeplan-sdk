@@ -28,7 +28,7 @@ import {
  */
 export interface DiscoveryParty {
     /**
-     * 
+     * Omit with authority. Otherwise an omitted count means 1.
      * @type {number}
      * @memberof DiscoveryParty
      */
@@ -40,7 +40,7 @@ export interface DiscoveryParty {
      */
     authority?: StructuredTravellerInput | null;
     /**
-     * 
+     * Omit with authority. Otherwise an omitted count means 0.
      * @type {number}
      * @memberof DiscoveryParty
      */

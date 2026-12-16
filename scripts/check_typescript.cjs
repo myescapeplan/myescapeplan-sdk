@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const sdk = require("../typescript/dist");
 const fixture = name => require("../examples/http/" + name + ".json");
 
-for (const name of ["structured", "school", "anchor", "exact"]) {
+for (const name of ["structured", "school", "anchor", "exact", "total-budget"]) {
   const request = sdk.DiscoveryRequestFromJSON(fixture(name));
   const wire = JSON.parse(JSON.stringify(sdk.DiscoveryRequestToJSON(request)));
   assert.deepEqual(wire, fixture(name));

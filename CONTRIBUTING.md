@@ -78,7 +78,8 @@ node scripts/check_typescript.cjs
 
 For a fresh runtime comparison, run the following with a trusted Voyager
 backend environment. It exports the mounted Business routes to a temporary
-file and tests examples and invalid inputs with Pydantic. No partner keys or
+file and tests examples, the JSON the generated Python client sends for them,
+and invalid inputs with Pydantic. No partner keys or
 paid searches are required.
 
 ```bash

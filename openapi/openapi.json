@@ -3924,7 +3924,7 @@
             "title": "Min Amount"
           },
           "scope": {
-            "default": "per_person",
+            "description": "Omit when basis is supplied; basis then sets the scope. Otherwise an omitted scope means per_person.",
             "enum": [
               "total",
               "per_person",
@@ -4951,6 +4951,7 @@
         "description": "Supply scalar counts or authority, never both. Do not fill in missing counts when supplying authority.",
         "properties": {
           "adults": {
+            "description": "Omit with authority. Otherwise an omitted count means 1.",
             "maximum": 10.0,
             "minimum": 1.0,
             "title": "Adults",
@@ -4967,6 +4968,7 @@
             ]
           },
           "children": {
+            "description": "Omit with authority. Otherwise an omitted count means 0.",
             "maximum": 10.0,
             "minimum": 0.0,
             "title": "Children",
