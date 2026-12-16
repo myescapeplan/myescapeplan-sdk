@@ -2165,7 +2165,7 @@ class BusinessTravelAPIApi:
     ) -> BusinessResultDetail:
         """Get rich details for one verified result
 
-        Return the consumer-grade detail payload for a Business result.
+        Return only the public fields for one verified Business result.
 
         :param search_id: (required)
         :type search_id: UUID
@@ -2252,7 +2252,7 @@ class BusinessTravelAPIApi:
     ) -> ApiResponse[BusinessResultDetail]:
         """Get rich details for one verified result
 
-        Return the consumer-grade detail payload for a Business result.
+        Return only the public fields for one verified Business result.
 
         :param search_id: (required)
         :type search_id: UUID
@@ -2339,7 +2339,7 @@ class BusinessTravelAPIApi:
     ) -> RESTResponseType:
         """Get rich details for one verified result
 
-        Return the consumer-grade detail payload for a Business result.
+        Return only the public fields for one verified Business result.
 
         :param search_id: (required)
         :type search_id: UUID

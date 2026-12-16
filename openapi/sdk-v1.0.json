@@ -1541,8 +1541,8 @@
           "request_id",
           "status",
           "discovery_id",
-          "interpreted_request",
-          "expires_at"
+          "expires_at",
+          "interpreted_request"
         ],
         "title": "BusinessDiscoveryResponse",
         "type": "object"
@@ -10602,7 +10602,7 @@
     },
     "/api/v1/business/searches/{search_id}/results/{result_id}/details": {
       "get": {
-        "description": "Return the consumer-grade detail payload for a Business result.",
+        "description": "Return only the public fields for one verified Business result.",
         "operationId": "getSearchResultDetails",
         "parameters": [
           {

@@ -19,9 +19,12 @@ uv run python scripts/generate_public_sdks.py --output ../../myescapeplan-sdk
 This assumes `Voyager` and `myescapeplan-sdk` are sibling directories. Use an
 explicit absolute path instead if your checkout layout differs.
 
-Use the matching 1.0-capable server exporter and generator. An older
-generator may overwrite this guide, workflow or package versions. Generate
-in a clean worktree, inspect the diff, and do not manually copy models.
+The generator needs an existing checkout of this repository. It writes only
+the two contracts, the files listed in each `.mep-generated-files.json` and
+the package support files. It never creates or overwrites this guide, the
+README files, examples, workflows, the changelog or
+`docs/BusinessTravelAPIApi.md`. Generate in a clean worktree, inspect the
+diff, run the checks below, and do not manually copy models.
 
 SDK v1.0 is generated from `openapi/sdk-v1.0.json`, which intentionally omits
 the progressive streaming endpoint present in `openapi/openapi.json`.

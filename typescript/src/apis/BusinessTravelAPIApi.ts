@@ -293,7 +293,7 @@ export interface BusinessTravelAPIApiInterface {
     getSearchResultDetailsRequestOpts(requestParameters: GetSearchResultDetailsRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Return the consumer-grade detail payload for a Business result.
+     * Return only the public fields for one verified Business result.
      * @summary Get rich details for one verified result
      * @param {string} searchId 
      * @param {string} resultId 
@@ -305,7 +305,7 @@ export interface BusinessTravelAPIApiInterface {
     getSearchResultDetailsRaw(requestParameters: GetSearchResultDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BusinessResultDetail>>;
 
     /**
-     * Return the consumer-grade detail payload for a Business result.
+     * Return only the public fields for one verified Business result.
      * Get rich details for one verified result
      */
     getSearchResultDetails(requestParameters: GetSearchResultDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessResultDetail>;
@@ -798,7 +798,7 @@ export class BusinessTravelAPIApi extends runtime.BaseAPI implements BusinessTra
     }
 
     /**
-     * Return the consumer-grade detail payload for a Business result.
+     * Return only the public fields for one verified Business result.
      * Get rich details for one verified result
      */
     async getSearchResultDetailsRaw(requestParameters: GetSearchResultDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BusinessResultDetail>> {
@@ -809,7 +809,7 @@ export class BusinessTravelAPIApi extends runtime.BaseAPI implements BusinessTra
     }
 
     /**
-     * Return the consumer-grade detail payload for a Business result.
+     * Return only the public fields for one verified Business result.
      * Get rich details for one verified result
      */
     async getSearchResultDetails(requestParameters: GetSearchResultDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BusinessResultDetail> {
