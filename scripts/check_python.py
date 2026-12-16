@@ -24,6 +24,8 @@ for name in ("structured", "school", "anchor", "exact"):
         assert set(wire["party"]) == {"authority"}, wire["party"]
         assert wire["flight"]["cabin_class"] == ["economy"]
         assert wire["party"]["authority"]["child_ages"] == [7]
+    if name == "anchor":
+        assert wire["trip_anchor"]["required_presence"] == original["trip_anchor"]["required_presence"]
     assert wire.get("destination_airport_iata_codes") is None
     assert "query" not in wire or not wire["query"]
     for key, value in original["dates"].items():
