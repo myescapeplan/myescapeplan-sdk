@@ -20,6 +20,13 @@ import {
     CatalogueDestinationMatchesToJSON,
     CatalogueDestinationMatchesToJSONTyped,
 } from './CatalogueDestinationMatches';
+import type { CataloguePolicyEvidence } from './CataloguePolicyEvidence';
+import {
+    CataloguePolicyEvidenceFromJSON,
+    CataloguePolicyEvidenceFromJSONTyped,
+    CataloguePolicyEvidenceToJSON,
+    CataloguePolicyEvidenceToJSONTyped,
+} from './CataloguePolicyEvidence';
 import type { CatalogueRef } from './CatalogueRef';
 import {
     CatalogueRefFromJSON,
@@ -48,6 +55,12 @@ export interface CatalogueMatchResponse {
     discoveryId?: string | null;
     /**
      * 
+     * @type {CataloguePolicyEvidence}
+     * @memberof CatalogueMatchResponse
+     */
+    studioPolicy: CataloguePolicyEvidence;
+    /**
+     * 
      * @type {Array<CatalogueRef>}
      * @memberof CatalogueMatchResponse
      */
@@ -58,6 +71,7 @@ export interface CatalogueMatchResponse {
  * Check if a given object implements the CatalogueMatchResponse interface.
  */
 export function instanceOfCatalogueMatchResponse(value: object): value is CatalogueMatchResponse {
+    if ((!('studioPolicy' in (value as Record<string, any>)) && !('studio_policy' in (value as Record<string, any>))) || ((value as Record<string, any>)['studioPolicy'] === undefined && (value as Record<string, any>)['studio_policy'] === undefined)) return false;
     return true;
 }
 
@@ -73,6 +87,7 @@ export function CatalogueMatchResponseFromJSONTyped(json: any, ignoreDiscriminat
         
         'destinations': json['destinations'] == null ? undefined : ((json['destinations'] as Array<any>).map(CatalogueDestinationMatchesFromJSON)),
         'discoveryId': json['discovery_id'] === undefined ? undefined : json['discovery_id'] === null ? null : json['discovery_id'],
+        'studioPolicy': CataloguePolicyEvidenceFromJSON(json['studio_policy']),
         'unmatchedRefs': json['unmatched_refs'] == null ? undefined : ((json['unmatched_refs'] as Array<any>).map(CatalogueRefFromJSON)),
     };
 }
@@ -90,6 +105,7 @@ export function CatalogueMatchResponseToJSONTyped(value?: CatalogueMatchResponse
         
         'destinations': value['destinations'] == null ? undefined : ((value['destinations'] as Array<any>).map(CatalogueDestinationMatchesToJSON)),
         'discovery_id': value['discoveryId'],
+        'studio_policy': CataloguePolicyEvidenceToJSON(value['studioPolicy']),
         'unmatched_refs': value['unmatchedRefs'] == null ? undefined : ((value['unmatchedRefs'] as Array<any>).map(CatalogueRefToJSON)),
     };
 }

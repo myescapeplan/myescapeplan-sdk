@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**alt** | **str** |  | [optional] 
 **attribution** | [**ImageAttribution**](ImageAttribution.md) |  | [optional] 
 **blur_hash** | **str** |  | [optional] 
 **credits** | **str** |  | [optional] 

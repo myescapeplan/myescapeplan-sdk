@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from myescapeplan.models.catalogue_destination_matches import CatalogueDestinationMatches
+from myescapeplan.models.catalogue_policy_evidence import CataloguePolicyEvidence
 from myescapeplan.models.catalogue_ref import CatalogueRef
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,8 +33,9 @@ class CatalogueMatchResponse(BaseModel):
     """ # noqa: E501
     destinations: Optional[List[CatalogueDestinationMatches]] = None
     discovery_id: Optional[StrictStr] = None
+    studio_policy: CataloguePolicyEvidence
     unmatched_refs: Optional[Annotated[List[CatalogueRef], Field(max_length=200)]] = None
-    __properties: ClassVar[List[str]] = ["destinations", "discovery_id", "unmatched_refs"]
+    __properties: ClassVar[List[str]] = ["destinations", "discovery_id", "studio_policy", "unmatched_refs"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +83,9 @@ class CatalogueMatchResponse(BaseModel):
                 if _item_destinations:
                     _items.append(_item_destinations.to_dict())
             _dict['destinations'] = _items
+        # override the default output from pydantic by calling `to_dict()` of studio_policy
+        if self.studio_policy:
+            _dict['studio_policy'] = self.studio_policy.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in unmatched_refs (list)
         _items = []
         if self.unmatched_refs:
@@ -107,6 +112,7 @@ class CatalogueMatchResponse(BaseModel):
         _obj = cls.model_validate({
             "destinations": [CatalogueDestinationMatches.from_dict(_item) for _item in obj["destinations"]] if obj.get("destinations") is not None else None,
             "discovery_id": obj.get("discovery_id"),
+            "studio_policy": CataloguePolicyEvidence.from_dict(obj["studio_policy"]) if obj.get("studio_policy") is not None else None,
             "unmatched_refs": [CatalogueRef.from_dict(_item) for _item in obj["unmatched_refs"]] if obj.get("unmatched_refs") is not None else None
         })
         return _obj

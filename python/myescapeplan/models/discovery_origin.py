@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from uuid import UUID
@@ -30,6 +30,8 @@ class DiscoveryOrigin(BaseModel):
     Stable origin input independent of consumer planning artifacts.
     """ # noqa: E501
     airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = None
+    authority: Optional[StrictStr] = None
+    conflict_resolution: Optional[StrictStr] = None
     country_code: Optional[Annotated[str, Field(min_length=2, strict=True, max_length=2)]] = None
     iata_code: Optional[Annotated[str, Field(strict=True, max_length=3)]] = None
     lat: Optional[Union[Annotated[float, Field(le=90.0, strict=True, ge=-90.0)], Annotated[int, Field(le=90, strict=True, ge=-90)]]] = None
@@ -37,7 +39,27 @@ class DiscoveryOrigin(BaseModel):
     place_id: Optional[UUID] = None
     query: Optional[Annotated[str, Field(strict=True, max_length=100)]] = None
     type: Optional[Annotated[str, Field(strict=True, max_length=50)]] = None
-    __properties: ClassVar[List[str]] = ["airport_iata_codes", "country_code", "iata_code", "lat", "lon", "place_id", "query", "type"]
+    __properties: ClassVar[List[str]] = ["airport_iata_codes", "authority", "conflict_resolution", "country_code", "iata_code", "lat", "lon", "place_id", "query", "type"]
+
+    @field_validator('authority')
+    def authority_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['default', 'selected']):
+            raise ValueError("must be one of enum values ('default', 'selected')")
+        return value
+
+    @field_validator('conflict_resolution')
+    def conflict_resolution_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['selected']):
+            raise ValueError("must be one of enum values ('selected')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +100,16 @@ class DiscoveryOrigin(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if authority (nullable) is None
+        # and model_fields_set contains the field
+        if self.authority is None and "authority" in self.model_fields_set:
+            _dict['authority'] = None
+
+        # set to None if conflict_resolution (nullable) is None
+        # and model_fields_set contains the field
+        if self.conflict_resolution is None and "conflict_resolution" in self.model_fields_set:
+            _dict['conflict_resolution'] = None
+
         # set to None if country_code (nullable) is None
         # and model_fields_set contains the field
         if self.country_code is None and "country_code" in self.model_fields_set:
@@ -126,6 +158,8 @@ class DiscoveryOrigin(BaseModel):
 
         _obj = cls.model_validate({
             "airport_iata_codes": obj.get("airport_iata_codes"),
+            "authority": obj.get("authority"),
+            "conflict_resolution": obj.get("conflict_resolution"),
             "country_code": obj.get("country_code"),
             "iata_code": obj.get("iata_code"),
             "lat": obj.get("lat"),

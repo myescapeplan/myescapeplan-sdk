@@ -113,11 +113,11 @@ export interface BusinessSearchCreateRequest {
      */
     dates?: DiscoveryDates | null;
     /**
-     * 
+     * Null means unrestricted; an empty allowlist permits no airport.
      * @type {Array<string>}
      * @memberof BusinessSearchCreateRequest
      */
-    destinationAirportIataCodes?: Array<string>;
+    destinationAirportIataCodes?: Array<string> | null;
     /**
      * 
      * @type {Array<string>}
@@ -239,7 +239,7 @@ export function BusinessSearchCreateRequestFromJSONTyped(json: any, ignoreDiscri
         'currency': json['currency'] === undefined ? undefined : json['currency'] === null ? null : json['currency'],
         'dateOptionId': json['date_option_id'] === undefined ? undefined : json['date_option_id'] === null ? null : json['date_option_id'],
         'dates': json['dates'] === undefined ? undefined : json['dates'] === null ? null : DiscoveryDatesFromJSON(json['dates']),
-        'destinationAirportIataCodes': json['destination_airport_iata_codes'] == null ? undefined : json['destination_airport_iata_codes'],
+        'destinationAirportIataCodes': json['destination_airport_iata_codes'] === undefined ? undefined : json['destination_airport_iata_codes'] === null ? null : json['destination_airport_iata_codes'],
         'destinationIds': json['destination_ids'] == null ? undefined : json['destination_ids'],
         'discoveryId': json['discovery_id'] === undefined ? undefined : json['discovery_id'] === null ? null : json['discovery_id'],
         'flight': json['flight'] === undefined ? undefined : json['flight'] === null ? null : StructuredFlightFromJSON(json['flight']),

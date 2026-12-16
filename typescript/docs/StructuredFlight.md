@@ -6,11 +6,12 @@
 
 Name | Type
 ------------ | -------------
-`cabinClass` | string
+`cabinClass` | Array&lt;string&gt;
 `direction` | string
 `directions` | { [key: string]: string; }
 `excludeAirlines` | Array&lt;string&gt;
 `includeAirlines` | Array&lt;string&gt;
+`maxLegDurationMinutes` | number
 `maxStops` | number
 
 ## Example
@@ -25,6 +26,7 @@ const example = {
   "directions": null,
   "excludeAirlines": null,
   "includeAirlines": null,
+  "maxLegDurationMinutes": null,
   "maxStops": null,
 } satisfies StructuredFlight
 

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from myescapeplan.models.price_insight import PriceInsight
 from typing import Optional, Set
@@ -32,11 +32,22 @@ class StandardizedStayOffer(BaseModel):
     check_out_date: Optional[StrictStr] = None
     currency: Optional[StrictStr] = None
     nightly_price: Optional[Union[StrictFloat, StrictInt]] = None
+    occupancy_pricing: Optional[StrictStr] = None
     price_insights: Optional[List[PriceInsight]] = None
     price_total: Optional[Union[StrictFloat, StrictInt]] = None
     primary_price_insight: Optional[PriceInsight] = None
     taxes_fees_included: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["check_in_date", "check_out_date", "currency", "nightly_price", "price_insights", "price_total", "primary_price_insight", "taxes_fees_included"]
+    __properties: ClassVar[List[str]] = ["check_in_date", "check_out_date", "currency", "nightly_price", "occupancy_pricing", "price_insights", "price_total", "primary_price_insight", "taxes_fees_included"]
+
+    @field_validator('occupancy_pricing')
+    def occupancy_pricing_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['confirmed', 'estimated_child_ages', 'requires_confirmation']):
+            raise ValueError("must be one of enum values ('confirmed', 'estimated_child_ages', 'requires_confirmation')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -107,6 +118,11 @@ class StandardizedStayOffer(BaseModel):
         if self.nightly_price is None and "nightly_price" in self.model_fields_set:
             _dict['nightly_price'] = None
 
+        # set to None if occupancy_pricing (nullable) is None
+        # and model_fields_set contains the field
+        if self.occupancy_pricing is None and "occupancy_pricing" in self.model_fields_set:
+            _dict['occupancy_pricing'] = None
+
         # set to None if price_total (nullable) is None
         # and model_fields_set contains the field
         if self.price_total is None and "price_total" in self.model_fields_set:
@@ -138,6 +154,7 @@ class StandardizedStayOffer(BaseModel):
             "check_out_date": obj.get("check_out_date"),
             "currency": obj.get("currency"),
             "nightly_price": obj.get("nightly_price"),
+            "occupancy_pricing": obj.get("occupancy_pricing"),
             "price_insights": [PriceInsight.from_dict(_item) for _item in obj["price_insights"]] if obj.get("price_insights") is not None else None,
             "price_total": obj.get("price_total"),
             "primary_price_insight": PriceInsight.from_dict(obj["primary_price_insight"]) if obj.get("primary_price_insight") is not None else None,

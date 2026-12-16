@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **kind** | **str** |  | 
 **ref** | [**CatalogueRef**](CatalogueRef.md) |  | 
 **subtype** | **str** |  | [optional] 
+**supplier_group_id** | **str** |  | [optional] 
+**supplier_id** | **str** |  | [optional] 
 **tags** | **List[str]** |  | [optional] 
 **title** | **str** |  | 
 

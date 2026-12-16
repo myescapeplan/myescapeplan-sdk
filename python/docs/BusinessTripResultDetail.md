@@ -27,9 +27,6 @@ Name | Type | Description | Notes
 **reason** | **str** |  | [optional] 
 **rentals** | [**List[StayDetail]**](StayDetail.md) |  | [optional] 
 **requested_categories** | **List[str]** |  | [optional] 
-**run_id** | **str** |  | [optional] 
-**search_id** | **str** |  | [optional] 
-**spec_hash** | **str** |  | [optional] 
 **status** | **str** |  | 
 **total_events_count** | **int** |  | [optional] 
 **total_flights_count** | **int** |  | [optional] 

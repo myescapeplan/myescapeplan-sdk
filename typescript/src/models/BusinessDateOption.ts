@@ -27,6 +27,13 @@ import {
     PriceInsightToJSON,
     PriceInsightToJSONTyped,
 } from './PriceInsight';
+import type { VerifiedBudgetObservation } from './VerifiedBudgetObservation';
+import {
+    VerifiedBudgetObservationFromJSON,
+    VerifiedBudgetObservationFromJSONTyped,
+    VerifiedBudgetObservationToJSON,
+    VerifiedBudgetObservationToJSONTyped,
+} from './VerifiedBudgetObservation';
 import type { BusinessTrackSummary } from './BusinessTrackSummary';
 import {
     BusinessTrackSummaryFromJSON,
@@ -34,6 +41,13 @@ import {
     BusinessTrackSummaryToJSON,
     BusinessTrackSummaryToJSONTyped,
 } from './BusinessTrackSummary';
+import type { TravellerDecisionEvidence } from './TravellerDecisionEvidence';
+import {
+    TravellerDecisionEvidenceFromJSON,
+    TravellerDecisionEvidenceFromJSONTyped,
+    TravellerDecisionEvidenceToJSON,
+    TravellerDecisionEvidenceToJSONTyped,
+} from './TravellerDecisionEvidence';
 
 /**
  * 
@@ -53,6 +67,12 @@ export interface BusinessDateOption {
      * @memberof BusinessDateOption
      */
     dateType?: string;
+    /**
+     * 
+     * @type {TravellerDecisionEvidence}
+     * @memberof BusinessDateOption
+     */
+    decisionEvidence?: TravellerDecisionEvidence | null;
     /**
      * 
      * @type {Date}
@@ -125,6 +145,12 @@ export interface BusinessDateOption {
      * @memberof BusinessDateOption
      */
     unpricedReason?: BusinessDateOptionUnpricedReasonEnum | null;
+    /**
+     * 
+     * @type {VerifiedBudgetObservation}
+     * @memberof BusinessDateOption
+     */
+    verifiedBudgetEvidence?: VerifiedBudgetObservation | null;
 }
 
 
@@ -174,6 +200,7 @@ export function BusinessDateOptionFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'dateOptionId': json['date_option_id'],
         'dateType': json['date_type'] == null ? undefined : json['date_type'],
+        'decisionEvidence': json['decision_evidence'] === undefined ? undefined : json['decision_evidence'] === null ? null : TravellerDecisionEvidenceFromJSON(json['decision_evidence']),
         'endDate': (new Date(json['end_date'])),
         'events': json['events'] === undefined ? undefined : json['events'] === null ? null : BusinessTrackSummaryFromJSON(json['events']),
         'flights': json['flights'] === undefined ? undefined : json['flights'] === null ? null : BusinessTrackSummaryFromJSON(json['flights']),
@@ -186,6 +213,7 @@ export function BusinessDateOptionFromJSONTyped(json: any, ignoreDiscriminator: 
         'startDate': (new Date(json['start_date'])),
         'status': json['status'] == null ? undefined : json['status'],
         'unpricedReason': json['unpriced_reason'] === undefined ? undefined : json['unpriced_reason'] === null ? null : json['unpriced_reason'],
+        'verifiedBudgetEvidence': json['verified_budget_evidence'] === undefined ? undefined : json['verified_budget_evidence'] === null ? null : VerifiedBudgetObservationFromJSON(json['verified_budget_evidence']),
     };
 }
 
@@ -202,6 +230,7 @@ export function BusinessDateOptionToJSONTyped(value?: BusinessDateOption | null,
         
         'date_option_id': value['dateOptionId'],
         'date_type': value['dateType'],
+        'decision_evidence': TravellerDecisionEvidenceToJSON(value['decisionEvidence']),
         'end_date': value['endDate'].toISOString().substring(0,10),
         'events': BusinessTrackSummaryToJSON(value['events']),
         'flights': BusinessTrackSummaryToJSON(value['flights']),
@@ -214,6 +243,7 @@ export function BusinessDateOptionToJSONTyped(value?: BusinessDateOption | null,
         'start_date': value['startDate'].toISOString().substring(0,10),
         'status': value['status'],
         'unpriced_reason': value['unpricedReason'],
+        'verified_budget_evidence': VerifiedBudgetObservationToJSON(value['verifiedBudgetEvidence']),
     };
 }
 

@@ -7,6 +7,8 @@
 Name | Type
 ------------ | -------------
 `matchBasis` | string
+`priorityTier` | number
+`reasonCodes` | Array&lt;string&gt;
 `ref` | [CatalogueRef](CatalogueRef.md)
 
 ## Example
@@ -17,6 +19,8 @@ import type { CatalogueItemMatch } from '@myescapeplan/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "matchBasis": null,
+  "priorityTier": null,
+  "reasonCodes": null,
   "ref": null,
 } satisfies CatalogueItemMatch
 

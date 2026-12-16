@@ -43,7 +43,7 @@ class BusinessSearchCreateRequest(BaseModel):
     currency: Optional[Annotated[str, Field(min_length=3, strict=True, max_length=3)]] = None
     date_option_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=128)]] = None
     dates: Optional[DiscoveryDates] = None
-    destination_airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = None
+    destination_airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = Field(default=None, description="Null means unrestricted; an empty allowlist permits no airport.")
     destination_ids: Optional[Annotated[List[UUID], Field(max_length=50)]] = None
     discovery_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=128)]] = None
     flight: Optional[StructuredFlight] = None
@@ -162,6 +162,11 @@ class BusinessSearchCreateRequest(BaseModel):
         # and model_fields_set contains the field
         if self.dates is None and "dates" in self.model_fields_set:
             _dict['dates'] = None
+
+        # set to None if destination_airport_iata_codes (nullable) is None
+        # and model_fields_set contains the field
+        if self.destination_airport_iata_codes is None and "destination_airport_iata_codes" in self.model_fields_set:
+            _dict['destination_airport_iata_codes'] = None
 
         # set to None if discovery_id (nullable) is None
         # and model_fields_set contains the field

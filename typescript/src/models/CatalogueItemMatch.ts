@@ -35,6 +35,18 @@ export interface CatalogueItemMatch {
     matchBasis?: CatalogueItemMatchMatchBasisEnum;
     /**
      * 
+     * @type {number}
+     * @memberof CatalogueItemMatch
+     */
+    priorityTier: number;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof CatalogueItemMatch
+     */
+    reasonCodes: Array<string>;
+    /**
+     * 
      * @type {CatalogueRef}
      * @memberof CatalogueItemMatch
      */
@@ -55,6 +67,8 @@ export type CatalogueItemMatchMatchBasisEnum = typeof CatalogueItemMatchMatchBas
  * Check if a given object implements the CatalogueItemMatch interface.
  */
 export function instanceOfCatalogueItemMatch(value: object): value is CatalogueItemMatch {
+    if ((!('priorityTier' in (value as Record<string, any>)) && !('priority_tier' in (value as Record<string, any>))) || ((value as Record<string, any>)['priorityTier'] === undefined && (value as Record<string, any>)['priority_tier'] === undefined)) return false;
+    if ((!('reasonCodes' in (value as Record<string, any>)) && !('reason_codes' in (value as Record<string, any>))) || ((value as Record<string, any>)['reasonCodes'] === undefined && (value as Record<string, any>)['reason_codes'] === undefined)) return false;
     if (!('ref' in value) || value['ref'] === undefined) return false;
     return true;
 }
@@ -70,6 +84,8 @@ export function CatalogueItemMatchFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'matchBasis': json['match_basis'] == null ? undefined : json['match_basis'],
+        'priorityTier': json['priority_tier'],
+        'reasonCodes': json['reason_codes'],
         'ref': CatalogueRefFromJSON(json['ref']),
     };
 }
@@ -86,6 +102,8 @@ export function CatalogueItemMatchToJSONTyped(value?: CatalogueItemMatch | null,
     return {
         
         'match_basis': value['matchBasis'],
+        'priority_tier': value['priorityTier'],
+        'reason_codes': value['reasonCodes'],
         'ref': CatalogueRefToJSON(value['ref']),
     };
 }

@@ -5,11 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**calendar_control** | [**CalendarControl**](CalendarControl.md) |  | [optional] 
 **date_text** | **str** |  | [optional] 
 **duration_nights** | **int** |  | [optional] 
 **end** | [**DiscoveryDateBound**](DiscoveryDateBound.md) |  | [optional] 
 **end_date** | **date** |  | [optional] 
+**include_nearby_dates** | **bool** | Requires exact start_date and end_date. Also return the planner&#39;s bounded nearby_alternative dates, with the exact pair first. When false, verified search prices only the exact pair. | [optional] [default to False]
 **outer_window** | [**DiscoveryOuterWindow**](DiscoveryOuterWindow.md) |  | [optional] 
+**school_break** | [**SchoolBreakSelection**](SchoolBreakSelection.md) | Use a published school break only after confirming the traveller&#39;s school follows that calendar. Requires duration_nights and no other date selection. Departure and checkout must both fall inside the published break. | [optional] 
 **start** | [**DiscoveryDateBound**](DiscoveryDateBound.md) |  | [optional] 
 **start_date** | **date** |  | [optional] 
 

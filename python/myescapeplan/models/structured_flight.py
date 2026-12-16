@@ -28,13 +28,14 @@ class StructuredFlight(BaseModel):
     """
     StructuredFlight
     """ # noqa: E501
-    cabin_class: Optional[StrictStr] = None
+    cabin_class: Optional[Annotated[List[StrictStr], Field(max_length=4)]] = None
     direction: Optional[StrictStr] = 'prefer'
     directions: Optional[Dict[str, StrictStr]] = None
-    exclude_airlines: Optional[Annotated[List[StrictStr], Field(max_length=20)]] = None
-    include_airlines: Optional[Annotated[List[StrictStr], Field(max_length=20)]] = None
+    exclude_airlines: Optional[Annotated[List[StrictStr], Field(max_length=20)]] = Field(default=None, description="3-letter airline ICAO designators or full airline names.")
+    include_airlines: Optional[Annotated[List[StrictStr], Field(max_length=20)]] = Field(default=None, description="3-letter airline ICAO designators or full airline names.")
+    max_leg_duration_minutes: Optional[Annotated[int, Field(le=2880, strict=True, ge=30)]] = None
     max_stops: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["cabin_class", "direction", "directions", "exclude_airlines", "include_airlines", "max_stops"]
+    __properties: ClassVar[List[str]] = ["cabin_class", "direction", "directions", "exclude_airlines", "include_airlines", "max_leg_duration_minutes", "max_stops"]
 
     @field_validator('cabin_class')
     def cabin_class_validate_enum(cls, value):
@@ -42,8 +43,9 @@ class StructuredFlight(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['economy', 'premium_economy', 'business', 'first']):
-            raise ValueError("must be one of enum values ('economy', 'premium_economy', 'business', 'first')")
+        for i in value:
+            if i not in set(['economy', 'premium_economy', 'business', 'first']):
+                raise ValueError("each list item must be one of ('economy', 'premium_economy', 'business', 'first')")
         return value
 
     @field_validator('direction')
@@ -121,6 +123,11 @@ class StructuredFlight(BaseModel):
         if self.cabin_class is None and "cabin_class" in self.model_fields_set:
             _dict['cabin_class'] = None
 
+        # set to None if max_leg_duration_minutes (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_leg_duration_minutes is None and "max_leg_duration_minutes" in self.model_fields_set:
+            _dict['max_leg_duration_minutes'] = None
+
         # set to None if max_stops (nullable) is None
         # and model_fields_set contains the field
         if self.max_stops is None and "max_stops" in self.model_fields_set:
@@ -143,6 +150,7 @@ class StructuredFlight(BaseModel):
             "directions": obj.get("directions"),
             "exclude_airlines": obj.get("exclude_airlines"),
             "include_airlines": obj.get("include_airlines"),
+            "max_leg_duration_minutes": obj.get("max_leg_duration_minutes"),
             "max_stops": obj.get("max_stops")
         })
         return _obj

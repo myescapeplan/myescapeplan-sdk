@@ -42,7 +42,7 @@ class DiscoveryRequest(BaseModel):
     categories: Optional[Annotated[List[StrictStr], Field(max_length=10)]] = None
     currency: Optional[Annotated[str, Field(min_length=3, strict=True, max_length=3)]] = None
     dates: Optional[DiscoveryDates] = None
-    destination_airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = None
+    destination_airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = Field(default=None, description="Null means unrestricted; an empty allowlist permits no airport.")
     destination_ids: Optional[Annotated[List[UUID], Field(max_length=50)]] = None
     flight: Optional[StructuredFlight] = None
     language: Optional[Annotated[str, Field(strict=True, max_length=10)]] = 'en'
@@ -153,6 +153,11 @@ class DiscoveryRequest(BaseModel):
         # and model_fields_set contains the field
         if self.dates is None and "dates" in self.model_fields_set:
             _dict['dates'] = None
+
+        # set to None if destination_airport_iata_codes (nullable) is None
+        # and model_fields_set contains the field
+        if self.destination_airport_iata_codes is None and "destination_airport_iata_codes" in self.model_fields_set:
+            _dict['destination_airport_iata_codes'] = None
 
         # set to None if flight (nullable) is None
         # and model_fields_set contains the field

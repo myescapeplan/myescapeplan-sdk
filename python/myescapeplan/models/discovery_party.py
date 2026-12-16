@@ -20,17 +20,19 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from myescapeplan.models.structured_traveller_input import StructuredTravellerInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class DiscoveryParty(BaseModel):
     """
-    DiscoveryParty
+    Supply scalar counts or authority, never both. Do not fill in missing counts when supplying authority.
     """ # noqa: E501
-    adults: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = 1
-    children: Optional[Annotated[int, Field(le=10, strict=True, ge=0)]] = 0
-    __properties: ClassVar[List[str]] = ["adults", "children"]
+    adults: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = None
+    authority: Optional[StructuredTravellerInput] = None
+    children: Optional[Annotated[int, Field(le=10, strict=True, ge=0)]] = None
+    __properties: ClassVar[List[str]] = ["adults", "authority", "children"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +73,14 @@ class DiscoveryParty(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of authority
+        if self.authority:
+            _dict['authority'] = self.authority.to_dict()
+        # set to None if authority (nullable) is None
+        # and model_fields_set contains the field
+        if self.authority is None and "authority" in self.model_fields_set:
+            _dict['authority'] = None
+
         return _dict
 
     @classmethod
@@ -83,8 +93,9 @@ class DiscoveryParty(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "adults": obj.get("adults") if obj.get("adults") is not None else 1,
-            "children": obj.get("children") if obj.get("children") is not None else 0
+            "adults": obj.get("adults"),
+            "authority": StructuredTravellerInput.from_dict(obj["authority"]) if obj.get("authority") is not None else None,
+            "children": obj.get("children")
         })
         return _obj
 

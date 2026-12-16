@@ -6,6 +6,7 @@
 
 Name | Type
 ------------ | -------------
+`appliedReturnOfferId` | string
 `canUnlockReturn` | boolean
 `currency` | string
 `emissionsGramsCo2e` | number
@@ -33,6 +34,7 @@ import type { SlimStandardizedFlightOffer } from '@myescapeplan/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
+  "appliedReturnOfferId": null,
   "canUnlockReturn": null,
   "currency": null,
   "emissionsGramsCo2e": null,

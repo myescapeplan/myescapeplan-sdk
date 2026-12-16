@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **id** | **UUID** |  | 
 **image** | [**ImageObject**](ImageObject.md) |  | [optional] 
 **kind** | **str** |  | [optional] 
+**lat** | **float** |  | [optional] 
+**lon** | **float** |  | [optional] 
 **name** | **str** |  | 
 **region** | **str** |  | [optional] 
 **subtitle** | **str** |  | [optional] 

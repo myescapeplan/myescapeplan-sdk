@@ -65,6 +65,18 @@ export interface DiscoveryDestination {
     kind?: string | null;
     /**
      * 
+     * @type {number}
+     * @memberof DiscoveryDestination
+     */
+    lat?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof DiscoveryDestination
+     */
+    lon?: number | null;
+    /**
+     * 
      * @type {string}
      * @memberof DiscoveryDestination
      */
@@ -109,6 +121,8 @@ export function DiscoveryDestinationFromJSONTyped(json: any, ignoreDiscriminator
         'id': json['id'],
         'image': json['image'] === undefined ? undefined : json['image'] === null ? null : ImageObjectFromJSON(json['image']),
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : json['kind'],
+        'lat': json['lat'] === undefined ? undefined : json['lat'] === null ? null : json['lat'],
+        'lon': json['lon'] === undefined ? undefined : json['lon'] === null ? null : json['lon'],
         'name': json['name'],
         'region': json['region'] === undefined ? undefined : json['region'] === null ? null : json['region'],
         'subtitle': json['subtitle'] === undefined ? undefined : json['subtitle'] === null ? null : json['subtitle'],
@@ -132,6 +146,8 @@ export function DiscoveryDestinationToJSONTyped(value?: DiscoveryDestination | n
         'id': value['id'],
         'image': ImageObjectToJSON(value['image']),
         'kind': value['kind'],
+        'lat': value['lat'],
+        'lon': value['lon'],
         'name': value['name'],
         'region': value['region'],
         'subtitle': value['subtitle'],

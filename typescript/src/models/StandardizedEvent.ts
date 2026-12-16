@@ -20,6 +20,13 @@ import {
     MoneyToJSON,
     MoneyToJSONTyped,
 } from './Money';
+import type { ImageObject } from './ImageObject';
+import {
+    ImageObjectFromJSON,
+    ImageObjectFromJSONTyped,
+    ImageObjectToJSON,
+    ImageObjectToJSONTyped,
+} from './ImageObject';
 import type { ProviderUrl } from './ProviderUrl';
 import {
     ProviderUrlFromJSON,
@@ -52,12 +59,6 @@ export interface StandardizedEvent {
      * @memberof StandardizedEvent
      */
     dateUnverified?: boolean;
-    /**
-     * 
-     * @type {{ [key: string]: any; }}
-     * @memberof StandardizedEvent
-     */
-    debugInfo?: { [key: string]: any; } | null;
     /**
      * 
      * @type {string}
@@ -100,6 +101,12 @@ export interface StandardizedEvent {
      * @memberof StandardizedEvent
      */
     id?: string | null;
+    /**
+     * 
+     * @type {ImageObject}
+     * @memberof StandardizedEvent
+     */
+    image?: ImageObject | null;
     /**
      * 
      * @type {string}
@@ -266,7 +273,6 @@ export function StandardizedEventFromJSONTyped(json: any, ignoreDiscriminator: b
         'address': json['address'] === undefined ? undefined : json['address'] === null ? null : json['address'],
         'category': json['category'] === undefined ? undefined : json['category'] === null ? null : json['category'],
         'dateUnverified': json['date_unverified'] == null ? undefined : json['date_unverified'],
-        'debugInfo': json['debug_info'] === undefined ? undefined : json['debug_info'] === null ? null : json['debug_info'],
         'description': json['description'] === undefined ? undefined : json['description'] === null ? null : json['description'],
         'durationMinutes': json['duration_minutes'] === undefined ? undefined : json['duration_minutes'] === null ? null : json['duration_minutes'],
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : (new Date(json['end'])),
@@ -274,6 +280,7 @@ export function StandardizedEventFromJSONTyped(json: any, ignoreDiscriminator: b
         'fxAsOf': json['fx_as_of'] === undefined ? undefined : json['fx_as_of'] === null ? null : (new Date(json['fx_as_of'])),
         'geoUnverified': json['geo_unverified'] == null ? undefined : json['geo_unverified'],
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
+        'image': json['image'] === undefined ? undefined : json['image'] === null ? null : ImageObjectFromJSON(json['image']),
         'imageUrl': json['image_url'] === undefined ? undefined : json['image_url'] === null ? null : json['image_url'],
         'imageUrls': json['image_urls'] == null ? undefined : json['image_urls'],
         'isApprox': json['is_approx'] == null ? undefined : json['is_approx'],
@@ -313,7 +320,6 @@ export function StandardizedEventToJSONTyped(value?: StandardizedEvent | null, i
         'address': value['address'],
         'category': value['category'],
         'date_unverified': value['dateUnverified'],
-        'debug_info': value['debugInfo'],
         'description': value['description'],
         'duration_minutes': value['durationMinutes'],
         'end': value['end'] == null ? value['end'] : value['end'].toISOString(),
@@ -321,6 +327,7 @@ export function StandardizedEventToJSONTyped(value?: StandardizedEvent | null, i
         'fx_as_of': value['fxAsOf'] == null ? value['fxAsOf'] : value['fxAsOf'].toISOString().substring(0,10),
         'geo_unverified': value['geoUnverified'],
         'id': value['id'],
+        'image': ImageObjectToJSON(value['image']),
         'image_url': value['imageUrl'],
         'image_urls': value['imageUrls'],
         'is_approx': value['isApprox'],

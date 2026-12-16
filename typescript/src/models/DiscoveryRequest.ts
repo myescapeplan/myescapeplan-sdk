@@ -107,11 +107,11 @@ export interface DiscoveryRequest {
      */
     dates?: DiscoveryDates | null;
     /**
-     * 
+     * Null means unrestricted; an empty allowlist permits no airport.
      * @type {Array<string>}
      * @memberof DiscoveryRequest
      */
-    destinationAirportIataCodes?: Array<string>;
+    destinationAirportIataCodes?: Array<string> | null;
     /**
      * 
      * @type {Array<string>}
@@ -214,7 +214,7 @@ export function DiscoveryRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
         'categories': json['categories'] === undefined ? undefined : json['categories'] === null ? null : json['categories'],
         'currency': json['currency'] === undefined ? undefined : json['currency'] === null ? null : json['currency'],
         'dates': json['dates'] === undefined ? undefined : json['dates'] === null ? null : DiscoveryDatesFromJSON(json['dates']),
-        'destinationAirportIataCodes': json['destination_airport_iata_codes'] == null ? undefined : json['destination_airport_iata_codes'],
+        'destinationAirportIataCodes': json['destination_airport_iata_codes'] === undefined ? undefined : json['destination_airport_iata_codes'] === null ? null : json['destination_airport_iata_codes'],
         'destinationIds': json['destination_ids'] == null ? undefined : json['destination_ids'],
         'flight': json['flight'] === undefined ? undefined : json['flight'] === null ? null : StructuredFlightFromJSON(json['flight']),
         'language': json['language'] == null ? undefined : json['language'],

@@ -37,9 +37,11 @@ class CatalogueItem(BaseModel):
     kind: StrictStr
     ref: CatalogueRef
     subtype: Optional[Annotated[str, Field(strict=True, max_length=80)]] = None
+    supplier_group_id: Optional[Annotated[str, Field(strict=True, max_length=160)]] = None
+    supplier_id: Optional[Annotated[str, Field(strict=True, max_length=160)]] = None
     tags: Optional[Annotated[List[StrictStr], Field(max_length=20)]] = None
     title: Annotated[str, Field(min_length=1, strict=True, max_length=200)]
-    __properties: ClassVar[List[str]] = ["client_description", "description", "destination_ids", "inclusions", "kind", "ref", "subtype", "tags", "title"]
+    __properties: ClassVar[List[str]] = ["client_description", "description", "destination_ids", "inclusions", "kind", "ref", "subtype", "supplier_group_id", "supplier_id", "tags", "title"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -95,6 +97,16 @@ class CatalogueItem(BaseModel):
         if self.subtype is None and "subtype" in self.model_fields_set:
             _dict['subtype'] = None
 
+        # set to None if supplier_group_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.supplier_group_id is None and "supplier_group_id" in self.model_fields_set:
+            _dict['supplier_group_id'] = None
+
+        # set to None if supplier_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.supplier_id is None and "supplier_id" in self.model_fields_set:
+            _dict['supplier_id'] = None
+
         return _dict
 
     @classmethod
@@ -114,6 +126,8 @@ class CatalogueItem(BaseModel):
             "kind": obj.get("kind"),
             "ref": CatalogueRef.from_dict(obj["ref"]) if obj.get("ref") is not None else None,
             "subtype": obj.get("subtype"),
+            "supplier_group_id": obj.get("supplier_group_id"),
+            "supplier_id": obj.get("supplier_id"),
             "tags": obj.get("tags"),
             "title": obj.get("title")
         })

@@ -1,6 +1,6 @@
 [project]
 name = "myescapeplan"
-version = "0.1.0"
+version = "1.0.0"
 description = "Travel discovery API SDK for natural-language travel search, destination recommendation and flexible-date planning"
 authors = [
   { name = "MyEscapePlan", email = "engineering@myescapeplan.app" },

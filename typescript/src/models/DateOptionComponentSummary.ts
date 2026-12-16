@@ -37,6 +37,12 @@ import {
 export interface DateOptionComponentSummary {
     /**
      * 
+     * @type {Date}
+     * @memberof DateOptionComponentSummary
+     */
+    expiresAt?: Date | null;
+    /**
+     * 
      * @type {TripPrice}
      * @memberof DateOptionComponentSummary
      */
@@ -47,7 +53,24 @@ export interface DateOptionComponentSummary {
      * @memberof DateOptionComponentSummary
      */
     optionCount?: number | null;
+    /**
+     * 
+     * @type {DateOptionComponentSummaryPricingSourceEnum}
+     * @memberof DateOptionComponentSummary
+     */
+    pricingSource?: DateOptionComponentSummaryPricingSourceEnum | null;
 }
+
+
+/**
+ * @export
+ */
+export const DateOptionComponentSummaryPricingSourceEnum = {
+    Verified: 'VERIFIED',
+    Estimated: 'ESTIMATED'
+} as const;
+export type DateOptionComponentSummaryPricingSourceEnum = typeof DateOptionComponentSummaryPricingSourceEnum[keyof typeof DateOptionComponentSummaryPricingSourceEnum];
+
 
 /**
  * Check if a given object implements the DateOptionComponentSummary interface.
@@ -66,8 +89,10 @@ export function DateOptionComponentSummaryFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
+        'expiresAt': json['expires_at'] === undefined ? undefined : json['expires_at'] === null ? null : (new Date(json['expires_at'])),
         'minPrice': json['min_price'] === undefined ? undefined : json['min_price'] === null ? null : TripPriceFromJSON(json['min_price']),
         'optionCount': json['option_count'] === undefined ? undefined : json['option_count'] === null ? null : json['option_count'],
+        'pricingSource': json['pricing_source'] === undefined ? undefined : json['pricing_source'] === null ? null : json['pricing_source'],
     };
 }
 
@@ -82,8 +107,10 @@ export function DateOptionComponentSummaryToJSONTyped(value?: DateOptionComponen
 
     return {
         
+        'expires_at': value['expiresAt'] == null ? value['expiresAt'] : value['expiresAt'].toISOString(),
         'min_price': TripPriceToJSON(value['minPrice']),
         'option_count': value['optionCount'],
+        'pricing_source': value['pricingSource'],
     };
 }
 

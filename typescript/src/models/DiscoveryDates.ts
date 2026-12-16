@@ -20,6 +20,13 @@ import {
     DiscoveryDateBoundToJSON,
     DiscoveryDateBoundToJSONTyped,
 } from './DiscoveryDateBound';
+import type { CalendarControl } from './CalendarControl';
+import {
+    CalendarControlFromJSON,
+    CalendarControlFromJSONTyped,
+    CalendarControlToJSON,
+    CalendarControlToJSONTyped,
+} from './CalendarControl';
 import type { DiscoveryOuterWindow } from './DiscoveryOuterWindow';
 import {
     DiscoveryOuterWindowFromJSON,
@@ -27,6 +34,13 @@ import {
     DiscoveryOuterWindowToJSON,
     DiscoveryOuterWindowToJSONTyped,
 } from './DiscoveryOuterWindow';
+import type { SchoolBreakSelection } from './SchoolBreakSelection';
+import {
+    SchoolBreakSelectionFromJSON,
+    SchoolBreakSelectionFromJSONTyped,
+    SchoolBreakSelectionToJSON,
+    SchoolBreakSelectionToJSONTyped,
+} from './SchoolBreakSelection';
 
 /**
  * 
@@ -34,6 +48,12 @@ import {
  * @interface DiscoveryDates
  */
 export interface DiscoveryDates {
+    /**
+     * 
+     * @type {CalendarControl}
+     * @memberof DiscoveryDates
+     */
+    calendarControl?: CalendarControl | null;
     /**
      * 
      * @type {string}
@@ -59,11 +79,23 @@ export interface DiscoveryDates {
      */
     endDate?: Date | null;
     /**
+     * Requires exact start_date and end_date. Also return the planner's bounded nearby_alternative dates, with the exact pair first. When false, verified search prices only the exact pair.
+     * @type {boolean}
+     * @memberof DiscoveryDates
+     */
+    includeNearbyDates?: boolean;
+    /**
      * 
      * @type {DiscoveryOuterWindow}
      * @memberof DiscoveryDates
      */
     outerWindow?: DiscoveryOuterWindow | null;
+    /**
+     * Use a published school break only after confirming the traveller's school follows that calendar. Requires duration_nights and no other date selection. Departure and checkout must both fall inside the published break.
+     * @type {SchoolBreakSelection}
+     * @memberof DiscoveryDates
+     */
+    schoolBreak?: SchoolBreakSelection | null;
     /**
      * 
      * @type {DiscoveryDateBound}
@@ -95,11 +127,14 @@ export function DiscoveryDatesFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
+        'calendarControl': json['calendar_control'] === undefined ? undefined : json['calendar_control'] === null ? null : CalendarControlFromJSON(json['calendar_control']),
         'dateText': json['date_text'] === undefined ? undefined : json['date_text'] === null ? null : json['date_text'],
         'durationNights': json['duration_nights'] === undefined ? undefined : json['duration_nights'] === null ? null : json['duration_nights'],
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : DiscoveryDateBoundFromJSON(json['end']),
         'endDate': json['end_date'] === undefined ? undefined : json['end_date'] === null ? null : (new Date(json['end_date'])),
+        'includeNearbyDates': json['include_nearby_dates'] == null ? undefined : json['include_nearby_dates'],
         'outerWindow': json['outer_window'] === undefined ? undefined : json['outer_window'] === null ? null : DiscoveryOuterWindowFromJSON(json['outer_window']),
+        'schoolBreak': json['school_break'] === undefined ? undefined : json['school_break'] === null ? null : SchoolBreakSelectionFromJSON(json['school_break']),
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : DiscoveryDateBoundFromJSON(json['start']),
         'startDate': json['start_date'] === undefined ? undefined : json['start_date'] === null ? null : (new Date(json['start_date'])),
     };
@@ -116,11 +151,14 @@ export function DiscoveryDatesToJSONTyped(value?: DiscoveryDates | null, ignoreD
 
     return {
         
+        'calendar_control': CalendarControlToJSON(value['calendarControl']),
         'date_text': value['dateText'],
         'duration_nights': value['durationNights'],
         'end': DiscoveryDateBoundToJSON(value['end']),
         'end_date': value['endDate'] == null ? value['endDate'] : value['endDate'].toISOString().substring(0,10),
+        'include_nearby_dates': value['includeNearbyDates'],
         'outer_window': DiscoveryOuterWindowToJSON(value['outerWindow']),
+        'school_break': SchoolBreakSelectionToJSON(value['schoolBreak']),
         'start': DiscoveryDateBoundToJSON(value['start']),
         'start_date': value['startDate'] == null ? value['startDate'] : value['startDate'].toISOString().substring(0,10),
     };

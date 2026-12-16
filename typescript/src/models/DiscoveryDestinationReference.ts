@@ -21,6 +21,12 @@ import { mapValues } from '../runtime';
 export interface DiscoveryDestinationReference {
     /**
      * 
+     * @type {Array<string>}
+     * @memberof DiscoveryDestinationReference
+     */
+    airportIataCodes?: Array<string>;
+    /**
+     * 
      * @type {string}
      * @memberof DiscoveryDestinationReference
      */
@@ -31,6 +37,12 @@ export interface DiscoveryDestinationReference {
      * @memberof DiscoveryDestinationReference
      */
     displayName: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DiscoveryDestinationReference
+     */
+    iataCode?: string | null;
     /**
      * 
      * @type {string}
@@ -67,6 +79,12 @@ export interface DiscoveryDestinationReference {
      * @memberof DiscoveryDestinationReference
      */
     name: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof DiscoveryDestinationReference
+     */
+    parentPlaceId?: string | null;
 }
 
 /**
@@ -89,14 +107,17 @@ export function DiscoveryDestinationReferenceFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
+        'airportIataCodes': json['airport_iata_codes'] == null ? undefined : json['airport_iata_codes'],
         'countryCode': json['country_code'] === undefined ? undefined : json['country_code'] === null ? null : json['country_code'],
         'displayName': json['display_name'],
+        'iataCode': json['iata_code'] === undefined ? undefined : json['iata_code'] === null ? null : json['iata_code'],
         'id': json['id'],
         'imageUrl': json['image_url'] === undefined ? undefined : json['image_url'] === null ? null : json['image_url'],
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : json['kind'],
         'lat': json['lat'] === undefined ? undefined : json['lat'] === null ? null : json['lat'],
         'lon': json['lon'] === undefined ? undefined : json['lon'] === null ? null : json['lon'],
         'name': json['name'],
+        'parentPlaceId': json['parent_place_id'] === undefined ? undefined : json['parent_place_id'] === null ? null : json['parent_place_id'],
     };
 }
 
@@ -111,14 +132,17 @@ export function DiscoveryDestinationReferenceToJSONTyped(value?: DiscoveryDestin
 
     return {
         
+        'airport_iata_codes': value['airportIataCodes'],
         'country_code': value['countryCode'],
         'display_name': value['displayName'],
+        'iata_code': value['iataCode'],
         'id': value['id'],
         'image_url': value['imageUrl'],
         'kind': value['kind'],
         'lat': value['lat'],
         'lon': value['lon'],
         'name': value['name'],
+        'parent_place_id': value['parentPlaceId'],
     };
 }
 

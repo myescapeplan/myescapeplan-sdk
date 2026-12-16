@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `destinations` | [Array&lt;CatalogueDestinationMatches&gt;](CatalogueDestinationMatches.md)
 `discoveryId` | string
+`studioPolicy` | [CataloguePolicyEvidence](CataloguePolicyEvidence.md)
 `unmatchedRefs` | [Array&lt;CatalogueRef&gt;](CatalogueRef.md)
 
 ## Example
@@ -19,6 +20,7 @@ import type { CatalogueMatchResponse } from '@myescapeplan/sdk'
 const example = {
   "destinations": null,
   "discoveryId": null,
+  "studioPolicy": null,
   "unmatchedRefs": null,
 } satisfies CatalogueMatchResponse
 

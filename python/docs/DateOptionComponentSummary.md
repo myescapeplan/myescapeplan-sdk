@@ -6,8 +6,10 @@ Lightweight component inventory for one exact date option.  Component metadata i
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**expires_at** | **datetime** |  | [optional] 
 **min_price** | [**TripPrice**](TripPrice.md) |  | [optional] 
 **option_count** | **int** |  | [optional] 
+**pricing_source** | **str** |  | [optional] 
 
 ## Example
 

@@ -6,7 +6,6 @@ Date-option detail with date-scoped component inventory.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**candidate_id** | **str** |  | [optional] 
 **date_option_kind** | [**DateOptionKind**](DateOptionKind.md) |  | [optional] 
 **dates** | [**DateRange**](DateRange.md) |  | 
 **event_summary** | [**DateOptionComponentSummary**](DateOptionComponentSummary.md) |  | [optional] 

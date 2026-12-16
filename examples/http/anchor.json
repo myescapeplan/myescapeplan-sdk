@@ -1,0 +1,19 @@
+{
+  "trip_anchor": {
+    "type": "event",
+    "title": "Concert",
+    "destination": {
+      "query": "Barcelona, Spain"
+    },
+    "required_presence": {
+      "start_date": "2027-05-18",
+      "end_date": "2027-05-18"
+    }
+  },
+  "dates": {
+    "duration_nights": 4
+  },
+  "origin": {
+    "query": "London"
+  }
+}

@@ -13,7 +13,7 @@
 from setuptools import setup, find_packages  # noqa: H301
 
 NAME = "myescapeplan"
-VERSION = "0.1.0"
+VERSION = "1.0.0"
 PYTHON_REQUIRES = ">= 3.10"
 # pyproject.toml is authoritative for modern PEP 517 builds; keep this
 # metadata aligned for legacy setup.py users.

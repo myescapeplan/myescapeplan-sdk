@@ -18,11 +18,13 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from myescapeplan.models.calendar_control import CalendarControl
 from myescapeplan.models.discovery_date_bound import DiscoveryDateBound
 from myescapeplan.models.discovery_outer_window import DiscoveryOuterWindow
+from myescapeplan.models.school_break_selection import SchoolBreakSelection
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,14 +33,17 @@ class DiscoveryDates(BaseModel):
     """
     DiscoveryDates
     """ # noqa: E501
+    calendar_control: Optional[CalendarControl] = None
     date_text: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None
     duration_nights: Optional[Annotated[int, Field(le=90, strict=True, ge=1)]] = None
     end: Optional[DiscoveryDateBound] = None
     end_date: Optional[date] = None
+    include_nearby_dates: Optional[StrictBool] = Field(default=False, description="Requires exact start_date and end_date. Also return the planner's bounded nearby_alternative dates, with the exact pair first. When false, verified search prices only the exact pair.")
     outer_window: Optional[DiscoveryOuterWindow] = None
+    school_break: Optional[SchoolBreakSelection] = Field(default=None, description="Use a published school break only after confirming the traveller's school follows that calendar. Requires duration_nights and no other date selection. Departure and checkout must both fall inside the published break.")
     start: Optional[DiscoveryDateBound] = None
     start_date: Optional[date] = None
-    __properties: ClassVar[List[str]] = ["date_text", "duration_nights", "end", "end_date", "outer_window", "start", "start_date"]
+    __properties: ClassVar[List[str]] = ["calendar_control", "date_text", "duration_nights", "end", "end_date", "include_nearby_dates", "outer_window", "school_break", "start", "start_date"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,15 +84,26 @@ class DiscoveryDates(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of calendar_control
+        if self.calendar_control:
+            _dict['calendar_control'] = self.calendar_control.to_dict()
         # override the default output from pydantic by calling `to_dict()` of end
         if self.end:
             _dict['end'] = self.end.to_dict()
         # override the default output from pydantic by calling `to_dict()` of outer_window
         if self.outer_window:
             _dict['outer_window'] = self.outer_window.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of school_break
+        if self.school_break:
+            _dict['school_break'] = self.school_break.to_dict()
         # override the default output from pydantic by calling `to_dict()` of start
         if self.start:
             _dict['start'] = self.start.to_dict()
+        # set to None if calendar_control (nullable) is None
+        # and model_fields_set contains the field
+        if self.calendar_control is None and "calendar_control" in self.model_fields_set:
+            _dict['calendar_control'] = None
+
         # set to None if date_text (nullable) is None
         # and model_fields_set contains the field
         if self.date_text is None and "date_text" in self.model_fields_set:
@@ -113,6 +129,11 @@ class DiscoveryDates(BaseModel):
         if self.outer_window is None and "outer_window" in self.model_fields_set:
             _dict['outer_window'] = None
 
+        # set to None if school_break (nullable) is None
+        # and model_fields_set contains the field
+        if self.school_break is None and "school_break" in self.model_fields_set:
+            _dict['school_break'] = None
+
         # set to None if start (nullable) is None
         # and model_fields_set contains the field
         if self.start is None and "start" in self.model_fields_set:
@@ -135,11 +156,14 @@ class DiscoveryDates(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "calendar_control": CalendarControl.from_dict(obj["calendar_control"]) if obj.get("calendar_control") is not None else None,
             "date_text": obj.get("date_text"),
             "duration_nights": obj.get("duration_nights"),
             "end": DiscoveryDateBound.from_dict(obj["end"]) if obj.get("end") is not None else None,
             "end_date": obj.get("end_date"),
+            "include_nearby_dates": obj.get("include_nearby_dates") if obj.get("include_nearby_dates") is not None else False,
             "outer_window": DiscoveryOuterWindow.from_dict(obj["outer_window"]) if obj.get("outer_window") is not None else None,
+            "school_break": SchoolBreakSelection.from_dict(obj["school_break"]) if obj.get("school_break") is not None else None,
             "start": DiscoveryDateBound.from_dict(obj["start"]) if obj.get("start") is not None else None,
             "start_date": obj.get("start_date")
         })

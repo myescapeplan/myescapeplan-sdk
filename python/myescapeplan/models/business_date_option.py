@@ -24,6 +24,8 @@ from typing_extensions import Annotated
 from myescapeplan.models.business_price import BusinessPrice
 from myescapeplan.models.business_track_summary import BusinessTrackSummary
 from myescapeplan.models.price_insight import PriceInsight
+from myescapeplan.models.traveller_decision_evidence import TravellerDecisionEvidence
+from myescapeplan.models.verified_budget_observation import VerifiedBudgetObservation
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,6 +36,7 @@ class BusinessDateOption(BaseModel):
     """ # noqa: E501
     date_option_id: StrictStr
     date_type: Optional[StrictStr] = 'unknown'
+    decision_evidence: Optional[TravellerDecisionEvidence] = None
     end_date: date
     events: Optional[BusinessTrackSummary] = None
     flights: Optional[BusinessTrackSummary] = None
@@ -46,7 +49,8 @@ class BusinessDateOption(BaseModel):
     start_date: date
     status: Optional[StrictStr] = 'pending'
     unpriced_reason: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["date_option_id", "date_type", "end_date", "events", "flights", "hotels", "nights", "price_insights", "pricing", "primary_price_insight", "rentals", "start_date", "status", "unpriced_reason"]
+    verified_budget_evidence: Optional[VerifiedBudgetObservation] = None
+    __properties: ClassVar[List[str]] = ["date_option_id", "date_type", "decision_evidence", "end_date", "events", "flights", "hotels", "nights", "price_insights", "pricing", "primary_price_insight", "rentals", "start_date", "status", "unpriced_reason", "verified_budget_evidence"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -107,6 +111,9 @@ class BusinessDateOption(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of decision_evidence
+        if self.decision_evidence:
+            _dict['decision_evidence'] = self.decision_evidence.to_dict()
         # override the default output from pydantic by calling `to_dict()` of events
         if self.events:
             _dict['events'] = self.events.to_dict()
@@ -132,6 +139,14 @@ class BusinessDateOption(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of rentals
         if self.rentals:
             _dict['rentals'] = self.rentals.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of verified_budget_evidence
+        if self.verified_budget_evidence:
+            _dict['verified_budget_evidence'] = self.verified_budget_evidence.to_dict()
+        # set to None if decision_evidence (nullable) is None
+        # and model_fields_set contains the field
+        if self.decision_evidence is None and "decision_evidence" in self.model_fields_set:
+            _dict['decision_evidence'] = None
+
         # set to None if events (nullable) is None
         # and model_fields_set contains the field
         if self.events is None and "events" in self.model_fields_set:
@@ -167,6 +182,11 @@ class BusinessDateOption(BaseModel):
         if self.unpriced_reason is None and "unpriced_reason" in self.model_fields_set:
             _dict['unpriced_reason'] = None
 
+        # set to None if verified_budget_evidence (nullable) is None
+        # and model_fields_set contains the field
+        if self.verified_budget_evidence is None and "verified_budget_evidence" in self.model_fields_set:
+            _dict['verified_budget_evidence'] = None
+
         return _dict
 
     @classmethod
@@ -181,6 +201,7 @@ class BusinessDateOption(BaseModel):
         _obj = cls.model_validate({
             "date_option_id": obj.get("date_option_id"),
             "date_type": obj.get("date_type") if obj.get("date_type") is not None else 'unknown',
+            "decision_evidence": TravellerDecisionEvidence.from_dict(obj["decision_evidence"]) if obj.get("decision_evidence") is not None else None,
             "end_date": obj.get("end_date"),
             "events": BusinessTrackSummary.from_dict(obj["events"]) if obj.get("events") is not None else None,
             "flights": BusinessTrackSummary.from_dict(obj["flights"]) if obj.get("flights") is not None else None,
@@ -192,7 +213,8 @@ class BusinessDateOption(BaseModel):
             "rentals": BusinessTrackSummary.from_dict(obj["rentals"]) if obj.get("rentals") is not None else None,
             "start_date": obj.get("start_date"),
             "status": obj.get("status") if obj.get("status") is not None else 'pending',
-            "unpriced_reason": obj.get("unpriced_reason")
+            "unpriced_reason": obj.get("unpriced_reason"),
+            "verified_budget_evidence": VerifiedBudgetObservation.from_dict(obj["verified_budget_evidence"]) if obj.get("verified_budget_evidence") is not None else None
         })
         return _obj
 

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **destinations** | [**List[CatalogueDestinationMatches]**](CatalogueDestinationMatches.md) |  | [optional] 
 **discovery_id** | **str** |  | [optional] 
+**studio_policy** | [**CataloguePolicyEvidence**](CataloguePolicyEvidence.md) |  | 
 **unmatched_refs** | [**List[CatalogueRef]**](CatalogueRef.md) |  | [optional] 
 
 ## Example

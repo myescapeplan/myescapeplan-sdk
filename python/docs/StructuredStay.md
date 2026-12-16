@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **amenities** | **List[str]** |  | [optional] 
 **direction** | **str** |  | [optional] [default to 'prefer']
+**min_hotel_star_class** | **int** |  | [optional] 
 **property_type** | **str** |  | [optional] 
 
 ## Example

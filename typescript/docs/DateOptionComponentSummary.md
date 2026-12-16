@@ -7,8 +7,10 @@ Lightweight component inventory for one exact date option.  Component metadata i
 
 Name | Type
 ------------ | -------------
+`expiresAt` | Date
 `minPrice` | [TripPrice](TripPrice.md)
 `optionCount` | number
+`pricingSource` | string
 
 ## Example
 
@@ -17,8 +19,10 @@ import type { DateOptionComponentSummary } from '@myescapeplan/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
+  "expiresAt": null,
   "minPrice": null,
   "optionCount": null,
+  "pricingSource": null,
 } satisfies DateOptionComponentSummary
 
 console.log(example)

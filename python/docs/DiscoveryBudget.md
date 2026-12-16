@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **amount** | **int** |  | [optional] 
+**basis** | [**BudgetBasis**](BudgetBasis.md) |  | [optional] 
 **currency** | **str** |  | 
 **min_amount** | **int** |  | [optional] 
 **scope** | **str** |  | [optional] [default to 'per_person']

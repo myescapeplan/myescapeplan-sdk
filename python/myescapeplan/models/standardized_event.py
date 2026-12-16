@@ -21,6 +21,7 @@ from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from myescapeplan.models.image_object import ImageObject
 from myescapeplan.models.money import Money
 from myescapeplan.models.provider_url import ProviderUrl
 from typing import Optional, Set
@@ -34,7 +35,6 @@ class StandardizedEvent(BaseModel):
     address: Optional[StrictStr] = None
     category: Optional[StrictStr] = None
     date_unverified: Optional[StrictBool] = False
-    debug_info: Optional[Dict[str, Any]] = None
     description: Optional[StrictStr] = None
     duration_minutes: Optional[StrictInt] = None
     end: Optional[datetime] = None
@@ -42,6 +42,7 @@ class StandardizedEvent(BaseModel):
     fx_as_of: Optional[date] = None
     geo_unverified: Optional[StrictBool] = False
     id: Optional[StrictStr] = None
+    image: Optional[ImageObject] = None
     image_url: Optional[Annotated[str, Field(min_length=1, strict=True)]] = None
     image_urls: Optional[List[Annotated[str, Field(min_length=1, strict=True)]]] = None
     is_approx: Optional[StrictBool] = False
@@ -64,7 +65,7 @@ class StandardizedEvent(BaseModel):
     timezone: Optional[StrictStr] = None
     title: StrictStr
     venue: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["address", "category", "date_unverified", "debug_info", "description", "duration_minutes", "end", "experience_type", "fx_as_of", "geo_unverified", "id", "image_url", "image_urls", "is_approx", "is_time_bounded", "kind", "latitude", "location_name", "location_ref", "longitude", "money_display", "money_original", "price_note", "provider", "provider_product_id", "provider_urls", "rating", "reviews", "start", "ticket_url", "timezone", "title", "venue"]
+    __properties: ClassVar[List[str]] = ["address", "category", "date_unverified", "description", "duration_minutes", "end", "experience_type", "fx_as_of", "geo_unverified", "id", "image", "image_url", "image_urls", "is_approx", "is_time_bounded", "kind", "latitude", "location_name", "location_ref", "longitude", "money_display", "money_original", "price_note", "provider", "provider_product_id", "provider_urls", "rating", "reviews", "start", "ticket_url", "timezone", "title", "venue"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -115,6 +116,9 @@ class StandardizedEvent(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of image
+        if self.image:
+            _dict['image'] = self.image.to_dict()
         # override the default output from pydantic by calling `to_dict()` of money_display
         if self.money_display:
             _dict['money_display'] = self.money_display.to_dict()
@@ -137,11 +141,6 @@ class StandardizedEvent(BaseModel):
         # and model_fields_set contains the field
         if self.category is None and "category" in self.model_fields_set:
             _dict['category'] = None
-
-        # set to None if debug_info (nullable) is None
-        # and model_fields_set contains the field
-        if self.debug_info is None and "debug_info" in self.model_fields_set:
-            _dict['debug_info'] = None
 
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
@@ -172,6 +171,11 @@ class StandardizedEvent(BaseModel):
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
             _dict['id'] = None
+
+        # set to None if image (nullable) is None
+        # and model_fields_set contains the field
+        if self.image is None and "image" in self.model_fields_set:
+            _dict['image'] = None
 
         # set to None if image_url (nullable) is None
         # and model_fields_set contains the field
@@ -268,7 +272,6 @@ class StandardizedEvent(BaseModel):
             "address": obj.get("address"),
             "category": obj.get("category"),
             "date_unverified": obj.get("date_unverified") if obj.get("date_unverified") is not None else False,
-            "debug_info": obj.get("debug_info"),
             "description": obj.get("description"),
             "duration_minutes": obj.get("duration_minutes"),
             "end": obj.get("end"),
@@ -276,6 +279,7 @@ class StandardizedEvent(BaseModel):
             "fx_as_of": obj.get("fx_as_of"),
             "geo_unverified": obj.get("geo_unverified") if obj.get("geo_unverified") is not None else False,
             "id": obj.get("id"),
+            "image": ImageObject.from_dict(obj["image"]) if obj.get("image") is not None else None,
             "image_url": obj.get("image_url"),
             "image_urls": obj.get("image_urls"),
             "is_approx": obj.get("is_approx") if obj.get("is_approx") is not None else False,

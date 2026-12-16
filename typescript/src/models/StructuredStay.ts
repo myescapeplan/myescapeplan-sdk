@@ -33,6 +33,12 @@ export interface StructuredStay {
     direction?: StructuredStayDirectionEnum;
     /**
      * 
+     * @type {number}
+     * @memberof StructuredStay
+     */
+    minHotelStarClass?: number | null;
+    /**
+     * 
      * @type {StructuredStayPropertyTypeEnum}
      * @memberof StructuredStay
      */
@@ -77,6 +83,7 @@ export type StructuredStayDirectionEnum = typeof StructuredStayDirectionEnum[key
  * @export
  */
 export const StructuredStayPropertyTypeEnum = {
+    Hotel: 'hotel',
     Resort: 'resort',
     Villa: 'villa',
     Apartment: 'apartment'
@@ -103,6 +110,7 @@ export function StructuredStayFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'amenities': json['amenities'] == null ? undefined : json['amenities'],
         'direction': json['direction'] == null ? undefined : json['direction'],
+        'minHotelStarClass': json['min_hotel_star_class'] === undefined ? undefined : json['min_hotel_star_class'] === null ? null : json['min_hotel_star_class'],
         'propertyType': json['property_type'] === undefined ? undefined : json['property_type'] === null ? null : json['property_type'],
     };
 }
@@ -120,6 +128,7 @@ export function StructuredStayToJSONTyped(value?: StructuredStay | null, ignoreD
         
         'amenities': value['amenities'],
         'direction': value['direction'],
+        'min_hotel_star_class': value['minHotelStarClass'],
         'property_type': value['propertyType'],
     };
 }

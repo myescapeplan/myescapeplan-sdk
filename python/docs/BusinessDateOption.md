@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **date_option_id** | **str** |  | 
 **date_type** | **str** |  | [optional] [default to 'unknown']
+**decision_evidence** | [**TravellerDecisionEvidence**](TravellerDecisionEvidence.md) |  | [optional] 
 **end_date** | **date** |  | 
 **events** | [**BusinessTrackSummary**](BusinessTrackSummary.md) |  | [optional] 
 **flights** | [**BusinessTrackSummary**](BusinessTrackSummary.md) |  | [optional] 
@@ -19,6 +20,7 @@ Name | Type | Description | Notes
 **start_date** | **date** |  | 
 **status** | **str** |  | [optional] [default to 'pending']
 **unpriced_reason** | **str** |  | [optional] 
+**verified_budget_evidence** | [**VerifiedBudgetObservation**](VerifiedBudgetObservation.md) |  | [optional] 
 
 ## Example
 

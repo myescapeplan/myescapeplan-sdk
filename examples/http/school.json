@@ -1,0 +1,14 @@
+{
+  "dates": {
+    "school_break": {
+      "jurisdiction": "GB-NIR",
+      "calendar_revision": "ni-de-2026-27-v1",
+      "term": "easter"
+    },
+    "duration_nights": 4
+  },
+  "party": {
+    "adults": 2,
+    "children": 1
+  }
+}

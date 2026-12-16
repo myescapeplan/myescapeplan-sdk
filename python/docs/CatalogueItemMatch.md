@@ -6,6 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **match_basis** | **str** |  | [optional] [default to 'destination']
+**priority_tier** | **int** |  | 
+**reason_codes** | **List[str]** |  | 
 **ref** | [**CatalogueRef**](CatalogueRef.md) |  | 
 
 ## Example

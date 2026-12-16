@@ -7,7 +7,7 @@ generated documentation are produced from the Business OpenAPI contract. Do
 not normally edit generated API or model files by hand.
 
 Canonical API changes originate in the Voyager repository and its OpenAPI
-generation/post-processing logic. The local generation command synchronises
+generation/post-processing logic. The 1.0-capable generation command synchronises
 the checked-in contract snapshots, package metadata, manifests, and generated
 clients into this repository:
 
@@ -19,7 +19,11 @@ uv run python scripts/generate_public_sdks.py --output ../../myescapeplan-sdk
 This assumes `Voyager` and `myescapeplan-sdk` are sibling directories. Use an
 explicit absolute path instead if your checkout layout differs.
 
-SDK v0.1 is generated from `openapi/sdk-v0.1.json`, which intentionally omits
+Use the matching 1.0-capable server exporter and generator. An older
+generator may overwrite this guide, workflow or package versions. Generate
+in a clean worktree, inspect the diff, and do not manually copy models.
+
+SDK v1.0 is generated from `openapi/sdk-v1.0.json`, which intentionally omits
 the progressive streaming endpoint present in `openapi/openapi.json`.
 
 Generated files are tracked in `typescript/.mep-generated-files.json` and
@@ -56,3 +60,38 @@ Modern PEP 517 builds use `pyproject.toml` as the authoritative metadata
 source. `setup.py` remains aligned for legacy tooling; removing that deliberate
 duplication is deferred until a separate packaging cleanup so this release
 does not risk changing installation behavior.
+
+### Contract and wire checks
+
+From the repository root, with the local Python SDK installed and TypeScript
+built, run the following. The generated full JSON snapshot is the public
+download. The SDK input is a derived artifact, not a second API definition.
+
+```bash
+python -m pip install jsonschema openapi-spec-validator
+openapi-spec-validator openapi/openapi.json
+openapi-spec-validator openapi/sdk-v1.0.json
+python scripts/check_contract.py
+python scripts/check_python.py
+node scripts/check_typescript.cjs
+```
+
+For a fresh runtime comparison, run the following with a trusted Voyager
+backend environment. It exports the mounted Business routes to a temporary
+file and tests examples and invalid inputs with Pydantic. No partner keys or
+paid searches are required.
+
+```bash
+sdk=$PWD
+cd ../Voyager/backend
+out=$(mktemp)
+uv run python scripts/generate_openapi.py --audience business --output "$out"
+uv run python "$sdk/scripts/check_voyager.py"
+cd "$sdk"
+python scripts/check_contract.py --against "$out"
+```
+
+Run `python scripts/check_contract.py --live` before releasing. This reads
+only the public hosted schema. Any drift or network failure blocks publication;
+staging a newer SDK in a feature branch must not weaken this check. Cloud CI
+runs offline checks on every change and the hosted comparison at release.

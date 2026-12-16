@@ -61,13 +61,13 @@ preserves the intended date:
 
 ```ts
 const requiredPresence = {
-  startDate: new Date("2026-11-18"),
-  endDate: new Date("2026-11-18"),
+  startDate: new Date("2027-05-18"),
+  endDate: new Date("2027-05-18"),
 };
 ```
 
 Avoid constructing a date-only value with local-midnight components such as
-`new Date(2026, 10, 18)`, because converting that value to UTC can change the
+`new Date(2027, 4, 18)`, because converting that value to UTC can change the
 calendar date in some time zones.
 
 ## Discovery and verification
@@ -79,7 +79,7 @@ for the handoff flow, usage endpoint, response models and current capability
 boundaries.
 
 The canonical OpenAPI contract contains progressive NDJSON streaming, which is
-intentionally omitted from SDK v0.1. Use the polling/search-result flow or a raw
+intentionally omitted from SDK v1.0. Use the polling/search-result flow or a raw
 streaming client for that route.
 
 ## Build

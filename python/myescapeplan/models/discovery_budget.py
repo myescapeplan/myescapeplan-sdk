@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from myescapeplan.models.budget_basis import BudgetBasis
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,10 +30,11 @@ class DiscoveryBudget(BaseModel):
     DiscoveryBudget
     """ # noqa: E501
     amount: Optional[Annotated[int, Field(strict=True, gt=0)]] = None
+    basis: Optional[BudgetBasis] = None
     currency: Annotated[str, Field(min_length=3, strict=True, max_length=3)]
     min_amount: Optional[Annotated[int, Field(strict=True, ge=0)]] = None
     scope: Optional[StrictStr] = 'per_person'
-    __properties: ClassVar[List[str]] = ["amount", "currency", "min_amount", "scope"]
+    __properties: ClassVar[List[str]] = ["amount", "basis", "currency", "min_amount", "scope"]
 
     @field_validator('scope')
     def scope_validate_enum(cls, value):
@@ -83,10 +85,18 @@ class DiscoveryBudget(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of basis
+        if self.basis:
+            _dict['basis'] = self.basis.to_dict()
         # set to None if amount (nullable) is None
         # and model_fields_set contains the field
         if self.amount is None and "amount" in self.model_fields_set:
             _dict['amount'] = None
+
+        # set to None if basis (nullable) is None
+        # and model_fields_set contains the field
+        if self.basis is None and "basis" in self.model_fields_set:
+            _dict['basis'] = None
 
         # set to None if min_amount (nullable) is None
         # and model_fields_set contains the field
@@ -106,6 +116,7 @@ class DiscoveryBudget(BaseModel):
 
         _obj = cls.model_validate({
             "amount": obj.get("amount"),
+            "basis": BudgetBasis.from_dict(obj["basis"]) if obj.get("basis") is not None else None,
             "currency": obj.get("currency"),
             "min_amount": obj.get("min_amount"),
             "scope": obj.get("scope") if obj.get("scope") is not None else 'per_person'

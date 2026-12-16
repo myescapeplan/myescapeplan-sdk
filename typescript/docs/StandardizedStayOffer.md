@@ -10,6 +10,7 @@ Name | Type
 `checkOutDate` | string
 `currency` | string
 `nightlyPrice` | number
+`occupancyPricing` | string
 `priceInsights` | [Array&lt;PriceInsight&gt;](PriceInsight.md)
 `priceTotal` | number
 `primaryPriceInsight` | [PriceInsight](PriceInsight.md)
@@ -26,6 +27,7 @@ const example = {
   "checkOutDate": null,
   "currency": null,
   "nightlyPrice": null,
+  "occupancyPricing": null,
   "priceInsights": null,
   "priceTotal": null,
   "primaryPriceInsight": null,

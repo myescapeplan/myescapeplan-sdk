@@ -8,6 +8,8 @@ Stable origin input independent of consumer planning artifacts.
 Name | Type
 ------------ | -------------
 `airportIataCodes` | Array&lt;string&gt;
+`authority` | string
+`conflictResolution` | string
 `countryCode` | string
 `iataCode` | string
 `lat` | number
@@ -24,6 +26,8 @@ import type { DiscoveryOrigin } from '@myescapeplan/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "airportIataCodes": null,
+  "authority": null,
+  "conflictResolution": null,
   "countryCode": null,
   "iataCode": null,
   "lat": null,
