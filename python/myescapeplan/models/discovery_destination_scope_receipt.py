@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from myescapeplan.models.directional_destination_scope import DirectionalDestinationScope
 from myescapeplan.models.discovery_required_destination import DiscoveryRequiredDestination
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,10 +30,11 @@ class DiscoveryDestinationScopeReceipt(BaseModel):
     Canonical trip geography, not the suggestions returned by the planner.
     """ # noqa: E501
     destination_terms: Optional[List[StrictStr]] = None
+    directional_scopes: Optional[List[DirectionalDestinationScope]] = None
     kind: StrictStr
     required_destinations: Optional[List[DiscoveryRequiredDestination]] = None
     unresolved_destination_ids: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["destination_terms", "kind", "required_destinations", "unresolved_destination_ids"]
+    __properties: ClassVar[List[str]] = ["destination_terms", "directional_scopes", "kind", "required_destinations", "unresolved_destination_ids"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -80,6 +82,13 @@ class DiscoveryDestinationScopeReceipt(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in directional_scopes (list)
+        _items = []
+        if self.directional_scopes:
+            for _item_directional_scopes in self.directional_scopes:
+                if _item_directional_scopes:
+                    _items.append(_item_directional_scopes.to_dict())
+            _dict['directional_scopes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in required_destinations (list)
         _items = []
         if self.required_destinations:
@@ -100,6 +109,7 @@ class DiscoveryDestinationScopeReceipt(BaseModel):
 
         _obj = cls.model_validate({
             "destination_terms": obj.get("destination_terms"),
+            "directional_scopes": [DirectionalDestinationScope.from_dict(_item) for _item in obj["directional_scopes"]] if obj.get("directional_scopes") is not None else None,
             "kind": obj.get("kind"),
             "required_destinations": [DiscoveryRequiredDestination.from_dict(_item) for _item in obj["required_destinations"]] if obj.get("required_destinations") is not None else None,
             "unresolved_destination_ids": obj.get("unresolved_destination_ids")

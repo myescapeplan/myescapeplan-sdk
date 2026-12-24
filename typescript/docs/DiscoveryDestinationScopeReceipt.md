@@ -8,6 +8,7 @@ Canonical trip geography, not the suggestions returned by the planner.
 Name | Type
 ------------ | -------------
 `destinationTerms` | Array&lt;string&gt;
+`directionalScopes` | [Array&lt;DirectionalDestinationScope&gt;](DirectionalDestinationScope.md)
 `kind` | string
 `requiredDestinations` | [Array&lt;DiscoveryRequiredDestination&gt;](DiscoveryRequiredDestination.md)
 `unresolvedDestinationIds` | Array&lt;string&gt;
@@ -20,6 +21,7 @@ import type { DiscoveryDestinationScopeReceipt } from '@myescapeplan/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "destinationTerms": null,
+  "directionalScopes": null,
   "kind": null,
   "requiredDestinations": null,
   "unresolvedDestinationIds": null,

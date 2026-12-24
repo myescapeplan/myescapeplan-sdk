@@ -17,20 +17,26 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class DiscoverySearchInputsAvailable(BaseModel):
+class DirectionalDestinationScope(BaseModel):
     """
-    Whether this opportunity contains enough safe data to search each track.
+    DirectionalDestinationScope
     """ # noqa: E501
-    accommodation: Optional[StrictBool] = False
-    events: Optional[StrictBool] = False
-    flights: Optional[StrictBool] = False
-    __properties: ClassVar[List[str]] = ["accommodation", "events", "flights"]
+    direction: StrictStr
+    place_id: StrictStr
+    __properties: ClassVar[List[str]] = ["direction", "place_id"]
+
+    @field_validator('direction')
+    def direction_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['north', 'south', 'east', 'west']):
+            raise ValueError("must be one of enum values ('north', 'south', 'east', 'west')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -50,7 +56,7 @@ class DiscoverySearchInputsAvailable(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of DiscoverySearchInputsAvailable from a JSON string"""
+        """Create an instance of DirectionalDestinationScope from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -75,7 +81,7 @@ class DiscoverySearchInputsAvailable(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of DiscoverySearchInputsAvailable from a dict"""
+        """Create an instance of DirectionalDestinationScope from a dict"""
         if obj is None:
             return None
 
@@ -83,9 +89,8 @@ class DiscoverySearchInputsAvailable(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "accommodation": obj.get("accommodation") if obj.get("accommodation") is not None else False,
-            "events": obj.get("events") if obj.get("events") is not None else False,
-            "flights": obj.get("flights") if obj.get("flights") is not None else False
+            "direction": obj.get("direction"),
+            "place_id": obj.get("place_id")
         })
         return _obj
 

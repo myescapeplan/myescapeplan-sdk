@@ -68,6 +68,7 @@ from myescapeplan.models.date_range import DateRange
 from myescapeplan.models.date_window import DateWindow
 from myescapeplan.models.destination_access_summary import DestinationAccessSummary
 from myescapeplan.models.destination_reason_payload import DestinationReasonPayload
+from myescapeplan.models.directional_destination_scope import DirectionalDestinationScope
 from myescapeplan.models.discovery_airport_destination_restriction import DiscoveryAirportDestinationRestriction
 from myescapeplan.models.discovery_budget import DiscoveryBudget
 from myescapeplan.models.discovery_budget_receipt import DiscoveryBudgetReceipt
@@ -89,7 +90,6 @@ from myescapeplan.models.discovery_party import DiscoveryParty
 from myescapeplan.models.discovery_preferences import DiscoveryPreferences
 from myescapeplan.models.discovery_request import DiscoveryRequest
 from myescapeplan.models.discovery_required_destination import DiscoveryRequiredDestination
-from myescapeplan.models.discovery_search_inputs_available import DiscoverySearchInputsAvailable
 from myescapeplan.models.discovery_traveller_receipt import DiscoveryTravellerReceipt
 from myescapeplan.models.discovery_usage import DiscoveryUsage
 from myescapeplan.models.duration_constraint import DurationConstraint

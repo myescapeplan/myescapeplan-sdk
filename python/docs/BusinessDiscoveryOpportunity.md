@@ -8,17 +8,13 @@ Name | Type | Description | Notes
 **date_options** | [**List[BusinessDiscoveryDateOption]**](BusinessDiscoveryDateOption.md) |  | [optional] 
 **destination** | [**DiscoveryDestination**](DiscoveryDestination.md) |  | 
 **destination_airport_iata_codes** | **List[str]** |  | [optional] 
-**effective_categories** | **List[str]** |  | [optional] 
 **fit** | [**DiscoveryFit**](DiscoveryFit.md) |  | [optional] 
 **operational_destination_airport_iata_codes** | **List[str]** |  | [optional] 
 **opportunity_id** | **str** |  | 
 **origin_airport_iata_codes** | **List[str]** |  | [optional] 
-**provider_effective_destination_airport_iata_codes** | **List[str]** |  | [optional] 
-**provider_restriction_consistency_status** | **str** |  | [optional] [default to 'unknown']
 **rank** | **int** |  | 
 **reasons** | **List[str]** |  | [optional] 
 **required_destination_airport_iata_codes** | **List[str]** |  | [optional] 
-**search_inputs_available** | [**DiscoverySearchInputsAvailable**](DiscoverySearchInputsAvailable.md) |  | [optional] 
 **tags** | **List[str]** |  | [optional] 
 **verification_status** | **str** |  | [optional] [default to 'not_verified']
 

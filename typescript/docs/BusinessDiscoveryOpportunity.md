@@ -9,17 +9,13 @@ Name | Type
 `dateOptions` | [Array&lt;BusinessDiscoveryDateOption&gt;](BusinessDiscoveryDateOption.md)
 `destination` | [DiscoveryDestination](DiscoveryDestination.md)
 `destinationAirportIataCodes` | Array&lt;string&gt;
-`effectiveCategories` | Array&lt;string&gt;
 `fit` | [DiscoveryFit](DiscoveryFit.md)
 `operationalDestinationAirportIataCodes` | Array&lt;string&gt;
 `opportunityId` | string
 `originAirportIataCodes` | Array&lt;string&gt;
-`providerEffectiveDestinationAirportIataCodes` | Array&lt;string&gt;
-`providerRestrictionConsistencyStatus` | string
 `rank` | number
 `reasons` | Array&lt;string&gt;
 `requiredDestinationAirportIataCodes` | Array&lt;string&gt;
-`searchInputsAvailable` | [DiscoverySearchInputsAvailable](DiscoverySearchInputsAvailable.md)
 `tags` | Array&lt;string&gt;
 `verificationStatus` | string
 
@@ -33,17 +29,13 @@ const example = {
   "dateOptions": null,
   "destination": null,
   "destinationAirportIataCodes": null,
-  "effectiveCategories": null,
   "fit": null,
   "operationalDestinationAirportIataCodes": null,
   "opportunityId": null,
   "originAirportIataCodes": null,
-  "providerEffectiveDestinationAirportIataCodes": null,
-  "providerRestrictionConsistencyStatus": null,
   "rank": null,
   "reasons": null,
   "requiredDestinationAirportIataCodes": null,
-  "searchInputsAvailable": null,
   "tags": null,
   "verificationStatus": null,
 } satisfies BusinessDiscoveryOpportunity

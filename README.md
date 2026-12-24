@@ -112,8 +112,8 @@ return fewer (including none); its default configured candidate ceiling is 20.
 `status: no_results` is a valid outcome. Otherwise show opportunities by
 `rank`, using each destination's `display_name`, date options, reasons, fit
 and evidence where supplied. Check warnings and authority before assuming all
-preferences were satisfied. `search_inputs_available` is input readiness, not
-availability. Discovery reports `verification_status: not_verified`.
+preferences were satisfied. Discovery is unpriced and reports
+`verification_status: not_verified`.
 
 The returned `expires_at` is authoritative. The continuation lifetime defaults
 to four hours, not an offer guarantee. Do not construct IDs from a destination

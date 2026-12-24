@@ -23,7 +23,6 @@ from typing_extensions import Annotated
 from myescapeplan.models.business_discovery_date_option import BusinessDiscoveryDateOption
 from myescapeplan.models.discovery_destination import DiscoveryDestination
 from myescapeplan.models.discovery_fit import DiscoveryFit
-from myescapeplan.models.discovery_search_inputs_available import DiscoverySearchInputsAvailable
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,41 +34,16 @@ class BusinessDiscoveryOpportunity(BaseModel):
     date_options: Optional[List[BusinessDiscoveryDateOption]] = None
     destination: DiscoveryDestination
     destination_airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = None
-    effective_categories: Optional[List[StrictStr]] = None
     fit: Optional[DiscoveryFit] = None
     operational_destination_airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = None
     opportunity_id: StrictStr
     origin_airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = None
-    provider_effective_destination_airport_iata_codes: Optional[List[StrictStr]] = None
-    provider_restriction_consistency_status: Optional[StrictStr] = 'unknown'
     rank: Annotated[int, Field(strict=True, ge=1)]
     reasons: Optional[List[StrictStr]] = None
     required_destination_airport_iata_codes: Optional[Annotated[List[StrictStr], Field(max_length=32)]] = None
-    search_inputs_available: Optional[DiscoverySearchInputsAvailable] = None
     tags: Optional[List[StrictStr]] = None
     verification_status: Optional[StrictStr] = 'not_verified'
-    __properties: ClassVar[List[str]] = ["date_options", "destination", "destination_airport_iata_codes", "effective_categories", "fit", "operational_destination_airport_iata_codes", "opportunity_id", "origin_airport_iata_codes", "provider_effective_destination_airport_iata_codes", "provider_restriction_consistency_status", "rank", "reasons", "required_destination_airport_iata_codes", "search_inputs_available", "tags", "verification_status"]
-
-    @field_validator('effective_categories')
-    def effective_categories_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        for i in value:
-            if i not in set(['flights', 'hotels', 'vacation_rentals']):
-                raise ValueError("each list item must be one of ('flights', 'hotels', 'vacation_rentals')")
-        return value
-
-    @field_validator('provider_restriction_consistency_status')
-    def provider_restriction_consistency_status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['consistent', 'broadened', 'narrowed', 'conflicting', 'unknown']):
-            raise ValueError("must be one of enum values ('consistent', 'broadened', 'narrowed', 'conflicting', 'unknown')")
-        return value
+    __properties: ClassVar[List[str]] = ["date_options", "destination", "destination_airport_iata_codes", "fit", "operational_destination_airport_iata_codes", "opportunity_id", "origin_airport_iata_codes", "rank", "reasons", "required_destination_airport_iata_codes", "tags", "verification_status"]
 
     @field_validator('verification_status')
     def verification_status_validate_enum(cls, value):
@@ -133,19 +107,6 @@ class BusinessDiscoveryOpportunity(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of fit
         if self.fit:
             _dict['fit'] = self.fit.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of search_inputs_available
-        if self.search_inputs_available:
-            _dict['search_inputs_available'] = self.search_inputs_available.to_dict()
-        # set to None if effective_categories (nullable) is None
-        # and model_fields_set contains the field
-        if self.effective_categories is None and "effective_categories" in self.model_fields_set:
-            _dict['effective_categories'] = None
-
-        # set to None if provider_effective_destination_airport_iata_codes (nullable) is None
-        # and model_fields_set contains the field
-        if self.provider_effective_destination_airport_iata_codes is None and "provider_effective_destination_airport_iata_codes" in self.model_fields_set:
-            _dict['provider_effective_destination_airport_iata_codes'] = None
-
         return _dict
 
     @classmethod
@@ -161,17 +122,13 @@ class BusinessDiscoveryOpportunity(BaseModel):
             "date_options": [BusinessDiscoveryDateOption.from_dict(_item) for _item in obj["date_options"]] if obj.get("date_options") is not None else None,
             "destination": DiscoveryDestination.from_dict(obj["destination"]) if obj.get("destination") is not None else None,
             "destination_airport_iata_codes": obj.get("destination_airport_iata_codes"),
-            "effective_categories": obj.get("effective_categories"),
             "fit": DiscoveryFit.from_dict(obj["fit"]) if obj.get("fit") is not None else None,
             "operational_destination_airport_iata_codes": obj.get("operational_destination_airport_iata_codes"),
             "opportunity_id": obj.get("opportunity_id"),
             "origin_airport_iata_codes": obj.get("origin_airport_iata_codes"),
-            "provider_effective_destination_airport_iata_codes": obj.get("provider_effective_destination_airport_iata_codes"),
-            "provider_restriction_consistency_status": obj.get("provider_restriction_consistency_status") if obj.get("provider_restriction_consistency_status") is not None else 'unknown',
             "rank": obj.get("rank"),
             "reasons": obj.get("reasons"),
             "required_destination_airport_iata_codes": obj.get("required_destination_airport_iata_codes"),
-            "search_inputs_available": DiscoverySearchInputsAvailable.from_dict(obj["search_inputs_available"]) if obj.get("search_inputs_available") is not None else None,
             "tags": obj.get("tags"),
             "verification_status": obj.get("verification_status") if obj.get("verification_status") is not None else 'not_verified'
         })

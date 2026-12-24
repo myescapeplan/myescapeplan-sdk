@@ -34,13 +34,6 @@ import {
     DiscoveryFitToJSON,
     DiscoveryFitToJSONTyped,
 } from './DiscoveryFit';
-import type { DiscoverySearchInputsAvailable } from './DiscoverySearchInputsAvailable';
-import {
-    DiscoverySearchInputsAvailableFromJSON,
-    DiscoverySearchInputsAvailableFromJSONTyped,
-    DiscoverySearchInputsAvailableToJSON,
-    DiscoverySearchInputsAvailableToJSONTyped,
-} from './DiscoverySearchInputsAvailable';
 
 /**
  * 
@@ -68,12 +61,6 @@ export interface BusinessDiscoveryOpportunity {
     destinationAirportIataCodes?: Array<string>;
     /**
      * 
-     * @type {Array<BusinessDiscoveryOpportunityEffectiveCategoriesEnum>}
-     * @memberof BusinessDiscoveryOpportunity
-     */
-    effectiveCategories?: Array<BusinessDiscoveryOpportunityEffectiveCategoriesEnum> | null;
-    /**
-     * 
      * @type {DiscoveryFit}
      * @memberof BusinessDiscoveryOpportunity
      */
@@ -98,18 +85,6 @@ export interface BusinessDiscoveryOpportunity {
     originAirportIataCodes?: Array<string>;
     /**
      * 
-     * @type {Array<string>}
-     * @memberof BusinessDiscoveryOpportunity
-     */
-    providerEffectiveDestinationAirportIataCodes?: Array<string> | null;
-    /**
-     * 
-     * @type {BusinessDiscoveryOpportunityProviderRestrictionConsistencyStatusEnum}
-     * @memberof BusinessDiscoveryOpportunity
-     */
-    providerRestrictionConsistencyStatus?: BusinessDiscoveryOpportunityProviderRestrictionConsistencyStatusEnum;
-    /**
-     * 
      * @type {number}
      * @memberof BusinessDiscoveryOpportunity
      */
@@ -128,12 +103,6 @@ export interface BusinessDiscoveryOpportunity {
     requiredDestinationAirportIataCodes?: Array<string>;
     /**
      * 
-     * @type {DiscoverySearchInputsAvailable}
-     * @memberof BusinessDiscoveryOpportunity
-     */
-    searchInputsAvailable?: DiscoverySearchInputsAvailable;
-    /**
-     * 
      * @type {Array<string>}
      * @memberof BusinessDiscoveryOpportunity
      */
@@ -146,28 +115,6 @@ export interface BusinessDiscoveryOpportunity {
     verificationStatus?: BusinessDiscoveryOpportunityVerificationStatusEnum;
 }
 
-
-/**
- * @export
- */
-export const BusinessDiscoveryOpportunityEffectiveCategoriesEnum = {
-    Flights: 'flights',
-    Hotels: 'hotels',
-    VacationRentals: 'vacation_rentals'
-} as const;
-export type BusinessDiscoveryOpportunityEffectiveCategoriesEnum = typeof BusinessDiscoveryOpportunityEffectiveCategoriesEnum[keyof typeof BusinessDiscoveryOpportunityEffectiveCategoriesEnum];
-
-/**
- * @export
- */
-export const BusinessDiscoveryOpportunityProviderRestrictionConsistencyStatusEnum = {
-    Consistent: 'consistent',
-    Broadened: 'broadened',
-    Narrowed: 'narrowed',
-    Conflicting: 'conflicting',
-    Unknown: 'unknown'
-} as const;
-export type BusinessDiscoveryOpportunityProviderRestrictionConsistencyStatusEnum = typeof BusinessDiscoveryOpportunityProviderRestrictionConsistencyStatusEnum[keyof typeof BusinessDiscoveryOpportunityProviderRestrictionConsistencyStatusEnum];
 
 /**
  * @export
@@ -201,17 +148,13 @@ export function BusinessDiscoveryOpportunityFromJSONTyped(json: any, ignoreDiscr
         'dateOptions': json['date_options'] == null ? undefined : ((json['date_options'] as Array<any>).map(BusinessDiscoveryDateOptionFromJSON)),
         'destination': DiscoveryDestinationFromJSON(json['destination']),
         'destinationAirportIataCodes': json['destination_airport_iata_codes'] == null ? undefined : json['destination_airport_iata_codes'],
-        'effectiveCategories': json['effective_categories'] === undefined ? undefined : json['effective_categories'] === null ? null : json['effective_categories'],
         'fit': json['fit'] == null ? undefined : DiscoveryFitFromJSON(json['fit']),
         'operationalDestinationAirportIataCodes': json['operational_destination_airport_iata_codes'] == null ? undefined : json['operational_destination_airport_iata_codes'],
         'opportunityId': json['opportunity_id'],
         'originAirportIataCodes': json['origin_airport_iata_codes'] == null ? undefined : json['origin_airport_iata_codes'],
-        'providerEffectiveDestinationAirportIataCodes': json['provider_effective_destination_airport_iata_codes'] === undefined ? undefined : json['provider_effective_destination_airport_iata_codes'] === null ? null : json['provider_effective_destination_airport_iata_codes'],
-        'providerRestrictionConsistencyStatus': json['provider_restriction_consistency_status'] == null ? undefined : json['provider_restriction_consistency_status'],
         'rank': json['rank'],
         'reasons': json['reasons'] == null ? undefined : json['reasons'],
         'requiredDestinationAirportIataCodes': json['required_destination_airport_iata_codes'] == null ? undefined : json['required_destination_airport_iata_codes'],
-        'searchInputsAvailable': json['search_inputs_available'] == null ? undefined : DiscoverySearchInputsAvailableFromJSON(json['search_inputs_available']),
         'tags': json['tags'] == null ? undefined : json['tags'],
         'verificationStatus': json['verification_status'] == null ? undefined : json['verification_status'],
     };
@@ -231,17 +174,13 @@ export function BusinessDiscoveryOpportunityToJSONTyped(value?: BusinessDiscover
         'date_options': value['dateOptions'] == null ? undefined : ((value['dateOptions'] as Array<any>).map(BusinessDiscoveryDateOptionToJSON)),
         'destination': DiscoveryDestinationToJSON(value['destination']),
         'destination_airport_iata_codes': value['destinationAirportIataCodes'],
-        'effective_categories': value['effectiveCategories'],
         'fit': DiscoveryFitToJSON(value['fit']),
         'operational_destination_airport_iata_codes': value['operationalDestinationAirportIataCodes'],
         'opportunity_id': value['opportunityId'],
         'origin_airport_iata_codes': value['originAirportIataCodes'],
-        'provider_effective_destination_airport_iata_codes': value['providerEffectiveDestinationAirportIataCodes'],
-        'provider_restriction_consistency_status': value['providerRestrictionConsistencyStatus'],
         'rank': value['rank'],
         'reasons': value['reasons'],
         'required_destination_airport_iata_codes': value['requiredDestinationAirportIataCodes'],
-        'search_inputs_available': DiscoverySearchInputsAvailableToJSON(value['searchInputsAvailable']),
         'tags': value['tags'],
         'verification_status': value['verificationStatus'],
     };

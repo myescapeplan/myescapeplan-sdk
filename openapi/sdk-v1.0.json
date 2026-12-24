@@ -887,25 +887,6 @@
           "decision_evidence": {
             "$ref": "#/components/schemas/BusinessTravellerDecisionEvidence"
           },
-          "effective_categories": {
-            "anyOf": [
-              {
-                "items": {
-                  "enum": [
-                    "flights",
-                    "hotels",
-                    "vacation_rentals"
-                  ],
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Effective Categories"
-          },
           "end_date": {
             "format": "date",
             "title": "End Date",
@@ -1354,25 +1335,6 @@
             "title": "Destination Airport Iata Codes",
             "type": "array"
           },
-          "effective_categories": {
-            "anyOf": [
-              {
-                "items": {
-                  "enum": [
-                    "flights",
-                    "hotels",
-                    "vacation_rentals"
-                  ],
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Effective Categories"
-          },
           "fit": {
             "$ref": "#/components/schemas/DiscoveryFit"
           },
@@ -1396,32 +1358,6 @@
             "title": "Origin Airport Iata Codes",
             "type": "array"
           },
-          "provider_effective_destination_airport_iata_codes": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Provider Effective Destination Airport Iata Codes"
-          },
-          "provider_restriction_consistency_status": {
-            "default": "unknown",
-            "enum": [
-              "consistent",
-              "broadened",
-              "narrowed",
-              "conflicting",
-              "unknown"
-            ],
-            "title": "Provider Restriction Consistency Status",
-            "type": "string"
-          },
           "rank": {
             "minimum": 1.0,
             "title": "Rank",
@@ -1441,9 +1377,6 @@
             "maxItems": 32,
             "title": "Required Destination Airport Iata Codes",
             "type": "array"
-          },
-          "search_inputs_available": {
-            "$ref": "#/components/schemas/DiscoverySearchInputsAvailable"
           },
           "tags": {
             "items": {
@@ -3858,6 +3791,31 @@
         "title": "DestinationReasonPayload",
         "type": "object"
       },
+      "DirectionalDestinationScope": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "north",
+              "south",
+              "east",
+              "west"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "place_id": {
+            "title": "Place Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "place_id",
+          "direction"
+        ],
+        "title": "DirectionalDestinationScope",
+        "type": "object"
+      },
       "DiscoveryAirportDestinationRestriction": {
         "additionalProperties": false,
         "properties": {
@@ -4599,6 +4557,13 @@
             "title": "Destination Terms",
             "type": "array"
           },
+          "directional_scopes": {
+            "items": {
+              "$ref": "#/components/schemas/DirectionalDestinationScope"
+            },
+            "title": "Directional Scopes",
+            "type": "array"
+          },
           "kind": {
             "enum": [
               "open",
@@ -5256,29 +5221,6 @@
           "canonical_id"
         ],
         "title": "DiscoveryRequiredDestination",
-        "type": "object"
-      },
-      "DiscoverySearchInputsAvailable": {
-        "additionalProperties": false,
-        "description": "Whether this opportunity contains enough safe data to search each track.",
-        "properties": {
-          "accommodation": {
-            "default": false,
-            "title": "Accommodation",
-            "type": "boolean"
-          },
-          "events": {
-            "default": false,
-            "title": "Events",
-            "type": "boolean"
-          },
-          "flights": {
-            "default": false,
-            "title": "Flights",
-            "type": "boolean"
-          }
-        },
-        "title": "DiscoverySearchInputsAvailable",
         "type": "object"
       },
       "DiscoveryTravellerReceipt": {

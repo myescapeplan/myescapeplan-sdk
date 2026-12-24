@@ -33,11 +33,10 @@ class BusinessDiscoveryDateOption(BaseModel):
     date_option_id: Optional[StrictStr] = None
     date_type: Optional[StrictStr] = 'unknown'
     decision_evidence: Optional[BusinessTravellerDecisionEvidence] = None
-    effective_categories: Optional[List[StrictStr]] = None
     end_date: date
     nights: Annotated[int, Field(strict=True, ge=1)]
     start_date: date
-    __properties: ClassVar[List[str]] = ["date_option_id", "date_type", "decision_evidence", "effective_categories", "end_date", "nights", "start_date"]
+    __properties: ClassVar[List[str]] = ["date_option_id", "date_type", "decision_evidence", "end_date", "nights", "start_date"]
 
     @field_validator('date_type')
     def date_type_validate_enum(cls, value):
@@ -47,17 +46,6 @@ class BusinessDiscoveryDateOption(BaseModel):
 
         if value not in set(['primary', 'flexible_window', 'nearby_alternative', 'unknown']):
             raise ValueError("must be one of enum values ('primary', 'flexible_window', 'nearby_alternative', 'unknown')")
-        return value
-
-    @field_validator('effective_categories')
-    def effective_categories_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        for i in value:
-            if i not in set(['flights', 'hotels', 'vacation_rentals']):
-                raise ValueError("each list item must be one of ('flights', 'hotels', 'vacation_rentals')")
         return value
 
     model_config = ConfigDict(
@@ -107,11 +95,6 @@ class BusinessDiscoveryDateOption(BaseModel):
         if self.date_option_id is None and "date_option_id" in self.model_fields_set:
             _dict['date_option_id'] = None
 
-        # set to None if effective_categories (nullable) is None
-        # and model_fields_set contains the field
-        if self.effective_categories is None and "effective_categories" in self.model_fields_set:
-            _dict['effective_categories'] = None
-
         return _dict
 
     @classmethod
@@ -127,7 +110,6 @@ class BusinessDiscoveryDateOption(BaseModel):
             "date_option_id": obj.get("date_option_id"),
             "date_type": obj.get("date_type") if obj.get("date_type") is not None else 'unknown',
             "decision_evidence": BusinessTravellerDecisionEvidence.from_dict(obj["decision_evidence"]) if obj.get("decision_evidence") is not None else None,
-            "effective_categories": obj.get("effective_categories"),
             "end_date": obj.get("end_date"),
             "nights": obj.get("nights"),
             "start_date": obj.get("start_date")
