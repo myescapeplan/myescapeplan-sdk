@@ -16,6 +16,7 @@ these differences before adopting the baseline.
 | Catalogue responses without policy evidence | Required `studio_policy` on response, `priority_tier` and `reason_codes` on matches | Refresh strict decoders and mock data. Old fixtures may fail. |
 | Restricted stay types, flight and date fields | Hotel property type, minimum hotel class, leg-duration bound, date controls, richer evidence and origin/party/budget constraints | Handle additional enum values, optional data and nulls. Closed response clients must be regenerated. |
 | Twelve documented operations | Thirteen including published hotel choices | Twelve generated methods per client; streaming remains raw HTTP only. |
+| Supplier-search fields on Discovery opportunities and date options (`search_inputs_available`, `effective_categories`, `provider_effective_destination_airport_iata_codes`, `provider_restriction_consistency_status`) | Removed, along with the `DiscoverySearchInputsAvailable` model | Stop reading them. Use Verified Search for flight and stay availability. |
 | Internal event, run and candidate metadata in detail models | Omitted from the public projection | Use public destination, opportunity, search, result and date-option IDs only. |
 
 Use the [integration guide](README.md) for environments, metering and retries.

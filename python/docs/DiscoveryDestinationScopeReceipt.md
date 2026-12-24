@@ -7,6 +7,7 @@ Canonical trip geography, not the suggestions returned by the planner.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **destination_terms** | **List[str]** |  | [optional] 
+**directional_scopes** | [**List[DirectionalDestinationScope]**](DirectionalDestinationScope.md) |  | [optional] 
 **kind** | **str** |  | 
 **required_destinations** | [**List[DiscoveryRequiredDestination]**](DiscoveryRequiredDestination.md) |  | [optional] 
 **unresolved_destination_ids** | **List[str]** |  | [optional] 

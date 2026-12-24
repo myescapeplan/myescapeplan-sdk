@@ -9,7 +9,6 @@ Name | Type
 `dateOptionId` | string
 `dateType` | string
 `decisionEvidence` | [BusinessTravellerDecisionEvidence](BusinessTravellerDecisionEvidence.md)
-`effectiveCategories` | Array&lt;string&gt;
 `endDate` | Date
 `nights` | number
 `startDate` | Date
@@ -24,7 +23,6 @@ const example = {
   "dateOptionId": null,
   "dateType": null,
   "decisionEvidence": null,
-  "effectiveCategories": null,
   "endDate": null,
   "nights": null,
   "startDate": null,

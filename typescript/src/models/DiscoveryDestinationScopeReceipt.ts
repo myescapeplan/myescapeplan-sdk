@@ -20,6 +20,13 @@ import {
     DiscoveryRequiredDestinationToJSON,
     DiscoveryRequiredDestinationToJSONTyped,
 } from './DiscoveryRequiredDestination';
+import type { DirectionalDestinationScope } from './DirectionalDestinationScope';
+import {
+    DirectionalDestinationScopeFromJSON,
+    DirectionalDestinationScopeFromJSONTyped,
+    DirectionalDestinationScopeToJSON,
+    DirectionalDestinationScopeToJSONTyped,
+} from './DirectionalDestinationScope';
 
 /**
  * Canonical trip geography, not the suggestions returned by the planner.
@@ -33,6 +40,12 @@ export interface DiscoveryDestinationScopeReceipt {
      * @memberof DiscoveryDestinationScopeReceipt
      */
     destinationTerms?: Array<string>;
+    /**
+     * 
+     * @type {Array<DirectionalDestinationScope>}
+     * @memberof DiscoveryDestinationScopeReceipt
+     */
+    directionalScopes?: Array<DirectionalDestinationScope>;
     /**
      * 
      * @type {DiscoveryDestinationScopeReceiptKindEnum}
@@ -83,6 +96,7 @@ export function DiscoveryDestinationScopeReceiptFromJSONTyped(json: any, ignoreD
     return {
         
         'destinationTerms': json['destination_terms'] == null ? undefined : json['destination_terms'],
+        'directionalScopes': json['directional_scopes'] == null ? undefined : ((json['directional_scopes'] as Array<any>).map(DirectionalDestinationScopeFromJSON)),
         'kind': json['kind'],
         'requiredDestinations': json['required_destinations'] == null ? undefined : ((json['required_destinations'] as Array<any>).map(DiscoveryRequiredDestinationFromJSON)),
         'unresolvedDestinationIds': json['unresolved_destination_ids'] == null ? undefined : json['unresolved_destination_ids'],
@@ -101,6 +115,7 @@ export function DiscoveryDestinationScopeReceiptToJSONTyped(value?: DiscoveryDes
     return {
         
         'destination_terms': value['destinationTerms'],
+        'directional_scopes': value['directionalScopes'] == null ? undefined : ((value['directionalScopes'] as Array<any>).map(DirectionalDestinationScopeToJSON)),
         'kind': value['kind'],
         'required_destinations': value['requiredDestinations'] == null ? undefined : ((value['requiredDestinations'] as Array<any>).map(DiscoveryRequiredDestinationToJSON)),
         'unresolved_destination_ids': value['unresolvedDestinationIds'],

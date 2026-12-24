@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 **date_option_id** | **str** |  | [optional] 
 **date_type** | **str** |  | [optional] [default to 'unknown']
 **decision_evidence** | [**BusinessTravellerDecisionEvidence**](BusinessTravellerDecisionEvidence.md) |  | [optional] 
-**effective_categories** | **List[str]** |  | [optional] 
 **end_date** | **date** |  | 
 **nights** | **int** |  | 
 **start_date** | **date** |  | 

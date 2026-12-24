@@ -83,6 +83,7 @@ __all__ = [
     "DateWindow",
     "DestinationAccessSummary",
     "DestinationReasonPayload",
+    "DirectionalDestinationScope",
     "DiscoveryAirportDestinationRestriction",
     "DiscoveryBudget",
     "DiscoveryBudgetReceipt",
@@ -104,7 +105,6 @@ __all__ = [
     "DiscoveryPreferences",
     "DiscoveryRequest",
     "DiscoveryRequiredDestination",
-    "DiscoverySearchInputsAvailable",
     "DiscoveryTravellerReceipt",
     "DiscoveryUsage",
     "DurationConstraint",
@@ -229,6 +229,7 @@ from myescapeplan.models.date_range import DateRange as DateRange
 from myescapeplan.models.date_window import DateWindow as DateWindow
 from myescapeplan.models.destination_access_summary import DestinationAccessSummary as DestinationAccessSummary
 from myescapeplan.models.destination_reason_payload import DestinationReasonPayload as DestinationReasonPayload
+from myescapeplan.models.directional_destination_scope import DirectionalDestinationScope as DirectionalDestinationScope
 from myescapeplan.models.discovery_airport_destination_restriction import DiscoveryAirportDestinationRestriction as DiscoveryAirportDestinationRestriction
 from myescapeplan.models.discovery_budget import DiscoveryBudget as DiscoveryBudget
 from myescapeplan.models.discovery_budget_receipt import DiscoveryBudgetReceipt as DiscoveryBudgetReceipt
@@ -250,7 +251,6 @@ from myescapeplan.models.discovery_party import DiscoveryParty as DiscoveryParty
 from myescapeplan.models.discovery_preferences import DiscoveryPreferences as DiscoveryPreferences
 from myescapeplan.models.discovery_request import DiscoveryRequest as DiscoveryRequest
 from myescapeplan.models.discovery_required_destination import DiscoveryRequiredDestination as DiscoveryRequiredDestination
-from myescapeplan.models.discovery_search_inputs_available import DiscoverySearchInputsAvailable as DiscoverySearchInputsAvailable
 from myescapeplan.models.discovery_traveller_receipt import DiscoveryTravellerReceipt as DiscoveryTravellerReceipt
 from myescapeplan.models.discovery_usage import DiscoveryUsage as DiscoveryUsage
 from myescapeplan.models.duration_constraint import DurationConstraint as DurationConstraint

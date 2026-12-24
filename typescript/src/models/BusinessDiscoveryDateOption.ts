@@ -47,12 +47,6 @@ export interface BusinessDiscoveryDateOption {
     decisionEvidence?: BusinessTravellerDecisionEvidence;
     /**
      * 
-     * @type {Array<BusinessDiscoveryDateOptionEffectiveCategoriesEnum>}
-     * @memberof BusinessDiscoveryDateOption
-     */
-    effectiveCategories?: Array<BusinessDiscoveryDateOptionEffectiveCategoriesEnum> | null;
-    /**
-     * 
      * @type {Date}
      * @memberof BusinessDiscoveryDateOption
      */
@@ -83,16 +77,6 @@ export const BusinessDiscoveryDateOptionDateTypeEnum = {
 } as const;
 export type BusinessDiscoveryDateOptionDateTypeEnum = typeof BusinessDiscoveryDateOptionDateTypeEnum[keyof typeof BusinessDiscoveryDateOptionDateTypeEnum];
 
-/**
- * @export
- */
-export const BusinessDiscoveryDateOptionEffectiveCategoriesEnum = {
-    Flights: 'flights',
-    Hotels: 'hotels',
-    VacationRentals: 'vacation_rentals'
-} as const;
-export type BusinessDiscoveryDateOptionEffectiveCategoriesEnum = typeof BusinessDiscoveryDateOptionEffectiveCategoriesEnum[keyof typeof BusinessDiscoveryDateOptionEffectiveCategoriesEnum];
-
 
 /**
  * Check if a given object implements the BusinessDiscoveryDateOption interface.
@@ -117,7 +101,6 @@ export function BusinessDiscoveryDateOptionFromJSONTyped(json: any, ignoreDiscri
         'dateOptionId': json['date_option_id'] === undefined ? undefined : json['date_option_id'] === null ? null : json['date_option_id'],
         'dateType': json['date_type'] == null ? undefined : json['date_type'],
         'decisionEvidence': json['decision_evidence'] == null ? undefined : BusinessTravellerDecisionEvidenceFromJSON(json['decision_evidence']),
-        'effectiveCategories': json['effective_categories'] === undefined ? undefined : json['effective_categories'] === null ? null : json['effective_categories'],
         'endDate': (new Date(json['end_date'])),
         'nights': json['nights'],
         'startDate': (new Date(json['start_date'])),
@@ -138,7 +121,6 @@ export function BusinessDiscoveryDateOptionToJSONTyped(value?: BusinessDiscovery
         'date_option_id': value['dateOptionId'],
         'date_type': value['dateType'],
         'decision_evidence': BusinessTravellerDecisionEvidenceToJSON(value['decisionEvidence']),
-        'effective_categories': value['effectiveCategories'],
         'end_date': value['endDate'].toISOString().substring(0,10),
         'nights': value['nights'],
         'start_date': value['startDate'].toISOString().substring(0,10),

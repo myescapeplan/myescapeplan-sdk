@@ -1,27 +1,24 @@
 
-# DiscoverySearchInputsAvailable
+# DirectionalDestinationScope
 
-Whether this opportunity contains enough safe data to search each track.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`accommodation` | boolean
-`events` | boolean
-`flights` | boolean
+`direction` | string
+`placeId` | string
 
 ## Example
 
 ```typescript
-import type { DiscoverySearchInputsAvailable } from '@myescapeplan/sdk'
+import type { DirectionalDestinationScope } from '@myescapeplan/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "accommodation": null,
-  "events": null,
-  "flights": null,
-} satisfies DiscoverySearchInputsAvailable
+  "direction": null,
+  "placeId": null,
+} satisfies DirectionalDestinationScope
 
 console.log(example)
 
@@ -30,7 +27,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as DiscoverySearchInputsAvailable
+const exampleParsed = JSON.parse(exampleJSON) as DirectionalDestinationScope
 console.log(exampleParsed)
 ```
 
